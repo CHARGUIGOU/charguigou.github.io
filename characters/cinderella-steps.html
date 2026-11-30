@@ -1,0 +1,138 @@
+---
+layout: null
+title: "Cinderella LeGrand"
+---
+<!-- GOOGLE FONTS -->
+<title>{{ page.title }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Arabic:wght@300..800&family=Noto+Sans+Armenian:wght@300..800&family=Noto+Sans+Bengali:wght@300..800&family=Noto+Sans+Devanagari:wght@300..800&family=Noto+Sans+Georgian:wght@300..800&family=Noto+Sans+Hebrew:wght@300..800&family=Noto+Sans+Kannada:wght@300..800&family=Noto+Sans+Malayalam:wght@300..800&family=Noto+Sans+Tamil:wght@300..800&family=Noto+Sans+Telugu:wght@300..800&family=Noto+Sans+Thai:wght@300..800&display=swap" rel="stylesheet">
+
+{% include character-style.html %}
+
+
+<!-- ============================================================
+     RETOUR
+     ============================================================ -->
+<a class="back-btn" href="/character-voices.html">← All characters</a>
+
+<!-- ============================================================
+     TITRE + RECHERCHE (gauche) / SOMMAIRE (droite)
+     Le sommaire de droite se remplit TOUT SEUL à partir des sections
+     film plus bas (voir le script en bas de page) : tu n'as jamais
+     besoin d'y toucher, même en ajoutant un nouveau film.
+     ============================================================ -->
+<div class="top-section">
+  <div class="top-left">
+    <h1 class="page-title">Cinderella LeGrand<br></h1>
+    <input type="text" id="langSearch" placeholder="Search a language or a voice actor...">
+    <div id="langResultInfo"></div>
+  </div>
+
+  <nav class="toc" id="toc">
+    <div class="toc-title">Appearances</div>
+    <ol id="tocList"></ol>
+  </nav>
+</div>
+
+<!-- ============================================================
+     FILM 1 : The Little Mermaid (1989)
+     ============================================================ -->
+<section class="film-section" id="film-2026">
+  <div class="film-header">
+    {% include character-banner.html file="CinderellaSteps2026Header.png" alt="Lilith LeGrand Header" eager=true %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Steps <span class="film-year">(2026)</span></h2>
+    </div>
+  </div>
+
+  <div class="voice-table-mount" id="voices-2026"></div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+     <li><b>Johanne Milland</b>, the <i>Danish</i> voice, and <b>Bianca Tabacu</b>, the <i>Romanian</i> voice, had also portrayed Cinderella in Musicals.</li>
+     <li><b>Dyana Shamsuddin</b>, the <i>Malay</i> singing voice of Cinderella, is also the voice of <a href="/characters/priscilla-steps.html" target="_blank" rel="noopener">Priscilla</a>.</li>
+     <li><b>Haripriya Muralidhar</b>, the <i>Tamil</i> and <i>Telugu</i> singing voice of Cinderella, is also the voice of <a href="/characters/lilith-steps.html" target="_blank" rel="noopener">Lilith</a> in those dubs.</li>
+    </ul>
+  </div>
+</section>
+
+
+<div class="last-update">Last update - 1-Dec-2026</div>
+
+<!-- ============================================================
+     BOUTON RETOUR EN HAUT
+     MODIFIE ICI : la couleur du contour vient de --accent en haut du fichier
+     ============================================================ -->
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3c-1 0-1.8.8-1.8 1.8v6.4L8.6 9.6a1.6 1.6 0 0 0-2.3 2.2l4.2 4.4c.8.8 2.1.8 2.9 0l4.2-4.4a1.6 1.6 0 0 0-2.3-2.2l-1.6 1.6V4.8C13.8 3.8 13 3 12 3z" fill="#1a4a8a" transform="rotate(180 12 12)"/>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+//  DONNEES DES VOIX PAR FILM
+//  MODIFIE ICI : chaque entrée = { lang: "...", voice: "..." }.
+//  Le champ "voice" accepte du HTML libre (<small>, <b>, <i>, scripts natifs, etc.)
+// ============================================================
+
+const voices_2026 = [
+  { lang: "Arabic <small>(Egyptian & MSA)</small>", voice: '{Heidy Amir / هايدي أمير|heidy-amir} (speaking & singing?)' },
+  { lang: "Basque", voice: '{Saioa Sese|saioa-sese} (speaking & singing?)' },
+  { lang: "Catalan", voice: '{Isabel Valls|isabel-valls} (speaking & singing?)' },
+  { lang: "Croatian", voice: '{Helena Novosel|helena-novosel} (speaking & singing)' },
+  { lang: "Czech", voice: '{Sabina Rojková|sabina-rojkova} (speaking & singing?)' },
+  { lang: "Danish", voice: '{Johanne Milland|johanne-milland} (speaking & singing?)' },
+  { lang: "Dutch", voice: '{Bettina Holwerda|bettina-holwerda} (speaking & singing?)' },
+  { lang: "English", voice: '{Amanda Seyfried|amanda-seyfried} (speaking & singing)' },
+  { lang: "Filipino", voice: '{"Leia" Shanti Gleason|leia-shanti-gleason} (speaking) & {Jasmine Abrenica|jasmine-abrenica} (singing)' },
+  { lang: "Finnish", voice: '{Oona Kankaanpää|oona-kankaanpaa} (speaking & singing?)' },
+  { lang: "Flemish", voice: '{Helle Vanderheyden|helle-vanderheyden} (speaking & singing)' },
+  { lang: "French", voice: '{Emmylou Homs|emmylou-homs} (speaking & singing)' },
+  { lang: "<small>Quebec</small> French", voice: '{Catherine Bonneau|catherine-bonneau} (speaking & singing?)' },
+  { lang: "Galician", voice: '{Chelo Díaz|chelo-diaz} (speaking & singing?)' },
+  { lang: "German", voice: '{Magdalena Montasser|magdalena-montasser} (speaking & singing)' },
+  { lang: "Greek", voice: '{Élena Delakoúra / Έλενα Δελακούρα|elena-delakoura} (speaking & singing?)' },
+  { lang: "Hebrew", voice: '{Alona Alexander / אלונה אלכסנדר|alona-alexander} (speaking & singing)' },
+  { lang: "Hindi", voice: '{Apala Bisht / अपाला बिष्ट|apala-bisht} (speaking & singing?)' },
+  { lang: "Hungarian", voice: '{Kardffy Aisha|kardffy-aisha} (speaking & singing?)' },
+  { lang: "Indonesian", voice: '{Angelica Aninditha Kanya Putri|angelica-aninditha-kanya-putri} (speaking & singing)' },
+  { lang: "Italian", voice: '{Alice Venditti|alice-venditti} (speaking & singing?)' },
+  { lang: "Japanese", voice: '{Kōno Nana / 高野菜々|kono-nana} (speaking & singing)' },
+  { lang: "Korean", voice: '{Park Ji-yun / 박지윤|park-ji-yun} (speaking & singing?)' },
+  { lang: "Malay", voice: '{Nurul Balqis Muner|nurul-balqis-muner} (speaking) & {Dyana Shamsuddin|dyana-shamsuddin} (singing)' },
+  { lang: "<small>Taiwanese</small> Mandarin", voice: '{Huáng Yù-qí / 黃玉奇|huang-yu-qi} (speaking & singing?)' },
+  { lang: "Norwegian", voice: '{Silje Hagrim Brandt|silje-hagrim-brandt} (speaking & singing)' },
+  { lang: "Polish", voice: '{Magdalena Kusa|magdalena-kusa (speaking & singing)' },
+  { lang: "<small>Brazilian</small> Portuguese", voice: '{Roberta Piragibe|roberta-piragibe} (speaking & singing)' },
+  { lang: "Portuguese", voice: '{Sissi Martins|sissi-martins} (speaking & singing?)' },
+  { lang: "Romanian", voice: '{Bianca Tabacu|bianca-tabacu} (speaking & singing)' },
+  { lang: "<small>Latin American</small> Spanish", voice: '{"Meli G" Melissa Gedeón|melissa-gedeon} (speaking & singing)' },
+  { lang: "<small>Castilian</small> Spanish", voice: '{Isabel Valls|isabel-valls} (speaking & singing?)' },
+  { lang: "Swedish", voice: '{Dominique Pålsson Wiklund|dominique-palsson} (speaking & singing?)' },
+  { lang: "Tamil", voice: '{Sowmiya S. / சௌமியா S.|sowmiya-s} (speaking) & {Haripriya Muralidhar / ஹரிப்ரியா|haripriya-muralidhar} (singing)' },
+  { lang: "Telugu", voice: '{R. Sailaja / ఆర్. శైలజ|r-sailaja} (speaking) & {Haripriya Muralidhar / హరిప్రియ|haripriya-muralidhar} (singing)' },
+  { lang: "Thai", voice: '{Natthacha Laohabut / ณัฐชา เลาหบุตร|natthacha-laohabut} (speaking & singing?)' },
+  { lang: "Turkish", voice: '{Nihan Omuz|nihan-omuz} (speaking & singing)' },
+  { lang: "Ukrainian", voice: '{Yelyzaveta Mastaieva / Єлизавета Мастаєва|yelyzaveta-mastaieva} (speaking & singing?)' },
+  { lang: "Vietnamese", voice: '{"Yoon Nguyên" Nguyễn Kim Nguyên|yoon-nguyen} (speaking & singing)' }
+];
+
+
+// ============================================================
+//  MODIFIE ICI : la liste des tableaux de voix existants.
+//  Un objet { "id-du-point-de-montage": tableau_de_données } — la clé
+//  à gauche est EXACTEMENT l'id que tu as mis sur le <div
+//  class="voice-table-mount" id="..."> plus haut dans le fichier (avec
+//  des tirets), la valeur à droite est le nom de la constante "const
+//  voices_xxx = [...]" (avec des underscores, obligatoire en JS).
+//  C'est le SEUL endroit à modifier quand tu ajoutes un film : plus
+//  besoin d'une ligne "renderVoiceTable(...)" séparée pour chacun, le
+//  script commun (character-scripts.html) se charge de tout relier.
+// ============================================================
+const voicesData = {
+  'voices-2026': voices_2026,
+};
+</script>
+
+{% include character-scripts.html %}
