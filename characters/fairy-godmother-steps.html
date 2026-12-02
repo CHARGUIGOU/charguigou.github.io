@@ -1,0 +1,136 @@
+---
+layout: null
+title: "Fairy Godmother"
+---
+<!-- GOOGLE FONTS -->
+<title>{{ page.title }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Arabic:wght@300..800&family=Noto+Sans+Armenian:wght@300..800&family=Noto+Sans+Bengali:wght@300..800&family=Noto+Sans+Devanagari:wght@300..800&family=Noto+Sans+Georgian:wght@300..800&family=Noto+Sans+Hebrew:wght@300..800&family=Noto+Sans+Kannada:wght@300..800&family=Noto+Sans+Malayalam:wght@300..800&family=Noto+Sans+Tamil:wght@300..800&family=Noto+Sans+Telugu:wght@300..800&family=Noto+Sans+Thai:wght@300..800&display=swap" rel="stylesheet">
+
+{% include character-style.html %}
+
+
+<!-- ============================================================
+     RETOUR
+     ============================================================ -->
+<a class="back-btn" href="/character-voices.html">← All characters</a>
+
+<!-- ============================================================
+     TITRE + RECHERCHE (gauche) / SOMMAIRE (droite)
+     Le sommaire de droite se remplit TOUT SEUL à partir des sections
+     film plus bas (voir le script en bas de page) : tu n'as jamais
+     besoin d'y toucher, même en ajoutant un nouveau film.
+     ============================================================ -->
+<div class="top-section">
+  <div class="top-left">
+    <h1 class="page-title">Fairy Godmother<br></h1>
+    <input type="text" id="langSearch" placeholder="Search a language or a voice actor...">
+    <div id="langResultInfo"></div>
+  </div>
+
+  <nav class="toc" id="toc">
+    <div class="toc-title">Appearances</div>
+    <ol id="tocList"></ol>
+  </nav>
+</div>
+
+<!-- ============================================================
+     FILM 1 : Steps (2026)
+     ============================================================ -->
+<section class="film-section" id="film-2026">
+  <div class="film-header">
+    {% include character-banner.html file="FairyGodmotherSteps2026Header.png" alt="Fairt Godmother Header" eager=true %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Steps <span class="film-year">(2026)</span></h2>
+    </div>
+  </div>
+
+  <div class="voice-table-mount" id="voices-2026"></div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+     <li></li>
+    </ul>
+  </div>
+</section>
+
+
+<div class="last-update">Last update - 2-Dec-2026</div>
+
+<!-- ============================================================
+     BOUTON RETOUR EN HAUT
+     MODIFIE ICI : la couleur du contour vient de --accent en haut du fichier
+     ============================================================ -->
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3c-1 0-1.8.8-1.8 1.8v6.4L8.6 9.6a1.6 1.6 0 0 0-2.3 2.2l4.2 4.4c.8.8 2.1.8 2.9 0l4.2-4.4a1.6 1.6 0 0 0-2.3-2.2l-1.6 1.6V4.8C13.8 3.8 13 3 12 3z" fill="#1a4a8a" transform="rotate(180 12 12)"/>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+//  DONNEES DES VOIX PAR FILM
+//  MODIFIE ICI : chaque entrée = { lang: "...", voice: "..." }.
+//  Le champ "voice" accepte du HTML libre (<small>, <b>, <i>, scripts natifs, etc.)
+// ============================================================
+
+const voices_2026 = [
+  { lang: "Arabic <small>(Egyptian & MSA)</small>", voice: '{Amany Al-Bahtity / أماني البحطيطي|lana-ezz-al-arab}' },
+  { lang: "Basque", voice: '{Monika Erdozia|monika-erdozia}' },
+  { lang: "Catalan", voice: '{Fina Rius|fina-rius}' },
+  { lang: "Croatian", voice: '{Mirela Brekalo|mirela-brekalo}' },
+  { lang: "Czech", voice: '{Jaroslava Brousková|jaroslava-brouskova}' },
+  { lang: "Danish", voice: '{Ann Hjort|ann-hjort}' },
+  { lang: "Dutch", voice: '{Hetty Heyting|hetty-heyting}' },
+  { lang: "English", voice: '{Bette Midler|bette-midler}' },
+  { lang: "Filipino", voice: '{Rowena Raganit|rowena-raganit}' },
+  { lang: "Finnish", voice: '{Carla Rindell|carla-rindell}' },
+  { lang: "Flemish", voice: '{Anne Mie Gils|anne-mie-gils}' },
+  { lang: "French", voice: '{Josiane Pinson|josiane-pinson}' },
+  { lang: "<small>Quebec</small> French", voice: '{Chantal Baril|chantal-baril}' },
+  { lang: "Galician", voice: '{Ana Maciñeiras|ana-macineiras}' },
+  { lang: "German", voice: '{Martina Treger|martina-treger}' },
+  { lang: "Greek", voice: '{ Ifiyénia Stáikou / Ιφιγένεια Στάικου|ifiyenia-staikou}' },
+  { lang: "Hebrew", voice: '{Yael Amit / יעל עמית|yael-amit}' },
+  { lang: "Hindi", voice: '{Urmilla Chatterjee / उर्मिला चटर्जी|urmilla-chatterjee}' },
+  { lang: "Hungarian", voice: '{Halász Aranka|halasz-aranka}' },
+  { lang: "Indonesian", voice: '{Beatrix Renita Purwiastanti|beatrix-renita-purwiastanti}' },
+  { lang: "Italian", voice: '{Antonella Giannini|antonella-giannini}' },
+  { lang: "Japanese", voice: '{Suzuki Reiko / 鈴木れい子|suzuki-reiko}' },
+  { lang: "Korean", voice: '{Lee Seon-ju / 이선주|lee-seon-ju}' },
+  { lang: "Malay", voice: '{Mardiana Ismail|mardiana-ismail}' },
+  { lang: "<small>Taiwanese</small> Mandarin", voice: '{Dù Sù-zhēn / 杜素真|du-su-zhen}' },
+  { lang: "Norwegian", voice: '{Ida Lind|ida-lind}' },
+  { lang: "Polish", voice: '{Anna Apostolakis-Gluzińska|anna-apostolakis-gluzinska}' },
+  { lang: "<small>Brazilian</small> Portuguese", voice: '{Marize Motta|marize-motta}' },
+  { lang: "Portuguese", voice: '{Isabel Ribas|isabel-ribas}' },
+  { lang: "Romanian", voice: '?' },
+  { lang: "<small>Latin American</small> Spanish", voice: '{Rebeca Manríquez|rebeca-manriquez}' },
+  { lang: "<small>Castilian</small> Spanish", voice: '{Fina Rius|fina-rius}' },
+  { lang: "Swedish", voice: '{Charlott Strandberg|charlott-strandberg}' },
+  { lang: "Tamil", voice: '{Jaya Geetha S. / ஜெயகீதா S.|jaya-geetha}' },
+  { lang: "Telugu", voice: '{Jaya Geetha S. / జయగీత ఎస్|jaya-geetha}' },
+  { lang: "Thai", voice: '{Charatkon Thipsi / จรัสกร ทิพย์ศรี|charatkon-thipsi}' },
+  { lang: "Turkish", voice: '{Özlem Abacı|ozlem-abaci}' },
+  { lang: "Ukrainian", voice: '{Olha Radchuk / Ольга Радчук|olha-radchuk}' },
+  { lang: "Vietnamese", voice: '{Phạm Thị Phương Minh|pham-thi-phuong-minh}' }
+];
+
+
+// ============================================================
+//  MODIFIE ICI : la liste des tableaux de voix existants.
+//  Un objet { "id-du-point-de-montage": tableau_de_données } — la clé
+//  à gauche est EXACTEMENT l'id que tu as mis sur le <div
+//  class="voice-table-mount" id="..."> plus haut dans le fichier (avec
+//  des tirets), la valeur à droite est le nom de la constante "const
+//  voices_xxx = [...]" (avec des underscores, obligatoire en JS).
+//  C'est le SEUL endroit à modifier quand tu ajoutes un film : plus
+//  besoin d'une ligne "renderVoiceTable(...)" séparée pour chacun, le
+//  script commun (character-scripts.html) se charge de tout relier.
+// ============================================================
+const voicesData = {
+  'voices-2026': voices_2026,
+};
+</script>
+
+{% include character-scripts.html %}
