@@ -1,0 +1,136 @@
+---
+layout: null
+title: "Prince Charming"
+---
+<!-- GOOGLE FONTS -->
+<title>{{ page.title }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Arabic:wght@300..800&family=Noto+Sans+Armenian:wght@300..800&family=Noto+Sans+Bengali:wght@300..800&family=Noto+Sans+Devanagari:wght@300..800&family=Noto+Sans+Georgian:wght@300..800&family=Noto+Sans+Hebrew:wght@300..800&family=Noto+Sans+Kannada:wght@300..800&family=Noto+Sans+Malayalam:wght@300..800&family=Noto+Sans+Tamil:wght@300..800&family=Noto+Sans+Telugu:wght@300..800&family=Noto+Sans+Thai:wght@300..800&display=swap" rel="stylesheet">
+
+{% include character-style.html %}
+
+
+<!-- ============================================================
+     RETOUR
+     ============================================================ -->
+<a class="back-btn" href="/character-voices.html">← All characters</a>
+
+<!-- ============================================================
+     TITRE + RECHERCHE (gauche) / SOMMAIRE (droite)
+     Le sommaire de droite se remplit TOUT SEUL à partir des sections
+     film plus bas (voir le script en bas de page) : tu n'as jamais
+     besoin d'y toucher, même en ajoutant un nouveau film.
+     ============================================================ -->
+<div class="top-section">
+  <div class="top-left">
+    <h1 class="page-title">Prince Charming<br></h1>
+    <input type="text" id="langSearch" placeholder="Search a language or a voice actor...">
+    <div id="langResultInfo"></div>
+  </div>
+
+  <nav class="toc" id="toc">
+    <div class="toc-title">Appearances</div>
+    <ol id="tocList"></ol>
+  </nav>
+</div>
+
+<!-- ============================================================
+     FILM 1 : Steps (2026)
+     ============================================================ -->
+<section class="film-section" id="film-2026">
+  <div class="film-header">
+    {% include character-banner.html file="PrinceSteps2026Header.png" alt="Prince Charming Header" eager=true %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Steps <span class="film-year">(2026)</span></h2>
+    </div>
+  </div>
+
+  <div class="voice-table-mount" id="voices-2026"></div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+     <li></li>
+    </ul>
+  </div>
+</section>
+
+
+<div class="last-update">Last update - 2-Dec-2026</div>
+
+<!-- ============================================================
+     BOUTON RETOUR EN HAUT
+     MODIFIE ICI : la couleur du contour vient de --accent en haut du fichier
+     ============================================================ -->
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3c-1 0-1.8.8-1.8 1.8v6.4L8.6 9.6a1.6 1.6 0 0 0-2.3 2.2l4.2 4.4c.8.8 2.1.8 2.9 0l4.2-4.4a1.6 1.6 0 0 0-2.3-2.2l-1.6 1.6V4.8C13.8 3.8 13 3 12 3z" fill="#1a4a8a" transform="rotate(180 12 12)"/>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+//  DONNEES DES VOIX PAR FILM
+//  MODIFIE ICI : chaque entrée = { lang: "...", voice: "..." }.
+//  Le champ "voice" accepte du HTML libre (<small>, <b>, <i>, scripts natifs, etc.)
+// ============================================================
+
+const voices_2026 = [
+  { lang: "Arabic <small>(Egyptian & MSA)</small>", voice: '{Mohammad Al-Badry / محمد البدري|mohammad-al-badry}' },
+  { lang: "Basque", voice: '{Julen Castillo|julen-castillo}' },
+  { lang: "Catalan", voice: '{Masumi Mutsuda|masumi-mutsuda}' },
+  { lang: "Croatian", voice: '{Luka Starman|luka-starman}' },
+  { lang: "Czech", voice: '{Robert Hájek|robert-hajek}' },
+  { lang: "Danish", voice: '{Lue Støvelbæk|lue-stovelbaek}' },
+  { lang: "Dutch", voice: '{Soy Kroon|soy-kroon}' },
+  { lang: "English", voice: '{Daniel Radcliffe|daniel-radcliffe}' },
+  { lang: "Filipino", voice: '{Alan James Moya|alan-james-moya}' },
+  { lang: "Finnish", voice: '{Henri Piispanen|henri-piispanen}' },
+  { lang: "Flemish", voice: '{Brent Pannier|brent-pannier}' },
+  { lang: "French", voice: '{Hugo Brunswick|hugo-brunswick}' },
+  { lang: "<small>Quebec</small> French", voice: '{Louis-Philippe Berthiaume|louis-philippe-berthiaume}' },
+  { lang: "Galician", voice: '{Gelos Rosado|gelos-rosado}' },
+  { lang: "German", voice: '{Jonas Lauenstein|jonas-lauenstein}' },
+  { lang: "Greek", voice: '{Stéfanos Sourrapás / Στέφανος Σουρραπάς|stefanos-sourrapas}' },
+  { lang: "Hebrew", voice: '{Gilan Shahaf / גילן שחף|gilan-shahaf}' },
+  { lang: "Hindi", voice: '{Rohan Rai / रोहन राय|rohan-rai}' },
+  { lang: "Hungarian", voice: '{Gacsal Ádám|gascal-adam}' },
+  { lang: "Indonesian", voice: '{Ian Saybani|ian-saybani}' },
+  { lang: "Italian", voice: "{Lorenzo d'Agata|lorenzo-dagata}" },
+  { lang: "Japanese", voice: '{Zenyōji Kyōhei / 善養寺恭平|zenyoji-kyohei}' },
+  { lang: "Korean", voice: '{Park Seong-tae / 박성태|park-seong-tae}' },
+  { lang: "Malay", voice: '{Irfan Ali|irfan-ali}' },
+  { lang: "<small>Taiwanese</small> Mandarin", voice: '{Lài Wěi / 賴緯|lai-wei}' },
+  { lang: "Norwegian", voice: '{Even Bergan|even-bergan}' },
+  { lang: "Polish", voice: '{Karol Jankiewicz|karol-jankiewicz}' },
+  { lang: "<small>Brazilian</small> Portuguese", voice: '{Charles Emmanuel|charles-emmanuel}' },
+  { lang: "Portuguese", voice: '{David Esteves|david-esteves}' },
+  { lang: "Romanian", voice: '{Victor Ion|victor-ion}' },
+  { lang: "<small>Latin American</small> Spanish", voice: '{Dalí Junior González|dali-junior-gonzalez}' },
+  { lang: "<small>Castilian</small> Spanish", voice: '{Masumi Mutsuda|masumi-mutsuda}' },
+  { lang: "Swedish", voice: '{Joakim Tidermark|joakim-tidermark}' },
+  { lang: "Tamil", voice: '{Khadeer Gani Khan / கதீர் கனி கான். P|khadeer-gani-khan}' },
+  { lang: "Telugu", voice: '{Khadeer Gani Khan / ఖదీర్ గనీ ఖాన్ . P|khadeer-gani-khan}' },
+  { lang: "Thai", voice: '{Khachonphop Inchin / ขจรภพ อินทร์ชิน|khachonphop-inchin}' },
+  { lang: "Turkish", voice: '{Efe Erkekli|efe-erkekli}' },
+  { lang: "Ukrainian", voice: '{Pavlo Skorokhodko / Павло Скороходько|pavlo-skorokhodko}' },
+  { lang: "Vietnamese", voice: '{Lễ Nguyễn|le-nguyen}' }
+];
+
+
+// ============================================================
+//  MODIFIE ICI : la liste des tableaux de voix existants.
+//  Un objet { "id-du-point-de-montage": tableau_de_données } — la clé
+//  à gauche est EXACTEMENT l'id que tu as mis sur le <div
+//  class="voice-table-mount" id="..."> plus haut dans le fichier (avec
+//  des tirets), la valeur à droite est le nom de la constante "const
+//  voices_xxx = [...]" (avec des underscores, obligatoire en JS).
+//  C'est le SEUL endroit à modifier quand tu ajoutes un film : plus
+//  besoin d'une ligne "renderVoiceTable(...)" séparée pour chacun, le
+//  script commun (character-scripts.html) se charge de tout relier.
+// ============================================================
+const voicesData = {
+  'voices-2026': voices_2026,
+};
+</script>
+
+{% include character-scripts.html %}
