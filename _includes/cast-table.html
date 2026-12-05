@@ -201,7 +201,9 @@
             {%- assign mv_parts = c2 | split: " + " -%}
             {%- assign mv_prev_br = false -%}
             {%- for mv in mv_parts -%}
-              {%- assign mv_t = mv | strip -%}
+              {%- assign mv_br = false -%}
+              {%- if mv contains '<br nosep>' %}{%- assign mv_br = true -%}{%- endif -%}
+              {%- assign mv_t = mv | remove: '<br nosep>' | strip -%}
               {%- assign mv_pp = mv_t | split: " (" -%}
               {%- assign mv_key = mv_pp[0] | strip -%}
               {%- assign mv_note = mv_t | remove_first: mv_pp[0] | strip -%}
@@ -212,7 +214,7 @@
                 {%- else -%}{{ mv_key }}{%- endif -%}
               {%- endif -%}
               {%- if mv_note != "" %} {{ mv_note }}{% endif -%}
-              {%- if mv_t contains '<br nosep>' -%}{%- assign mv_prev_br = true -%}{%- else -%}{%- assign mv_prev_br = false -%}{%- endif -%}
+              {%- if mv_br -%}<br nosep>{%- assign mv_prev_br = true -%}{%- else -%}{%- assign mv_prev_br = false -%}{%- endif -%}
             {%- endfor -%}
             {%- if c3 != "" %} {{ c3 }}{% endif -%}
           {%- elsif real -%}
