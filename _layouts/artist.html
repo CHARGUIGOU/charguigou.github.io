@@ -164,8 +164,10 @@
      on ne lit que les pages où cet artiste apparaît. Sinon : toutes les pages (mode d'origine). {% endcomment -%}
 {%- if site.data.appearances -%}
   {%- assign ap_hits = "" | split: "" -%}
+  {%- comment %} PERFORMANCE : les pages de doublage sont lues dans _data/dubpages.json (accès direct par chemin, tableau d'un seul élément),
+       au lieu d'une recherche dans toutes les pages du site (« site.pages | where: path »), très lente avec ~1 200 fiches. {% endcomment -%}
   {%- for ap_path in site.data.appearances[slug] -%}
-    {%- assign ap_hit = site.pages | where: "path", ap_path -%}
+    {%- if site.data.dubpages -%}{%- assign ap_hit = site.data.dubpages[ap_path] -%}{%- else -%}{%- assign ap_hit = site.pages | where: "path", ap_path -%}{%- endif -%}
     {%- assign ap_hits = ap_hits | concat: ap_hit -%}
   {%- endfor -%}
   {%- assign cp_a = ap_hits | where_exp: "p", "p.cast" -%}

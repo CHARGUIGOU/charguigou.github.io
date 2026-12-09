@@ -22,7 +22,6 @@
 {%- endcomment -%}
 {%- assign cs_src = include.src -%}{%- unless cs_src -%}{%- assign cs_src = page -%}{%- endunless -%}
 {%- assign cs_film = cs_src.film | default: page.film -%}
-{%- unless artist_pages -%}{%- assign artist_pages = site.pages | where_exp: "p", "p.artist" -%}{%- endunless -%}
 {%- assign colnames = cs_src.cast_columns | default: page.cast_columns | default: "Native name | Original name | Voices" | split: "|" -%}
 {%- comment -%}
   Vignettes des personnages dans ce tableau (réglage de la page : cast_images) :
@@ -209,7 +208,7 @@
               {%- assign mv_note = mv_t | remove_first: mv_pp[0] | strip -%}
               {%- unless forloop.first or mv_prev_br %} &amp; {% endunless -%}
               {%- if mv_key == "?" -%}?{%- else -%}
-                {%- assign mv_fiche = artist_pages | where: "artist", mv_key | first -%}
+                {%- assign mv_fiche = site.data.artist_index[mv_key] -%}
                 {%- if mv_fiche -%}<a class="actor-link" href="{{ mv_fiche.url }}">{% include artist-name.html a=mv_fiche %}</a>
                 {%- else -%}{{ mv_key }}{%- endif -%}
               {%- endif -%}
@@ -218,7 +217,7 @@
             {%- endfor -%}
             {%- if c3 != "" %} {{ c3 }}{% endif -%}
           {%- elsif real -%}
-            {%- assign fiche = artist_pages | where: "artist", c2 | first -%}
+            {%- assign fiche = site.data.artist_index[c2] -%}
             {%- if fiche -%}<a class="actor-link" href="{{ fiche.url }}">{% if c2_custom != "" %}{{ c2_custom }}{% else %}{% include artist-name.html a=fiche %}{% endif %}</a>
             {%- else -%}{{ c2 }}{%- endif -%}
             {%- if c3 != "" %} {{ c3 }}{% endif -%}

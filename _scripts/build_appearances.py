@@ -12,10 +12,15 @@ Le fichier est un SUR-ENSEMBLE volontaire : on garde toute page qui contient
 l'identifiant dans n'importe quel texte de son front matter. La fiche refait
 ensuite son tri exact. On ne peut donc pas perdre de crédit.
 
+Écrit aussi deux petits fichiers de données qui évitent à Jekyll de chercher dans toutes les pages du site
+(chaque recherche « site.pages | where: ... » coûte très cher : ~1 200 pages à convertir à chaque fois) :
+  - _data/artist_index.json : identifiant de l'artiste -> son front matter + son url (lu par artist-link, cast-cards, cast-table) ;
+  - _data/dubpages.json     : chemin d'une page de doublage -> [ses données utiles + son url] (lu par _layouts/artist.html).
+
 Usage (depuis la racine du dépôt) :
     python _scripts/build_appearances.py            # écrit _data/appearances.json
     python _scripts/build_appearances.py --check    # affiche seulement les stats
-Ne PAS committer _data/appearances.json : il est régénéré à chaque build.
+Ne PAS committer _data/appearances.json, artist_index.json ni dubpages.json : ils sont régénérés à chaque build.
 """
 import argparse, json, os, re, sys
 
@@ -54,6 +59,18 @@ def front_matter(path):
     return data if isinstance(data, dict) else None
 
 
+def page_url(rel, fm):
+    """Même adresse que Jekyll pour une page sans réglage particulier (artists/x.md -> /artists/x.html)."""
+    perma = fm.get("permalink")
+    if perma:
+        perma = str(perma)
+        return perma if perma.startswith("/") else "/" + perma
+    for ext in (".md", ".markdown"):
+        if rel.endswith(ext):
+            rel = rel[: -len(ext)] + ".html"
+    return "/" + rel
+
+
 def strings(node):
     if isinstance(node, str):
         yield node
@@ -74,7 +91,7 @@ def main():
     root = os.path.abspath(a.root)
     out = a.out or os.path.join(root, "_data", "appearances.json")
 
-    slugs, dub_pages = set(), []
+    slugs, dub_pages, index = set(), [], {}
     for p in walk(root):
         fm = front_matter(p)
         if not fm:
@@ -82,6 +99,9 @@ def main():
         rel = os.path.relpath(p, root).replace(os.sep, "/")
         if fm.get("artist"):
             slugs.add(str(fm["artist"]).strip())
+            entry = {k: v for k, v in fm.items() if k != "layout"}
+            entry["url"] = page_url(rel, fm)
+            index[str(fm["artist"]).strip()] = entry
         if fm.get("cast") or fm.get("tabs") or fm.get("staff"):
             dub_pages.append((rel, fm))
 
@@ -106,6 +126,20 @@ def main():
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(result, fh, ensure_ascii=False, indent=1)
     print("écrit :", os.path.relpath(out, root))
+
+    # Accès directs pour Jekyll (voir l'en-tête). Les dates YAML sont écrites en texte (« 1976-09-18 »), comme les lit le gabarit.
+    DUB_KEYS = ("title", "film", "year", "language", "cast", "tabs", "staff", "songs", "additional", "additional_intl", "choir")
+    dubpages = {}
+    for rel, fm in dub_pages:
+        d = {k: fm[k] for k in DUB_KEYS if k in fm}
+        d["url"] = page_url(rel, fm)
+        dubpages[rel] = [d]
+    outdir = os.path.dirname(out)
+    for name, data in (("artist_index.json", index), ("dubpages.json", dubpages)):
+        path = os.path.join(outdir, name)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False, default=str, separators=(",", ":"))
+        print("écrit :", os.path.relpath(path, root), "(%d entrées, %d Ko)" % (len(data), os.path.getsize(path) // 1024))
 
 
 if __name__ == "__main__":
