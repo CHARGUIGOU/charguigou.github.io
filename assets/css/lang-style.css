@@ -346,7 +346,7 @@ body, .film-title, .category-title, #filmSearch {
 .film-title.has-link:hover .film-year,
 .film-title.has-link:hover .film-name {
   color: #fff;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+  text-shadow: 0 0 3px rgba(0,0,0,0.9), 0 1px 6px rgba(0,0,0,1), 0 0 12px rgba(0,0,0,0.8);
 }
 
 .category-title img {
