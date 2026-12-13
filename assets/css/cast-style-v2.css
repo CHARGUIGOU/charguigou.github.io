@@ -1049,17 +1049,17 @@ body {
 
 /* Liens des anecdotes (trivia) et des sources : même survol que les noms des casts
    (transition vers le bleu pâle, sans soulignage). Au repos : bleu du site, sans violet « visité ». */
-.cast-trivia a,
-.cast-trivia a:visited,
-.sources-list a:not(.back-ref),
-.sources-list a:not(.back-ref):visited {
+.cast-wrap .cast-trivia a[href],
+.cast-wrap .cast-trivia a[href]:visited,
+.cast-wrap .sources-list a[href]:not(.back-ref),
+.cast-wrap .sources-list a[href]:not(.back-ref):visited {
   color: var(--link-color);
   text-decoration: none;
   transition: color 0.2s ease-in-out;
 }
-.cast-trivia a:hover,
-.sources-list a:not(.back-ref):hover,
-.sources-list .back-ref:hover {
+.cast-wrap .cast-trivia a[href]:hover,
+.cast-wrap .sources-list a[href]:not(.back-ref):hover,
+.cast-wrap .sources-list a[href].back-ref:hover {
   color: var(--actor-link-hover-color);
   text-decoration: none;
 }
