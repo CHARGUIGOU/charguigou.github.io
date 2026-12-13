@@ -1046,3 +1046,20 @@ body {
   pointer-events: none;
 }
 @keyframes lightbox-spin { to { transform: rotate(360deg); } }
+
+/* Liens des anecdotes (trivia) et des sources : même survol que les noms des casts
+   (transition vers le bleu pâle, sans soulignage). Au repos : bleu du site, sans violet « visité ». */
+.cast-trivia a,
+.cast-trivia a:visited,
+.sources-list a:not(.back-ref),
+.sources-list a:not(.back-ref):visited {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+.cast-trivia a:hover,
+.sources-list a:not(.back-ref):hover,
+.sources-list .back-ref:hover {
+  color: var(--actor-link-hover-color);
+  text-decoration: none;
+}
