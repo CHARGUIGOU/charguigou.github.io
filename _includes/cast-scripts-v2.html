@@ -182,6 +182,15 @@
   var nextBtn  = document.querySelector('.gallery-arrow.next');
   var images   = Array.prototype.slice.call(track.querySelectorAll('img'));
 
+  /* Légendes : un « <br> » écrit dans le texte devient un retour à la ligne (le reste est inséré tel quel, jamais en HTML) */
+  function setCaption(el, text) {
+    el.textContent = '';
+    text.split(/<br\s*\/?>/i).forEach(function (part, i) {
+      if (i) el.appendChild(document.createElement('br'));
+      el.appendChild(document.createTextNode(part.trim()));
+    });
+  }
+
   /* ----- Entoure chaque miniature d'un .gallery-item (+ voile de légende si data-caption) ----- */
   var items = images.map(function (img) {
     var item = document.createElement('div');
@@ -192,7 +201,7 @@
     if (text) {
       var cap = document.createElement('div');
       cap.className = 'gallery-caption';
-      cap.textContent = text;
+      setCaption(cap, text);
       item.appendChild(cap);
     }
     return item;
@@ -241,7 +250,7 @@
     bigImg.src = src;
     if (bigImg.complete && bigImg.naturalWidth) box.classList.remove('loading');   // déjà en cache : rien à attendre
     bigImg.alt = img.alt;
-    lbCaption.textContent = img.getAttribute('data-caption') || '';
+    setCaption(lbCaption, img.getAttribute('data-caption') || '');
     counter.textContent = (current + 1) + ' / ' + images.length;
     // On charge d'avance les deux voisines (suivante et précédente) : le clic sur une flèche devient quasi instantané
     preload(current + 1);

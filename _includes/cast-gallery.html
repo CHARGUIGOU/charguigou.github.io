@@ -4,6 +4,7 @@
   - fichier : nom du fichier (ex : Ralph_Breaks_the_Internet_Dutch_1.jpg). L'adresse complète est construite à partir de _data/images.yml.
     Une URL complète (http...) est aussi acceptée telle quelle.
   - légende (facultatif) : texte affiché au survol de la miniature et sous l'image ouverte (aussi utilisé comme alt).
+  - un « <br> » dans la légende = retour à la ligne (survol de la miniature et plein écran) : "Titre<br>29-Dec-1963"
   - recadrage (facultatif) : partie de l'image gardée dans la miniature carrée : north (haut, par défaut), center, south.
   HÉBERGEUR (front matter de la page) :
   - rien                     → Cloudinary (base + presets.gallery_thumb ; plein écran : gallery_full s'il est écrit, sinon l'image d'origine)
@@ -41,6 +42,6 @@
       {%- assign g_big = g_base | append: g_file -%}
     {%- endif -%}
   {%- endif -%}
-  {%- assign g_alt = g_cap | default: page.film | default: page.title %}
+  {%- assign g_alt = g_cap | replace: "<br>", " " | replace: "<br/>", " " | default: page.film | default: page.title %}
       <img src="{{ g_thumb }}" data-full="{{ g_big }}" alt="{{ g_alt | escape }}" loading="lazy" decoding="async"{% if g_cap != "" %} data-caption="{{ g_cap | escape }}"{% endif %}>
 {%- endfor %}
