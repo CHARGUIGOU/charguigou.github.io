@@ -2,6 +2,9 @@
   Tableau Technical Staff depuis page.staff. Une ligne = "personne(s) | poste".
   Plusieurs personnes : sépare par ; (elles s'affichent l'une sous l'autre).
   Une personne sans fiche, un studio : texte affiché tel quel, sans lien.
+  NOTE après un nom : "id-de-la-fiche (note)" affiche la note en petit après le nom, ex : "nikos-ellinaios (uncredited) | Lyrics".
+  La note n'est reconnue que si ce qui précède la parenthèse est l'identifiant d'une fiche ; sinon le texte est affiché tel quel.
+  Évite « ; » et « | » à l'intérieur d'une note (ils séparent les personnes et les colonnes).
   Page à onglets : passe src=tab (l'onglet) pour lire ses données au lieu de celles de la page (sinon : la page elle-même).
 {%- endcomment -%}
 <table class="staff-table">
@@ -12,7 +15,18 @@
       <tr><td class="staff-name{% if people.size > 1 %} staff-multi{% endif %}">
         {%- for person in people -%}
           {%- assign person_key = person | strip -%}
+          {%- assign person_note = "" -%}
+          {%- assign pk_last = person_key | slice: -1 -%}
+          {%- if pk_last == ")" and person_key contains " (" -%}
+            {%- assign pk_parts = person_key | split: " (" -%}
+            {%- assign pk_head = pk_parts[0] | split: "=" | first | strip -%}
+            {%- if site.data.artist_index[pk_head] -%}
+              {%- assign person_note = person_key | remove_first: pk_parts[0] | strip -%}
+              {%- assign person_key = pk_parts[0] | strip -%}
+            {%- endif -%}
+          {%- endif -%}
           {%- include artist-link.html who=person_key fmt="paren" -%}
+          {%- if person_note != "" %} <small class="staff-note">{{ person_note }}</small>{% endif -%}
           {%- unless forloop.last -%}<br>{%- endunless -%}
         {%- endfor -%}
       </td><td class="staff-role">{{ f[1] | strip }}</td></tr>
