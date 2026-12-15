@@ -1,0 +1,144 @@
+# ============================================================
+# PAGE UPDATES : UNE entrée par jour, dans n'importe quel ordre
+# (la page trie du plus récent au plus ancien et crée toute seule les titres d'année et de mois).
+#
+# Pour ajouter une mise à jour, copie un bloc et change la date + le texte :
+#   - date: 2026-12-20        (année-mois-jour, SANS guillemets)
+#     text: |                 (le « | » = le texte qui suit est pris tel quel : aucun souci de guillemets ni d'apostrophes)
+#       <i>Page updated</i> : ... <a href="/cast/xxx.html">Greek</a> ...<br>
+#       <i>New page</i> : ...
+#   Le texte est en HTML : garde les lignes du texte AU MÊME DÉCALAGE (2 espaces de plus que « text: »),
+#   et mets <br> en fin de ligne pour aller à la ligne.
+#   - nodate: true            (facultatif) : n'affiche pas la date devant le texte (message général).
+# ============================================================
+
+- date: 2026-12-15
+  text: |
+    <i>Page updated</i> : new information about the <a href="/cast/robin-hood-greek-cast.html" rel="noopener">Greek</a> cast and release of <i>Robin Hood</i> (1973).<br>
+    <i>Page updated</i> : new information about the <a href="/cast/the-aristocats-greek-cast.html" rel="noopener">Greek</a> cast and release of <i>The Aristocats</i> (1970).
+
+- date: 2026-12-14
+  text: |
+    <i>Page updated</i> : new information about the <a href="/cast/snow-white-and-the-seven-dwarfs-greek-cast.html" rel="noopener">Greek</a> cast and release of <i>Snow White and the Seven Dwarfs</i> (1937).<br>
+
+- date: 2026-12-13
+  text: |
+    <i>Page updated</i> : new information about the <a href="/cast/one-hundred-and-one-dalmatians-greek-cast.html" rel="noopener">Greek</a> cast and release of <i>One Hundred and One Dalmatians</i> (1961).<br>
+    <i>Page updated</i> : <a href="/languages/brazilian-portuguese.html" target="_blank" rel="noopener">Brazilian Portuguese credits</a>.<br>
+
+- date: 2026-12-08
+  text: |
+    <i>Page updated</i> : <a href="/languages/polish.html" target="_blank" rel="noopener">Polish credits</a>.<br>
+
+- date: 2026-12-06
+  text: |
+    <i>New page</i> : Hungarian cast of <a href="/cast/ralph-breaks-the-internet-hungarian-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
+
+- date: 2026-12-05
+  text: |
+    <i>New page</i> : Bulgarian cast of <a href="/cast/hexed-bulgarian-cast.html" target="_blank" rel="noopener">Hexed</a> (2026).<br>
+
+- date: 2026-12-02
+  text: |
+    Find the pages of voices for the <a href="/character-voices.html" target="_blank" rel="noopener"><b>Steps</b></a> characters.
+
+- date: 2026-11-28
+  text: |
+    <i>Page updated</i> : Greek cast of <a href="/cast/ralph-breaks-the-internet-greek-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
+
+- date: 2026-11-27
+  text: |
+    Addition of the voices of Aurora in new appearance: <a href="/characters/aurora.html#film-2026" target="_blank" rel="noopener">Sofia the First: Royal Magic - Holiday at Charmswell (S01E14)</a>.
+
+- date: 2026-11-22
+  text: |
+    <i>New page</i> : Vietnamese cast of <a href="/cast/hexed-vietnamese-cast.html" target="_blank" rel="noopener">Hexed</a> (2026).<br>
+
+- date: 2026-11-21
+  text: |
+    <i>New page</i> : French cast of <a href="/cast/ralph-breaks-the-internet-french-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
+    <i>New page</i> : Flemish cast of <a href="/cast/ralph-breaks-the-internet-flemish-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
+    <i>New page</i> : Finnish cast of <a href="/cast/ralph-breaks-the-internet-finnish-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
+
+- date: 2026-11-18
+  text: |
+    <i>New page</i> : Dutch cast of <a href="/cast/ralph-breaks-the-internet-dutch-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
+    Update of the voice page of <a href="/characters/jasmine.html" target="_blank" rel="noopener"><b>Jasmine</b></a>.
+
+- date: 2026-11-14
+  text: |
+    Update of the voice page of <a href="/characters/belle.html" target="_blank" rel="noopener"><b>Belle</b></a>.
+
+- date: 2026-11-12
+  text: |
+    <i>Page updated</i> : <a href="/languages/maori.html" target="_blank" rel="noopener">Māori credits</a>.<br>
+
+- date: 2026-11-10
+  text: |
+    <i>New Page</i> : list of voice for <a href="/characters/billie-doe.html" target="_blank" rel="noopener"><b>Billie Doe</b></a> from Disney's <i>Hexed</i> (2026).
+
+- date: 2026-11-08
+  text: |
+    Update of the voice page of <a href="/characters/ariel.html" target="_blank" rel="noopener"><b>Ariel</b></a>.
+
+- date: 2026-11-05
+  text: |
+    <i>Page updated</i> : <a href="/languages/norwegian.html" target="_blank" rel="noopener">Norwegian credits</a>.<br>
+    <i>New page</i> : Danish cast of <a href="/cast/ralph-breaks-the-internet-danish-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
+
+- date: 2026-11-03
+  text: |
+    <i>Page updated</i> : <a href="/languages/mandarin-chinese.html" target="_blank" rel="noopener">Mandarin Chinese credits</a>.<br>
+
+- date: 2026-11-02
+  text: |
+    <i>New page</i> : Czech cast of <a href="/cast/ralph-breaks-the-internet-czech-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
+
+- date: 2026-10-30
+  text: |
+    <i>Page updated</i> : Catalan cast of <a href="/cast/ralph-breaks-the-internet-catalan-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
+    <i>New page</i> : Brazilian Portuguese cast of <a href="/cast/beauty-and-the-beast-the-enchanted-christmas-brazilian-portuguese-cast.html" target="_blank" rel="noopener">Beauty and the Beast: The Enchanted Christmas</a> (1997).
+
+- date: 2026-10-29
+  text: |
+    <i>New page</i> : German cast of <a href="/cast/beauty-and-the-beast-the-enchanted-christmas-german-cast.html" target="_blank" rel="noopener">Beauty and the Beast: The Enchanted Christmas</a> (1997).
+
+- date: 2026-10-22
+  text: |
+    <i>New page</i> : opening of the tab <a href="/voice-artists.html" target="_blank" rel="noopener">Voice Artists</a> with artists' profiles being created upon new cast additions.<br>
+    <i>Page updated</i> : Cantonese cast of <a href="/cast/ralph-breaks-the-internet-cantonese-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018) to follow new update in artists' profiles.<br>
+    <i>New page</i> : Castilian Spanish cast of <a href="/cast/ralph-breaks-the-internet-castilian-spanish-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
+
+- date: 2026-10-17
+  text: |
+    <i>New page</i> : Cantonese cast of <a href="/cast/ralph-breaks-the-internet-cantonese-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
+
+- date: 2026-10-16
+  text: |
+    <i>Page updated</i> : Brazilian Portuguese cast of <a href="/cast/ralph-breaks-the-internet-brazilian-portuguese-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
+
+- date: 2026-10-11
+  text: |
+    <i>Page updated</i> : <a href="/languages/taiwanese-mandarin.html" target="_blank" rel="noopener">Taiwanese Mandarin credits</a>.<br>
+    <i>Page updated</i> : Arabic cast of <a href="/cast/ralph-breaks-the-internet-arabic-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
+
+- date: 2026-10-09
+  text: |
+    <i>New page</i> : Swedish cast of <a href="/cast/mary-poppins-returns-swedish-cast.html" target="_blank" rel="noopener">Mary Poppins Returns</a> (2018).
+
+- date: 2026-10-07
+  text: |
+    Update of the voice page of <a href="/characters/aurora.html" target="_blank" rel="noopener"><b>Aurora</b></a>.
+
+- date: 2026-09-28
+  text: |
+    Update of the voice pages of <a href="/characters/snowwhite.html" target="_blank" rel="noopener"><b>Snow White</b></a> and <a href="/characters/cinderella.html" target="_blank" rel="noopener"><b>Cinderella</b></a>.
+
+- date: 2026-08-01
+  nodate: true
+  text: |
+    Hello all - posts have been gradually fewer recently, for a reason : to prepare the progressive closing of WEEBLY in the following countries, I've decided to migrate to GitHub instead, which will give us assurance if someday the site closes in France or other major countries too; and to allow people from these countries below to still access my site and the information on it (unsure as of today whether they'll be able to access a WEEBLY site as visitors). However, it requires quite a lot of coding; I'm working on it as much as I can, but it takes some time. I'm working atm to recreate the characters' pages before doing any more cast pages. I'll try to work on these asap to post new cast.
+    Thanks everyone<br>
+    <br>
+    <b>Which countries will Weebly no longer be available in?</b><br>
+    Taiwan, Singapore, Malaysia, United Arab Emirates, Thailand, South Korea, Iceland, Barbados, Colombia, Chile, Turkey, Saudi Arabia, Costa Rica, Vietnam, Serbia, Egypt, Ecuador, Peru, Cambodia, Jordan, Kenya, Bahamas, Uruguay, Oman, Morocco, Tanzania, Pakistan, Nigeria, Mauritius, Bahrain, Aruba, Zambia, Bangladesh, Georgia, Laos, Bosnia and Herzegovina, Albania, French Polynesia, Azerbaijan, New Caledonia, Zimbabwe, Armenia, Paraguay, Moldova, Kazakhstan, Ukraine, Montenegro, Uzbekistan, Nepal, Sierra Leone, Russia, Belarus, Algeria, Andorra, Benin, Suriname, Palau, Gabon, Ghana, Cameroon, Côte d'Ivoire, Senegal, Ethiopia, Tajikistan, Uganda, Guinea, and Congo.

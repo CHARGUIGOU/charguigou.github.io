@@ -6,395 +6,59 @@ title: "Updates"
 <title>{{ page.title }}</title>
 <!-- GOOGLE FONT -->
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --page-margin: 10%;
-}
-
-body {
-  font-family: 'Open Sans', sans-serif !important;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* ============================================================
-   TITRE DE PAGE — le même bloc réutilisé tel quel que sur les
-   autres pages (Contact, Character Voices, etc.), pour rester
-   cohérent. MODIFIE ICI les 6 variables : c'est tout ce que tu as
-   à changer.
-   ============================================================ */
-:root {
-  --page-title-font: 'IM Fell English', serif;  /* police d'écriture */
-  --page-title-size: 30px;                       /* taille du texte */
-  --page-title-weight: 500;                      /* graisse : 100 (très fin) à 900 (très gras) */
-  --page-title-spacing: 2px;                     /* espacement entre les lettres */
-  --page-title-align: center;                    /* alignement : left / center / right */
-  --page-title-color: #222;                      /* couleur du texte */
-}
-
-.page-title {
-  font-family: var(--page-title-font);
-  font-size: var(--page-title-size);
-  font-weight: var(--page-title-weight);
-  letter-spacing: var(--page-title-spacing);
-  text-align: var(--page-title-align);
-  color: var(--page-title-color);
-  padding-top: 60px;   /* espace au-dessus, laissé à part : propre à chaque page si besoin */
-}
-
-/* Première lettre du titre en bleu du site (même bleu que le reste,
-   #2a5da0), légèrement plus grande que le reste du titre — réutilisé
-   tel quel sur les autres pages (Contact, Character Voices, etc.)
-   pour rester cohérent. */
-.page-title .title-accent {
-  color: #2a5da0;
-}
-.page-title .title-rest {
-  font-size: 0.85em; /* légèrement plus petit que la première lettre */
-}
-
-/* ============================================================
-   PAGE UPDATES
-   MODIFIE ICI : largeur du contenu, couleurs, espacements
-   ============================================================ */
-:root {
-  --updates-max-width: 640px;        /* largeur de tout ce qui garde la marge : annonce, titres de mois (centrés) */
-  --update-date-indent: 8px;         /* retrait des dates par rapport au texte en dessous (0px = alignées) */
-  --updates-list-max-width: 860px;   /* largeur MAXIMALE des blocs de texte des mises à jour (.update-list) : plus grand = texte moins "bloc" */
-  --updates-accent: #d9534f;   /* couleur de l'année en haut de page uniquement */
-}
-
-.updates-wrap {
-  max-width: var(--updates-list-max-width);
-  margin: 0 auto 80px;
-  padding: 0 20px;
-  box-sizing: border-box;
-}
-
-/* Année affichée juste sous le titre, en rouge, façon "sous-titre" */
-.updates-year {
-  text-align: center;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--updates-accent);
-  margin: 6px 0 40px;
-}
-
-/* ============================================================
-   ANNONCE (optionnelle) — reste toujours en haut de page, avant
-   les blocs par mois : c'est un message "épinglé", pas une entrée
-   datée parmi les autres.
-   MODIFIE ICI : laisse ce bloc vide/commenté si tu n'as rien à
-   annoncer pour l'instant — voir plus bas dans le HTML.
-   ============================================================ */
-.updates-announcement {
-  background: #f7f7f7;
-  border-radius: 10px;
-  padding: 20px 24px;
-  margin: 0 auto 50px;
-  max-width: calc(var(--updates-max-width) - 40px);   /* garde la largeur (et donc la marge) d'origine */
-  box-sizing: border-box;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #444;
-  text-align: center;
-}
-.updates-announcement-title {
-  text-align: center;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  font-size: 13px;
-  color: #222;
-  margin-bottom: 12px;
-}
-.updates-announcement a {
-  color: #2a5da0;
-}
-.updates-announcement-sign {
-  text-align: center;
-  margin-top: 14px;
-  font-family: 'Lavishly Yours', cursive;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 22px;
-  letter-spacing: 1.5px;
-  color: #2a5da0;
-}
-
-/* ============================================================
-   UN BLOC PAR MOIS
-   MODIFIE ICI : ajoute un .update-month par mois qui a des entrées,
-   dans l'ordre du plus récent au plus ancien.
-   ============================================================ */
-.update-month {
-  margin-bottom: 40px;
-}
-.update-month-title {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  color: #222;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #e2e2e2;
-  margin: 0 auto 16px;   /* centré au milieu de la page malgré la largeur réduite */
-  text-align: center;
-  width: calc((var(--updates-max-width) - 40px) * 0.55);   /* ligne + titre plus étroits que la liste des updates en dessous (même largeur qu'avant : 55 % de la colonne d'origine) */
-  max-width: 100%;
-  min-width: 160px;       /* pour que "September" ait toujours la place, même sur petit écran */
-}
-
-/* La liste des updates est PLUS LARGE que le reste (annonce, titres de mois) :
-   sa largeur max se règle avec --updates-list-max-width dans :root. */
-.update-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.update-list li {
-  margin-bottom: 14px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #333;
-}
-
-/* Date de chaque entrée : même effet lumineux bleu (dégradé radial
-   qui pulse et dérive doucement) que les titres de saga et le
-   bandeau de secours des pages de personnages — voir
-   characters_index.html pour l'original de ces animations. */
-.update-date {
-  display: block;
-  font-size: 12px; /* légèrement plus petit que le texte de l'update */
-  font-weight: 700;
-  margin: 0 0 2px var(--update-date-indent);
-  background: radial-gradient(circle, #2a5da0 0%, #0d2c54 70%);
-  background-size: 250% 250%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;   /* nécessaire sur Safari en plus de color:transparent */
-  color: transparent;
-  animation: updateDateGlow 4s ease-in-out infinite, updateDateDrift 6s ease-in-out infinite;
-}
-
-/* Intensité de la lueur : ajuste 0.85 / 1.3 pour plus ou moins marqué */
-@keyframes updateDateGlow {
-  0%, 100% { filter: brightness(0.85); }
-  50% { filter: brightness(1.3); }
-}
-
-/* Déplacement du point de lumière à l'intérieur du texte */
-@keyframes updateDateDrift {
-  0%   { background-position: 30% 40%; }
-  25%  { background-position: 65% 30%; }
-  50%  { background-position: 70% 65%; }
-  75%  { background-position: 35% 70%; }
-  100% { background-position: 30% 40%; }
-}
-
-.update-list a {
-  color: #2a5da0;
-  font-weight: 600;
-  text-decoration: none;
-}
-.update-list a:hover {
-  text-decoration: underline;
-}
-</style>
+<!-- Tout le style (titre, couleurs, largeurs) est dans assets/css/updates.css : c'est CE fichier qu'il faut modifier pour changer l'apparence. -->
+<link rel="stylesheet" href="{{ '/assets/css/updates.css' | relative_url }}">
 
 <div class="page-title"><span class="title-accent">U</span><span class="title-rest">PDATES</span></div>
-
-<!-- MODIFIE ICI : l'année affichée en rouge sous le titre -->
-<div class="updates-year">2026</div>
 
 <div class="updates-wrap">
 
   <!-- ============================================================
-       ANNONCE (optionnelle) — reste TOUJOURS tout en haut, avant les
-       blocs par mois, quel que soit le nombre de mois en dessous.
-       MODIFIE ICI : supprime ou vide ce bloc si tu n'as rien à dire
-       en ce moment, ou remplace le texte par ton propre message.
+       ANNONCE (optionnelle) — toujours tout en haut. Supprime ce bloc si tu n'as rien à dire.
        ============================================================ -->
   <div class="updates-announcement">
     <div class="updates-announcement-title">Announcement</div>
-    <p>
-      Welcome to the updated site hosted by GitHub<br>Find the new updates below!
-    </p>
+    <p>Welcome to the updated site hosted by GitHub<br>Find the new updates below!</p>
     <div class="updates-announcement-sign">Charguigou</div>
   </div>
 
   <!-- ============================================================
-       BLOCS PAR MOIS — un .update-month par mois, du plus récent au
-       plus ancien. Chaque <li> commence par une date (.update-date),
-       suivie du texte de la mise à jour ; utilise des <a> normaux
-       pour lier les personnages ou pages concernées.
+       LES MISES À JOUR viennent de _data/updates.yml : c'est LÀ qu'on ajoute une entrée (une par jour).
+       Cette boucle trie du plus récent au plus ancien et crée toute seule le titre de chaque année
+       (en rouge) et de chaque mois, il n'y a rien à modifier ici.
        ============================================================ -->
-
-  <div class="update-month">
-    <div class="update-month-title">December</div>
-    <ul class="update-list">
-      <li>
-        <span class="update-date">2026.12.15</span>
-        <i>Page updated</i> : new information about the <a href="/cast/robin-hood-greek-cast.html" rel="noopener">Greek</a> cast and release of <i>Robin Hood</i> (1973).<br>
-        <i>Page updated</i> : new information about the <a href="/cast/the-aristocats-greek-cast.html" rel="noopener">Greek</a> cast and release of <i>The Aristocats</i> (1970).
-      </li>
-      <li>
-        <span class="update-date">2026.12.14</span>
-        <i>Page updated</i> : new information about the <a href="/cast/snow-white-and-the-seven-dwarfs-greek-cast.html" rel="noopener">Greek</a> cast and release of <i>Snow White and the Seven Dwarfs</i> (1937).<br>
-      </li>
-      <li>
-        <span class="update-date">2026.12.13</span>
-        <i>Page updated</i> : new information about the <a href="/cast/one-hundred-and-one-dalmatians-greek-cast.html" rel="noopener">Greek</a> cast and release of <i>One Hundred and One Dalmatians</i> (1961).<br>
-        <i>Page updated</i> : <a href="/languages/brazilian-portuguese.html" target="_blank" rel="noopener">Brazilian Portuguese credits</a>.<br>
-      </li>
-      <li>
-        <span class="update-date">2026.12.08</span>
-        <i>Page updated</i> : <a href="/languages/polish.html" target="_blank" rel="noopener">Polish credits</a>.<br>
-      </li>
-      <li>
-        <span class="update-date">2026.12.06</span>
-        <i>New page</i> : Hungarian cast of <a href="/cast/ralph-breaks-the-internet-hungarian-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
-      </li>
-      <li>
-        <span class="update-date">2026.12.05</span>
-        <i>New page</i> : Bulgarian cast of <a href="/cast/hexed-bulgarian-cast.html" target="_blank" rel="noopener">Hexed</a> (2026).<br>
-      </li>
-      <li>
-        <span class="update-date">2026.12.02</span>
-        Find the pages of voices for the <a href="/character-voices.html" target="_blank" rel="noopener"><b>Steps</b></a> characters.
-      </li>
+  {%- assign ups = site.data.updates | sort: "date" | reverse -%}
+  {%- assign cur_year = "" -%}
+  {%- assign cur_month = "" -%}
+  {%- for u in ups -%}
+    {%- assign u_year = u.date | date: "%Y" -%}
+    {%- assign u_month = u.date | date: "%Y-%m" -%}
+    {%- if u_month != cur_month -%}
+      {%- unless forloop.first %}
     </ul>
-  </div>
-
-  <div class="update-month">
-    <div class="update-month-title">November</div>
+  </section>
+      {%- endunless %}
+      {%- if u_year != cur_year %}
+  <h2 class="updates-year">{{ u_year }}</h2>
+        {%- assign cur_year = u_year -%}
+      {%- endif %}
+  <section class="update-month">
+    <h3 class="update-month-title">{{ u.date | date: "%B" }}</h3>
     <ul class="update-list">
+      {%- assign cur_month = u_month -%}
+    {%- endif %}
       <li>
-        <span class="update-date">2026.11.28</span>
-        <i>Page updated</i> : Greek cast of <a href="/cast/ralph-breaks-the-internet-greek-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
+        {%- unless u.nodate %}
+        <time class="update-date" datetime="{{ u.date | date: '%F' }}">{{ u.date | date: "%Y.%m.%d" }}</time>
+        {%- endunless %}
+        {{ u.text | strip }}
       </li>
-      <li>
-        <span class="update-date">2026.11.27</span>
-        Addition of the voices of Aurora in new appearance: <a href="/characters/aurora.html#film-2026" target="_blank" rel="noopener">Sofia the First: Royal Magic - Holiday at Charmswell (S01E14)</a>.
-      </li>
-      <li>
-        <span class="update-date">2026.11.22</span>
-        <i>New page</i> : Vietnamese cast of <a href="/cast/hexed-vietnamese-cast.html" target="_blank" rel="noopener">Hexed</a> (2026).<br>
-      </li>
-      <li>
-        <span class="update-date">2026.11.21</span>
-        <i>New page</i> : French cast of <a href="/cast/ralph-breaks-the-internet-french-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
-        <i>New page</i> : Flemish cast of <a href="/cast/ralph-breaks-the-internet-flemish-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
-        <i>New page</i> : Finnish cast of <a href="/cast/ralph-breaks-the-internet-finnish-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
-      </li>
-      <li>
-        <span class="update-date">2026.11.18</span>
-        <i>New page</i> : Dutch cast of <a href="/cast/ralph-breaks-the-internet-dutch-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
-        Update of the voice page of <a href="/characters/jasmine.html" target="_blank" rel="noopener"><b>Jasmine</b></a>.
-      </li>
-      <li>
-        <span class="update-date">2026.11.14</span>
-        Update of the voice page of <a href="/characters/belle.html" target="_blank" rel="noopener"><b>Belle</b></a>.
-      </li>
-      <li>
-        <span class="update-date">2026.11.12</span>
-        <i>Page updated</i> : <a href="/languages/maori.html" target="_blank" rel="noopener">Māori credits</a>.<br>
-      </li>
-      <li>
-        <span class="update-date">2026.11.10</span>
-        <i>New Page</i> : list of voice for <a href="/characters/billie-doe.html" target="_blank" rel="noopener"><b>Billie Doe</b></a> from Disney's <i>Hexed</i> (2026).
-      </li>
-      <li>
-        <span class="update-date">2026.11.08</span>
-        Update of the voice page of <a href="/characters/ariel.html" target="_blank" rel="noopener"><b>Ariel</b></a>.
-      </li>
-      <li>
-        <span class="update-date">2026.11.05</span>
-        <i>Page updated</i> : <a href="/languages/norwegian.html" target="_blank" rel="noopener">Norwegian credits</a>.<br>
-        <i>New page</i> : Danish cast of <a href="/cast/ralph-breaks-the-internet-danish-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
-      </li>
-      <li>
-        <span class="update-date">2026.11.03</span>
-        <i>Page updated</i> : <a href="/languages/mandarin-chinese.html" target="_blank" rel="noopener">Mandarin Chinese credits</a>.<br>
-      </li>
-      <li>
-        <span class="update-date">2026.11.02</span>
-        <i>New page</i> : Czech cast of <a href="/cast/ralph-breaks-the-internet-czech-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
-      </li>
+  {%- endfor %}
+  {%- if ups.size > 0 %}
     </ul>
-  </div>
+  </section>
+  {%- endif %}
 
-  <div class="update-month">
-    <div class="update-month-title">October</div>
-    <ul class="update-list">
-      <li>
-        <span class="update-date">2026.10.30</span>
-        <i>Page updated</i> : Catalan cast of <a href="/cast/ralph-breaks-the-internet-catalan-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).<br>
-        <i>New page</i> : Brazilian Portuguese cast of <a href="/cast/beauty-and-the-beast-the-enchanted-christmas-brazilian-portuguese-cast.html" target="_blank" rel="noopener">Beauty and the Beast: The Enchanted Christmas</a> (1997).
-      </li>
-      <li>
-        <span class="update-date">2026.10.29</span>
-        <i>New page</i> : German cast of <a href="/cast/beauty-and-the-beast-the-enchanted-christmas-german-cast.html" target="_blank" rel="noopener">Beauty and the Beast: The Enchanted Christmas</a> (1997).
-      </li>
-      <li>
-        <span class="update-date">2026.10.22</span>
-        <i>New page</i> : opening of the tab <a href="/voice-artists.html" target="_blank" rel="noopener">Voice Artists</a> with artists' profiles being created upon new cast additions.<br>
-        <i>Page updated</i> : Cantonese cast of <a href="/cast/ralph-breaks-the-internet-cantonese-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018) to follow new update in artists' profiles.<br>
-        <i>New page</i> : Castilian Spanish cast of <a href="/cast/ralph-breaks-the-internet-castilian-spanish-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
-      </li>
-      <li>
-        <span class="update-date">2026.10.17</span>
-        <i>New page</i> : Cantonese cast of <a href="/cast/ralph-breaks-the-internet-cantonese-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
-      </li>
-      <li>
-        <span class="update-date">2026.10.16</span>
-        <i>Page updated</i> : Brazilian Portuguese cast of <a href="/cast/ralph-breaks-the-internet-brazilian-portuguese-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
-      </li>
-      <li>
-        <span class="update-date">2026.10.11</span>
-        <i>Page updated</i> : <a href="/languages/taiwanese-mandarin.html" target="_blank" rel="noopener">Taiwanese Mandarin credits</a>.<br>
-        <i>Page updated</i> : Arabic cast of <a href="/cast/ralph-breaks-the-internet-arabic-cast.html" target="_blank" rel="noopener">Ralph Breaks the Internet</a> (2018).
-      </li>
-      <li>
-        <span class="update-date">2026.10.09</span>
-        <i>New page</i> : Swedish cast of <a href="/cast/mary-poppins-returns-swedish-cast.html" target="_blank" rel="noopener">Mary Poppins Returns</a> (2018).
-      </li>
-      <li>
-        <span class="update-date">2026.10.07</span>
-        Update of the voice page of <a href="/characters/aurora.html" target="_blank" rel="noopener"><b>Aurora</b></a>.
-      </li>
-    </ul>
-  </div>
-
-  <div class="update-month">
-    <div class="update-month-title">September</div>
-    <ul class="update-list">
-      <li>
-        <span class="update-date">2026.09.28</span>
-        Update of the voice pages of <a href="/characters/snowwhite.html" target="_blank" rel="noopener"><b>Snow White</b></a> and <a href="/characters/cinderella.html" target="_blank" rel="noopener"><b>Cinderella</b></a>.
-      </li>
-    </ul>
-  </div>
-
-  <div class="update-month">
-    <div class="update-month-title">August</div>
-    <ul class="update-list">
-      <li>
-        Hello all - posts have been gradually fewer recently, for a reason : to prepare the progressive closing of WEEBLY in the following countries, I've decided to migrate to GitHub instead, which will give us assurance if someday the site closes in France or other major countries too; and to allow people from these countries below to still access my site and the information on it (unsure as of today whether they'll be able to access a WEEBLY site as visitors). However, it requires quite a lot of coding; I'm working on it as much as I can, but it takes some time. I'm working atm to recreate the characters' pages before doing any more cast pages. I'll try to work on these asap to post new cast.
-Thanks everyone<br>
-        <br>
-        <b>Which countries will Weebly no longer be available in?</b><br>
-Taiwan, Singapore, Malaysia, United Arab Emirates, Thailand, South Korea, Iceland, Barbados, Colombia, Chile, Turkey, Saudi Arabia, Costa Rica, Vietnam, Serbia, Egypt, Ecuador, Peru, Cambodia, Jordan, Kenya, Bahamas, Uruguay, Oman, Morocco, Tanzania, Pakistan, Nigeria, Mauritius, Bahrain, Aruba, Zambia, Bangladesh, Georgia, Laos, Bosnia and Herzegovina, Albania, French Polynesia, Azerbaijan, New Caledonia, Zimbabwe, Armenia, Paraguay, Moldova, Kazakhstan, Ukraine, Montenegro, Uzbekistan, Nepal, Sierra Leone, Russia, Belarus, Algeria, Andorra, Benin, Suriname, Palau, Gabon, Ghana, Cameroon, Côte d'Ivoire, Senegal, Ethiopia, Tajikistan, Uganda, Guinea, and Congo.
-      </li>
-    </ul>
-
-    <ul class="update-list">
-<div style="text-align:center;">
-  <li><a href="https://disneyinternationaldubbings.weebly.com/2026.html" target="_blank" rel="noopener">Previously...</a></li>
-</div>
-    </ul>
-
-  </div>
+  <p class="updates-previous"><a href="https://disneyinternationaldubbings.weebly.com/2026.html" target="_blank" rel="noopener">Previously...</a></p>
 
 </div>
