@@ -33,6 +33,7 @@ body {
   text-align: var(--page-title-align);
   color: var(--page-title-color);
   padding-top: 60px;   /* espace au-dessus, laissé à part : propre à chaque page si besoin */
+  padding-bottom: 30px;   /* espace entre le titre et le bloc d'annonce */
 }
 
 /* Première lettre du titre en bleu du site (même bleu que le reste,
@@ -192,9 +193,11 @@ body {
   color: #2a5da0;
   font-weight: 600;
   text-decoration: none;
+  transition: color 0.2s ease-in-out;
 }
 .update-list a:hover {
-  text-decoration: underline;
+  color: #7aa9de;   /* même bleu pâle que le survol des noms dans les casts */
+  text-decoration: none;
 }
 
 /* Lien « Previously... » tout en bas */
@@ -207,7 +210,9 @@ body {
   color: #2a5da0;
   font-weight: 600;
   text-decoration: none;
+  transition: color 0.2s ease-in-out;
 }
 .updates-previous a:hover {
-  text-decoration: underline;
+  color: #7aa9de;
+  text-decoration: none;
 }
