@@ -240,7 +240,7 @@
       {%- endif -%}
       {%- if c2_hit -%}
         {%- assign found = found | plus: 1 -%}
-        {%- assign cur_e_txt = cur_e | replace: "<br/>", " " | replace: "<br>", " " | strip_html -%}
+        {%- assign cur_e_txt = cur_e | replace: "<br/>", " – " | replace: "<br>", " – " | strip_html -%}
         {%- assign roles = roles | append: '<div class="role-line"><span class="role-img">' -%}
         {%- assign row_i = f[4] | default: "" | strip -%}
 {%- if c0 == "" and c1 == "" and row_i != "" -%}{%- assign img_key = row_i -%}{%- else -%}{%- assign img_key = cur_i -%}{%- endif -%}
@@ -292,7 +292,7 @@
             {%- assign song_cov = song_cov | append: t_tok -%}
             {%- assign found = found | plus: 1 -%}
             {%- assign song_lines = song_lines | plus: 1 -%}
-            {%- assign t_name = t_obj.name | default: t_role | replace: "<br/>", " " | replace: "<br>", " " | strip_html | strip -%}
+            {%- assign t_name = t_obj.name | default: t_role | replace: "<br/>", " – " | replace: "<br>", " – " | strip_html | strip -%}
             {%- capture t_url -%}{% include character-image.html key=t_role film=p_film %}{%- endcapture -%}
             {%- assign roles = roles | append: '<div class="role-line"><span class="role-img">' -%}
             {%- if t_url != "" -%}{%- assign roles = roles | append: '<img src="' | append: t_url | append: '" alt="" loading="lazy" ' | append: img_fb | append: '>' -%}{%- endif -%}
@@ -464,7 +464,7 @@
         {%- assign t_role = pr[1] | default: "" | strip -%}
         {%- comment %} rôle = id d'un personnage du tableau -> son nom (sinon texte libre tel quel) {% endcomment -%}
         {%- assign t_role_obj = site.data.characters.by_id[t_role] -%}
-        {%- if t_role_obj and t_role_obj.name -%}{%- assign t_role = t_role_obj.name | replace: "<br/>", " " | replace: "<br>", " " | strip_html | strip -%}{%- endif -%}
+        {%- if t_role_obj and t_role_obj.name -%}{%- assign t_role = t_role_obj.name | replace: "<br/>", " – " | replace: "<br>", " – " | strip_html | strip -%}{%- endif -%}
         {%- assign sfound2 = sfound2 | plus: 1 -%}
         {%- assign sroles2 = sroles2 | append: '<div class="role-line"><span class="role-text">« ' | append: s_eng | append: " »" -%}
         {%- if t_role != "" -%}{%- assign sroles2 = sroles2 | append: " <i>as " | append: t_role | append: "</i>" -%}{%- endif -%}
