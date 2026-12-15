@@ -64,7 +64,12 @@
     var label = t.alt || '';
     if (!label) { var rl = t.closest('.role-line'); var rt = rl && rl.querySelector('.role-text'); if (rt) label = rt.textContent.replace(/\s+/g, ' ').trim(); }
     big.alt = label;
-    cap.textContent = label;
+    cap.textContent = '';
+    var lbl = t.getAttribute('data-label');
+    (lbl ? lbl.split('|') : [label]).forEach(function (part, k) {   /* « | » = retour à la ligne (vient d'un <br> du cast) */
+      if (k) cap.appendChild(document.createElement('br'));
+      cap.appendChild(document.createTextNode(part.trim()));
+    });
     box.classList.add('open');
     box.setAttribute('aria-hidden', 'false');
     preload(cur + 1); preload(cur - 1);   /* images voisines : le défilement est instantané */
