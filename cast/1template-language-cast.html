@@ -84,7 +84,8 @@ language: "Language"
 #   ex : "Cantonese name | Original name | Voices".
 #   cast_subtitle (facultatif) = petit texte à côté du titre « Cast », ex : cast_subtitle: "(Hybrid MSA/Egyptian dub)".
 # ============================================================
-cast_columns: "Language name | Original name | Voices"
+
+  cast_columns: "Language name | Original name | Voices"
 # cast_subtitle: "(petit texte à côté du titre Cast)"   # facultatif
 
 # VIGNETTES DES PERSONNAGES dans ce tableau (une colonne de petites images à gauche) :
@@ -266,9 +267,7 @@ gallery:
 
 {% include cast-style-v2.html %}
 <style>
-/* RÉGLAGES PROPRES À CETTE PAGE : ces valeurs écrasent les valeurs par défaut de
-   _includes/cast-style-v2.html (liste complète des réglages dans ce fichier). Ajoute ici
-   toute autre variable à changer sur cette page seulement. */
+/* RÉGLAGES PROPRES À CETTE PAGE : ces valeurs écrasent les valeurs par défaut de _includes/cast-style-v2.html (liste complète des réglages dans ce fichier). Ajoute ici toute autre variable à changer sur cette page seulement. */
 :root {
 
   /* ---------- TITRE DU FILM ---------- */
@@ -301,20 +300,14 @@ gallery:
   <div class="cast-title-english">Film Title</div>
   <hr class="cast-hr">
 
-  <!-- COMÉDIENS (cartes photo) et TABLEAU CAST : générés depuis le front matter tout en haut
-       (cards: et cast:) et depuis les fiches du dossier artists/. -->
+  <!-- COMÉDIENS (cartes photo) et TABLEAU CAST : générés depuis le front matter tout en haut (cards: et cast:) et depuis les fiches du dossier artists/. -->
   {% include cast-cards.html %}
 
   {% include cast-table.html %}
 
   <!-- ============================================================
        ENCADRÉS OPTIONNELS "ADDITIONAL VOICES" / "CHOIR"
-       Ils s'affichent ou non selon les interrupteurs tout en haut du
-       fichier (show_additional_voices / show_choir / show_songs).
-       MODIFIE ICI : un <div> par personne, "Nom / Nom natif". Ils se
-       rangent ligne par ligne (Nom 1 à gauche, Nom 2 à droite, Nom 3
-       à gauche...), colonne de gauche alignée à droite, colonne de
-       droite alignée à gauche.
+       Ils s'affichent ou non selon les interrupteurs tout en haut du fichier (show_additional_voices / show_choir / show_songs).
        ============================================================ -->
   {% if page.show_additional_voices %}
   <div class="info-box" id="additional-voices">
@@ -337,16 +330,7 @@ gallery:
   {% endif %}
 
   <!-- ============================================================
-       ENCADRÉ "SONGS" — un .song-item par chanson.
-       Film sans chansons ? Mets show_songs: false tout en haut du fichier.
-       MODIFIE ICI : titre natif en texte simple (il reste en gras
-       même avec un "? »" quand tu ne le connais pas) ; si tu as un
-       vrai lien (vidéo/source), entoure-le d'un <a href="..."> pour
-       qu'il devienne bleu avec soulignement au survol. Titre anglais
-       entre parenthèses, puis la ligne "performed by" avec un acteur
-       par personnage, séparés par " ; ", et "& Choir" à la fin si
-       besoin. Italique : uniquement "performed by :" et le nom du
-       personnage, via <i>...</i> (tout le reste est en texte normal).
+       ENCADRÉ "SONGS" 
        ============================================================ -->
   {% if page.show_songs %}
   <div class="info-box" id="songs">
@@ -360,8 +344,6 @@ gallery:
 
   <!-- ============================================================
        ENCADRÉ "TECHNICAL STAFF" — une ligne par poste.
-       MODIFIE ICI : "?" si tu ne connais pas le nom. Le studio tout
-       en bas reste en italique, centré, tout en MAJUSCULES.
        ============================================================ -->
   <div class="info-box" id="staff">
     <div class="info-box-title">Technical Staff</div>
@@ -372,8 +354,7 @@ gallery:
   <hr class="cast-hr" style="margin-top:30px;">
 
   <!-- ============================================================
-       TRIVIA — une <li> par anecdote (supprime le bloc entier s'il
-       n'y en a aucune pour cette page).
+       TRIVIA — une <li> par anecdote 
        ============================================================ -->
   <ul class="cast-trivia">
     <li>Release date :<br>
@@ -387,19 +368,6 @@ gallery:
     </li>
   </ul>
 
-  <!-- ============================================================
-       GALERIE (diaporama) — MODIFIE ICI : un <img> par image, dans
-       l'ordre voulu. Les miniatures s'affichent en carré (recadrées
-       au centre) ; s'il y en a trop pour la largeur de la page, des
-       flèches apparaissent pour les faire défiler. Au clic, la
-       galerie s'ouvre en plein écran (flèches, clavier, Échap).
-       - data-caption="..." (optionnel) : légende affichée au survol
-         de la miniature (voile bleu) et sous l'image ouverte. Sans
-         data-caption, pas de voile ni de légende pour cette image.
-       - Les images se déclarent dans « gallery: » du front matter (voir plus haut) : fichier | légende | recadrage.
-         Tu peux aussi écrire à la main des <img src="..." data-full="..." data-caption="..."> à côté de l'include.
-       Change "Gallery" en "Media" si tu préfères.
-       ============================================================ -->
   <!-- ============================================================
        VIDÉO YOUTUBE (optionnel) — à placer ici, entre les anecdotes et la galerie.
        Décommente le bloc ci-dessous et remplace VIDEO_ID (la partie après « v= » dans l'adresse YouTube).
@@ -415,6 +383,9 @@ gallery:
   </div>
   -->
 
+  <!-- ============================================================
+       GALERIE (diaporama) — 
+  ============================================================ -->
   <div class="gallery-title">Gallery</div>
   <div class="gallery-carousel" id="galleryCarousel">
     <button class="gallery-arrow prev" type="button" aria-label="Previous images">&#8249;</button>
@@ -426,11 +397,8 @@ gallery:
 
   <!-- ============================================================
        LIENS VERS LES PAGES SIMILAIRES (optionnel)
-       - .related-prev : film(s) qui viennent AVANT celui-ci (à gauche,
-         flèche vers la gauche). Ex : sur la page du live-action 2022,
-         un lien vers Pinocchio (2011).
-       - .related-next : film(s) qui viennent APRÈS (à droite, flèche
-         vers la droite).
+       - .related-prev : film(s) qui viennent AVANT celui-ci (à gauche, flèche vers la gauche). Ex : sur la page du live-action 2022, un lien vers Pinocchio (2011).
+       - .related-next : film(s) qui viennent APRÈS (à droite, flèche vers la droite).
        Plusieurs films dans un bloc ? Ajoute simplement un <a> par ligne.
        Les liens s'ouvrent dans un NOUVEL ONGLET (target="_blank" rel="noopener") ; pour ouvrir dans le même onglet, supprime ces deux attributs.
        Pas de film avant (ou après) ? Supprime tout le bloc
@@ -449,10 +417,7 @@ gallery:
        SOURCES + CONTACT — tout en bas de la page.
        Le titre "Sources" : mets "Source" au singulier s'il n'y en a qu'une.
        MODIFIE ICI : une <li> par source (numérotées automatiquement).
-       La petite flèche ↑ est OPTIONNELLE : ajoute-la seulement si tu
-       veux qu'une source fasse remonter vers une boîte précise, avec
-       href="#cast", "#additional-voices", "#choir", "#songs" ou
-       "#staff". Sans flèche, la source reste simple.
+       La petite flèche ↑ est OPTIONNELLE : ajoute-la seulement si tu veux qu'une source fasse remonter vers une boîte précise, avec href="#cast", "#additional-voices", "#choir", "#songs" ou "#staff". Sans flèche, la source reste simple.
        ============================================================ -->
   <div class="sources-title">Sources</div>
   <ol class="sources-list">
