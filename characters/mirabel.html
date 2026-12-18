@@ -1,0 +1,150 @@
+---
+layout: null
+title: "Mirabel Madrigal"
+---
+<!-- GOOGLE FONTS -->
+<title>{{ page.title }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Arabic:wght@300..800&family=Noto+Sans+Armenian:wght@300..800&family=Noto+Sans+Bengali:wght@300..800&family=Noto+Sans+Devanagari:wght@300..800&family=Noto+Sans+Georgian:wght@300..800&family=Noto+Sans+Hebrew:wght@300..800&family=Noto+Sans+Kannada:wght@300..800&family=Noto+Sans+Malayalam:wght@300..800&family=Noto+Sans+Tamil:wght@300..800&family=Noto+Sans+Telugu:wght@300..800&family=Noto+Sans+Thai:wght@300..800&display=swap" rel="stylesheet">
+
+{% include character-style.html %}
+
+
+<!-- ============================================================
+     RETOUR
+     ============================================================ -->
+<a class="back-btn" href="/character-voices.html">← All characters</a>
+
+<!-- ============================================================
+     TITRE + RECHERCHE (gauche) / SOMMAIRE (droite)
+     Le sommaire de droite se remplit TOUT SEUL à partir des sections
+     film plus bas (voir le script en bas de page) : tu n'as jamais
+     besoin d'y toucher, même en ajoutant un nouveau film.
+     ============================================================ -->
+<div class="top-section">
+  <div class="top-left">
+    <h1 class="page-title">Mirabel<br></h1>
+    <input type="text" id="langSearch" placeholder="Search a language or a voice actor...">
+    <div id="langResultInfo"></div>
+  </div>
+
+  <nav class="toc" id="toc">
+    <div class="toc-title">Appearances</div>
+    <ol id="tocList"></ol>
+  </nav>
+</div>
+
+<!-- ============================================================
+     FILM 1 : The Little Mermaid (1989)
+     ============================================================ -->
+<section class="film-section" id="film-2021">
+  <div class="film-header">
+    {% include character-banner.html file="Mirabel2021Header.png" alt="Mirabel Madrigal Header" eager=true %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Encanto <span class="film-year">(2021)</span></h2>
+    </div>
+  </div>
+
+  <div class="voice-table-mount" id="voices-2021"></div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+    <li><b>Stephanie Beatriz</b>, the original voice; <b>Salka Sól Eyfeld</b>, the Icelandic voice; <b>Tissa Gustiani Putri</b>, the Indonesian voice and <b>Thảo Huỳnh</b>, the Vietnamese voice, were all <i>pregnant</i> during the recordings of their parts.</li>
+    <li>Similarly to <i>Coco</i> (2017), <b>Spain</b> used the Latin American Spanish dubbing, given the location of the movie. Because of this, no <b>Catalan</b> dubbing was made.</li>
+    <li>An <b><a href="https://en.wikipedia.org/wiki/Isan_language" target="_blank" rel="noopener">Isan</a></b> version of the song "<i>We Don't Talk About Bruno</i>" was released on Disney+Hotstar Thailand on November 2022. The Thai voice of Mirabel, <b>Chaichaem Wannaphat</b> (ใจแจ่ม วรรณพัฒน์), came back in this version.</li>
+    <li>The Albanian dub is unofficial.</li>
+    </ul>
+  </div>
+</section>
+
+
+<div class="last-update">Last update - 19-Dec-2026</div>
+
+<!-- ============================================================
+     BOUTON RETOUR EN HAUT
+     MODIFIE ICI : la couleur du contour vient de --accent en haut du fichier
+     ============================================================ -->
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3c-1 0-1.8.8-1.8 1.8v6.4L8.6 9.6a1.6 1.6 0 0 0-2.3 2.2l4.2 4.4c.8.8 2.1.8 2.9 0l4.2-4.4a1.6 1.6 0 0 0-2.3-2.2l-1.6 1.6V4.8C13.8 3.8 13 3 12 3z" fill="#1a4a8a" transform="rotate(180 12 12)"/>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+//  DONNEES DES VOIX PAR FILM
+//  MODIFIE ICI : chaque entrée = { lang: "...", voice: "..." }.
+//  Le champ "voice" accepte du HTML libre (<small>, <b>, <i>, scripts natifs, etc.)
+// ============================================================
+
+const voices_2021 = [
+  { lang: "Abkhaz (2024)", voice: '{Saida Gabniya / Саида Габния|saida-gabniya} (speaking & singing)' },
+  { lang: "Albanian (2022)", voice: '{Anisa Dervishi|anisa-dervishi} (speaking) & {Stephanie Beatriz|stephanie-beatriz} (singing - original version)' },
+  { lang: "Arabic <small>(Egyptian & MSA)</small>", voice: '{Shorouq Al-Sharif / شروق الشريف|shorouq-al-sharif} (speaking & singing)' },
+  { lang: "Bulgarian", voice: '{Vesela Boneva / Весела Бонева|vesela-boneva} (speaking & singing)' },
+  { lang: "Cantonese", voice: '{"Melodee Mak" Mak Zi-wan / 麥紫筠|melodee-mak} (speaking & singing)' },
+  { lang: "Croatian", voice: '{Mia Negovetić|mia-negovetic} (speaking & singing)' },
+  { lang: "Czech", voice: '{Vendula Příhodová|vendula-prihodova} (speaking & singing)' },
+  { lang: "Danish", voice: '{Mira Andrea Balloli|mira-andrea-balloli} (speaking & singing)' },
+  { lang: "Dutch", voice: '{Vajèn van den Bosch|vajen-van-den-bosch} (speaking & singing)' },
+  { lang: "English", voice: '{Stephanie Beatriz|stephanie-beatriz} (speaking & singing)' },
+  { lang: "Estonian", voice: '{Janet Vavilov|janet-vavilov} (speaking & singing)' },
+  { lang: "Filipino", voice: '{"Leia" Shanti Gleason|leia-shanti-gleason} (speaking & singing)' },
+  { lang: "Finnish", voice: '{Esme Kaislakari|esme-kaislakari} (speaking & singing)' },
+  { lang: "Flemish", voice: '{Kato Haes|kato-haes} (speaking & singing)' },
+  { lang: "French", voice: '{Camille Timmerman|camille-timmerman}' },
+  { lang: "<small>Quebec</small> French", voice: '{Geneviève Bédard|genevieve-bedard} (speaking) & {Camille Timmerman|camille-timmerman} (singing - Euro. French version)' },
+  { lang: "Georgian", voice: '{Gvantsa Laghidze / გვანცა ლაღიძე|gvantsa-laghidze} (speaking) & {Nat’alia "Nat’a" Naq’opia / ნატალია "ნატა" ნაყოფია|natalia-naqopia} (singing)' },
+  { lang: "German", voice: '{Magdalena Turba|magdalena-turba} (speaking & singing)' },
+  { lang: "Greek", voice: '{Élena Delakoúra / Έλενα Δελακούρα|elena-delakoura} (speaking & singing)' },
+  { lang: "Hebrew", voice: '{Maya Mitelpunkt / מאיה מיטלפונקט|maya-mitelpunkt} (speaking & singing)' },
+  { lang: "Hindi", voice: '? (speaking) & {Riya Duggal|riya-duggal} (singing)' },
+  { lang: "Hungarian", voice: '{Gubik Petra|gubik-petra} (speaking & singing)' },
+  { lang: "Icelandic", voice: '{Salka Sól Eyfeld|salka-sol-eyfeld} (speaking & singing)' },
+  { lang: "Indonesian", voice: '{Tissa Gustiani Putri|tissa-gustiani-putri} (speaking & singing)' },
+  { lang: "Italian", voice: '{Margherita De Risi|margherita-de-risi} (speaking & singing)' },
+  { lang: "Japanese", voice: '{Saitō Ruki / 斎藤瑠希|saito-ruki} (speaking & singing)' },
+  { lang: "Kazakh", voice: '{Nazerke Serıkbolova / Назерке Серікболова|nazerke-serikbolova} (speaking & singing)' },
+  { lang: "Korean", voice: '{Ham Yeon-ji / 함연지|ham-yeon-ji} (speaking & singing)' },
+  { lang: "Latvian", voice: '{Ieva Sutugova|ieva-sutugova} (speaking & singing)' },
+  { lang: "Lithuanian", voice: '{Rūta Loop|ruta-loop} (speaking & singing)' },
+  { lang: "Malay", voice: '{Dyana Shamsuddin|dyana-shamsuddin} (speaking & singing)' },
+  { lang: "<small>Taiwanese</small> Mandarin", voice: '{Zēng Yǔn-fán / 曾允凡|zeng-yun-fan} (speaking) & {"Monica Wu" Wú Yǐ-yōu / 吳以悠|monica-wu} (singing)' },
+  { lang: "Mandarin Chinese", voice: '{"Jackie Li" Lǐ Jiā-qí / 李嘉琦 "辣目洋子"|jackie-li} (speaking) & {Huáng Yǎ-nán / 黄雅楠|huang-ya-nan} (singing)' },
+  { lang: "Māori (2024)", voice: '{Te Waimarie Ngatai-Callaghan|te-waimarie-ngatai-callaghan} (speaking & singing)' },
+  { lang: "Norwegian", voice: '{Ulrikke Brandstorp|ulrikke-brandstorp} (speaking & singing)' },
+  { lang: "Polish", voice: '{Ada Szczepaniak|ada-szczepaniak} (speaking & singing)' },
+  { lang: "<small>Brazilian</small> Portuguese", voice: '{Mari Evangelista|mari-evangelista} (speaking & singing)' },
+  { lang: "Portuguese", voice: '{Carina Leitão|carina-leitao} (speaking & singing)' },
+  { lang: "Romanian", voice: '{Amalia Uruc|amalia-uruc} (speaking & singing)' },
+  { lang: "Russian", voice: '{Regina Todorenko / Регина Тодоренко|regina-todorenko} (speaking & singing)' },
+  { lang: "Serbian", voice: '{Ivona Rambosek / Ивона Рамбосек|ivona-rambosek} (speaking & singing)' },
+  { lang: "Slovak", voice: '{Simona Augustovičová|simona-augustovicova} (speaking & singing)' },
+  { lang: "<small>(Latin American)</small> Spanish", voice: '{Olga Lucía Vives|olga-lucia-vives} (speaking & singing)' },
+  { lang: "Swedish", voice: '{Sandra Kassman|sandra-kassman}' },
+  { lang: "Tamil", voice: '{Akshaya Praba|akshaya-praba} (speaking) & {Nithyashree Venkataramanan / நித்யஸ்ரீ வெங்கடரமணன்|nithyashree-venkataramanan} (singing)' },
+  { lang: "Telugu", voice: '? (speaking) & {Haripriya Muralidhar / హరిప్రియ|haripriya-muralidhar} (singing)' },
+  { lang: "Thai", voice: '{Chaichaem Wannaphat / ใจแจ่ม วรรณพัฒน์|chaichaem-wannaphat} (speaking & singing)' },
+  { lang: "Turkish", voice: '{Begüm Günceler|begum-gunceler} (speaking & singing)' },
+  { lang: "Ukrainian", voice: '{Antonina Khyzhniak / Антоніна Хижняк|antonina-khyzhniak} (speaking) & {Olena Karas / Олена Карась|olena-karas} (singing)' },
+  { lang: "Vietnamese", voice: '{“Thảo Huỳnh” Huỳnh Nguyễn Thu Thảo|thao-huynh} (speaking & singing)' }
+];
+
+
+// ============================================================
+//  MODIFIE ICI : la liste des tableaux de voix existants.
+//  Un objet { "id-du-point-de-montage": tableau_de_données } — la clé
+//  à gauche est EXACTEMENT l'id que tu as mis sur le <div
+//  class="voice-table-mount" id="..."> plus haut dans le fichier (avec
+//  des tirets), la valeur à droite est le nom de la constante "const
+//  voices_xxx = [...]" (avec des underscores, obligatoire en JS).
+//  C'est le SEUL endroit à modifier quand tu ajoutes un film : plus
+//  besoin d'une ligne "renderVoiceTable(...)" séparée pour chacun, le
+//  script commun (character-scripts.html) se charge de tout relier.
+// ============================================================
+const voicesData = {
+  'voices-2021': voices_2021,
+};
+</script>
+
+{% include character-scripts.html %}
