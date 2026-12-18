@@ -1,0 +1,132 @@
+---
+layout: null
+title: "Fei Fei"
+---
+<!-- GOOGLE FONTS -->
+<title>{{ page.title }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Arabic:wght@300..800&family=Noto+Sans+Armenian:wght@300..800&family=Noto+Sans+Bengali:wght@300..800&family=Noto+Sans+Devanagari:wght@300..800&family=Noto+Sans+Georgian:wght@300..800&family=Noto+Sans+Hebrew:wght@300..800&family=Noto+Sans+Kannada:wght@300..800&family=Noto+Sans+Malayalam:wght@300..800&family=Noto+Sans+Tamil:wght@300..800&family=Noto+Sans+Telugu:wght@300..800&family=Noto+Sans+Thai:wght@300..800&display=swap" rel="stylesheet">
+
+{% include character-style.html %}
+
+
+<!-- ============================================================
+     RETOUR
+     ============================================================ -->
+<a class="back-btn" href="/character-voices.html">← All characters</a>
+
+<!-- ============================================================
+     TITRE + RECHERCHE (gauche) / SOMMAIRE (droite)
+     Le sommaire de droite se remplit TOUT SEUL à partir des sections
+     film plus bas (voir le script en bas de page) : tu n'as jamais
+     besoin d'y toucher, même en ajoutant un nouveau film.
+     ============================================================ -->
+<div class="top-section">
+  <div class="top-left">
+    <h1 class="page-title">Fei Fei<br></h1>
+    <input type="text" id="langSearch" placeholder="Search a language or a voice actor...">
+    <div id="langResultInfo"></div>
+  </div>
+
+  <nav class="toc" id="toc">
+    <div class="toc-title">Appearances</div>
+    <ol id="tocList"></ol>
+  </nav>
+</div>
+
+<!-- ============================================================
+     FILM 1 : Over the Moon (2020)
+     ============================================================ -->
+<section class="film-section" id="film-2020">
+  <div class="film-header">
+    {% include character-banner.html file="FeiFei2020Header.png" alt="Fei Fei Header" eager=true %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Over the Moon <span class="film-year">(2020)</span></h2>
+    </div>
+  </div>
+
+  <div class="voice-table-mount" id="voices-2020"></div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+     <li></li>
+    </ul>
+  </div>
+</section>
+
+
+<div class="last-update">Last update - 19-Dec-2026</div>
+
+<!-- ============================================================
+     BOUTON RETOUR EN HAUT
+     MODIFIE ICI : la couleur du contour vient de --accent en haut du fichier
+     ============================================================ -->
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3c-1 0-1.8.8-1.8 1.8v6.4L8.6 9.6a1.6 1.6 0 0 0-2.3 2.2l4.2 4.4c.8.8 2.1.8 2.9 0l4.2-4.4a1.6 1.6 0 0 0-2.3-2.2l-1.6 1.6V4.8C13.8 3.8 13 3 12 3z" fill="#1a4a8a" transform="rotate(180 12 12)"/>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+//  DONNEES DES VOIX PAR FILM
+//  MODIFIE ICI : chaque entrée = { lang: "...", voice: "..." }.
+//  Le champ "voice" accepte du HTML libre (<small>, <b>, <i>, scripts natifs, etc.)
+// ============================================================
+
+const voices_2020 = [
+  { lang: "<small>Egyptian</small> Arabic", voice: '{Heidy Amir / هايدي أمير|heidy-amir} (speaking) & {Farah Effat / فرح عفت|farah-effat} (singing)' },
+  { lang: "Croatian", voice: '{Rina Radmilov|rina-radmilov} (speaking) & {Nina Kraljić|nina-kraljic} (singing)' },
+  { lang: "Czech", voice: '{Andrea Holá|andrea-hola} (speaking & singing)' },
+  { lang: "Danish", voice: '{Isabel Brogaard Pedersen|isabel-brogaard-pedersen} (speaking & singing)' },
+  { lang: "Dutch", voice: '{Shanna Slaap|shanna-slaap} (speaking & singing)' },
+  { lang: "English", voice: '{Rachel Zegler|rachel-zegler} (speaking & singing)' },
+  { lang: "Filipino", voice: '{Kenz Ancero-Bontogon|kenz-ancero-bontogon} (speaking & singing)' },
+  { lang: "Finnish", voice: '{Iris Kovalainen|iris-kovalainen} (speaking & singing)' },
+  { lang: "French", voice: '{Jaynelia Coadou|jaynelia-coadou} (speaking & singing)' },
+  { lang: "German", voice: '{Saskia Glück|saskia-gluck} (speaking) & {Carolin Waltsgott|carolin-waltsgott} (singing)' },
+  { lang: "Greek", voice: '{Pégi Manolá / Πέγκυ Μανωλά|pegi-manola} (speaking & singing)' },
+  { lang: "Hebrew", voice: '{Lia Shakked / ליה שקד|lia-shakked} (speaking & singing)' },
+  { lang: "Hindi", voice: '{Nishka Raheja / निश्का रहेजा|nishka-raheja} (speaking) & {Aparnaa Bhaagwat / अपर्णा भागवत|aparnaa-bhaagwat} (singing)' },
+  { lang: "Hungarian", voice: '{Kardffy Aisha|kardaffy-aisha} (speaking & singing)' },
+  { lang: "Indonesian", voice: '{Mutiara Azka|mutiara-azka} (speaking & singing)' },
+  { lang: "Italian", voice: '{Arianna Craviotto|arianna-craviotto} (speaking) & {"Sissi" Silvia Cesana|silvia-cesana} (singing)' },
+  { lang: "Japanese", voice: '{Kawaida Natsumi / 川井田夏海|kawaida-natsumi} (speaking & singing)' },
+  { lang: "Korean", voice: '{Kang Eun-ae / 강은애|kang-eun-ae} (speaking & singing)' },
+  { lang: "Malay", voice: '{Dyana Shamsuddin|dyana-shamsuddin} (speaking & singing)' },
+  { lang: "<small>Taiwanese</small> Mandarin", voice: '{Zēng Yǔn-fán / 曾允凡|zeng-yun-fan} (speaking) & {"Ray Liu" Liú Xuān-zhēn / 劉軒蓁|ray-liu} (singing)' },
+  { lang: "Norwegian", voice: '{Maren Hallberg Solhaug|maren-hallberg-solhaug} (speaking & singing)' },
+  { lang: "Polish", voice: '{Magdalena Dąbkowska|magdalena-dabkowska} (speaking & singing)' },
+  { lang: "<small>Brazilian</small> Portuguese", voice: '{Carol Roberto|carol-roberto} (speaking & singing)' },
+  { lang: "Portuguese", voice: '{Vânia Pereira|vania-pereira} (speaking & singing)' },
+  { lang: "Romanian", voice: '{Oana Laura Gabriela|oana-laura-gabriela} (speaking & singing)' },
+  { lang: "Russian", voice: '{Sofa Chudnovskaya / Софа Чудновская|sofa-chudnovskaya} (speaking & singing)' },
+  { lang: "<small>Latin American</small> Spanish", voice: '{Regina Tiscareño|regina-tiscareno} (speaking & singing)' },
+  { lang: "<small>Castilian</small> Spanish", voice: '{Marta Rodríguez Conte|marta-rodriguez-conte} (speaking & singing)' },
+  { lang: "Swedish", voice: '{Julia Carlström|julia-carlstrom} (speaking & singing)' },
+  { lang: "Tamil", voice: '{Haripriya Muralidhar / ஹரிப்ரியா|haripriya-muralidhar} (speaking & singing)' },
+  { lang: "Telugu", voice: '{Haripriya Muralidhar / హరిప్రియ|haripriya-muralidhar} (speaking & singing)' },
+  { lang: "Thai", voice: '{"PePe" Chonlaphatson Saengyingyongwattaana / "เปเป้" ชลภัสสรณ์ แสงยิ่งยงวัฒนา|chonlaphatson-saengyingyongwattaana} (speaking) & {Natthacha Laohabut / ณัฐชา เลาหบุตร|natthacha-laohabut} (singing)' },
+  { lang: "Turkish", voice: '{Selen Severcan|selen-severcan} (speaking & singing)' },
+  { lang: "Ukrainian", voice: '{Halyna Dubok / Галина Дубок|halyna-dubok} (speaking & singing)' },
+  { lang: "Vietnamese", voice: '{Trần Phượng|tran-phuong} (speaking) & {Phạm Phương Khanh|pham-phuong-khanh} (singing)' }
+];
+
+
+// ============================================================
+//  MODIFIE ICI : la liste des tableaux de voix existants.
+//  Un objet { "id-du-point-de-montage": tableau_de_données } — la clé
+//  à gauche est EXACTEMENT l'id que tu as mis sur le <div
+//  class="voice-table-mount" id="..."> plus haut dans le fichier (avec
+//  des tirets), la valeur à droite est le nom de la constante "const
+//  voices_xxx = [...]" (avec des underscores, obligatoire en JS).
+//  C'est le SEUL endroit à modifier quand tu ajoutes un film : plus
+//  besoin d'une ligne "renderVoiceTable(...)" séparée pour chacun, le
+//  script commun (character-scripts.html) se charge de tout relier.
+// ============================================================
+const voicesData = {
+  'voices-2020': voices_2020,
+};
+</script>
+
+{% include character-scripts.html %}
