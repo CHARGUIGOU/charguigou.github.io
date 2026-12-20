@@ -5,6 +5,8 @@
                        (minuscules, espaces en tirets : "Mr. Litwak" -> mr-litwak)
                 film = titre du film (facultatif) : si le personnage a une image pour CE film, c'est elle qui est prise
                 (la taille des miniatures se règle dans _data/images.yml : réglage « thumb »)
+  Cas particuliers : silhouette-additional (silhouette de personne) et silhouette-singer / silhouette-choir (notes de musique) sont dessinées en code
+  (_includes/silhouette-person.html et silhouette-notes.html) : aucune image hébergée.
   Renvoie seulement l'URL (vide si le personnage ou son image n'existe pas).
 {%- endcomment -%}
 {%- assign ci_url = "" -%}
@@ -30,7 +32,9 @@
     {%- endif -%}
   {%- endif -%}
 {%- endif -%}
-{%- if ci_url != "" -%}
+{%- if ci_key == "silhouette-additional" -%}{% include silhouette-person.html %}
+{%- elsif ci_key == "silhouette-singer" or ci_key == "silhouette-choir" -%}{% include silhouette-notes.html %}
+{%- elsif ci_url != "" -%}
   {%- assign ci_u4 = ci_url | slice: 0, 4 -%}
   {%- if ci_u4 != "http" -%}
     {%- assign ci_url = site.data.images.characters.base | append: site.data.images.characters.thumb | append: "/" | append: ci_url -%}
