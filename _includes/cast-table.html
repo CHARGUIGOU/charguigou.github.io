@@ -22,6 +22,7 @@
 {%- endcomment -%}
 {%- assign cs_src = include.src -%}{%- unless cs_src -%}{%- assign cs_src = page -%}{%- endunless -%}
 {%- assign cs_film = cs_src.film | default: page.film -%}
+{%- unless artist_pages -%}{%- assign artist_pages = site.pages | where_exp: "p", "p.artist" -%}{%- endunless -%}
 {%- assign colnames = cs_src.cast_columns | default: page.cast_columns | default: "Native name | Original name | Voices" | split: "|" -%}
 {%- comment -%}
   Vignettes des personnages dans ce tableau (réglage de la page : cast_images) :
@@ -44,7 +45,7 @@
       {%- if h4 == "" and h1_at == "@" -%}{%- assign h4 = h1 | remove_first: "@" | split: " " | first | split: "<" | first -%}{%- endif -%}
       {%- assign h_name = "" -%}
       {%- if auto_img -%}{%- assign h_name = h1 -%}{%- endif -%}
-      {%- capture cf_url -%}{% include character-image.html key="silhouette-additional" %}{%- endcapture -%}
+      {%- capture cf_url -%}{% include silhouette-person.html %}{%- endcapture -%}
       {%- capture h_url -%}{% include character-image.html key=h4 name=h_name film=cs_film %}{%- endcapture -%}
       {%- if h_url != "" -%}{%- assign has_img = true -%}{%- endif -%}
     {%- endif -%}
@@ -177,7 +178,7 @@
         {%- assign extra_n = name_span | minus: 1 -%}
         {%- assign row_stack = false -%}
         <td class="cast-thumb"{% if name_span > 1 %} rowspan="{{ name_span }}"{% endif %}><div class="thumb-stack">
-          {%- if c4_url != "" %}<img src="{{ c4_url }}" alt="{{ c1 | replace: "<br/>", " – " | replace: "<br>", " – " | strip_html }}" data-label="{{ c1 | replace: "<br/>", "|" | replace: "<br>", "|" | strip_html }}" loading="lazy"{% if cf_url != "" %} onerror="this.onerror=null;this.src='{{ cf_url }}'"{% endif %}>{% endif -%}
+          {%- if c4_url != "" %}<img src="{{ c4_url }}" alt="{{ c1 | strip_html }}" loading="lazy"{% if cf_url != "" %} onerror="this.onerror=null;this.src='{{ cf_url }}'"{% endif %}>{% endif -%}
           {%- comment %} cases fusionnées : une image de plus par ligne "voix supplémentaire" qui a un id en 5e champ, empilées sur toute la hauteur {% endcomment -%}
           {%- if extra_n > 0 -%}
             {%- for r3 in cs_src.cast offset: nxt limit: extra_n -%}
@@ -185,7 +186,7 @@
               {%- assign g3_id = g3[4] | default: "" | strip -%}
               {%- if g3_id != "" -%}
                 {%- capture g3_url -%}{% include character-image.html key=g3_id film=cs_film %}{%- endcapture -%}
-                {%- if g3_url != "" %}{%- assign row_stack = true -%}<img src="{{ g3_url }}" alt="{{ c1 | replace: "<br/>", " – " | replace: "<br>", " – " | strip_html }}" data-label="{{ c1 | replace: "<br/>", "|" | replace: "<br>", "|" | strip_html }}" loading="lazy"{% if cf_url != "" %} onerror="this.onerror=null;this.src='{{ cf_url }}'"{% endif %}>{% endif -%}
+                {%- if g3_url != "" %}{%- assign row_stack = true -%}<img src="{{ g3_url }}" alt="{{ c1 | strip_html }}" loading="lazy"{% if cf_url != "" %} onerror="this.onerror=null;this.src='{{ cf_url }}'"{% endif %}>{% endif -%}
               {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
@@ -208,7 +209,7 @@
               {%- assign mv_note = mv_t | remove_first: mv_pp[0] | strip -%}
               {%- unless forloop.first or mv_prev_br %} &amp; {% endunless -%}
               {%- if mv_key == "?" -%}?{%- else -%}
-                {%- assign mv_fiche = site.data.artist_index[mv_key] -%}
+                {%- assign mv_fiche = artist_pages | where: "artist", mv_key | first -%}
                 {%- if mv_fiche -%}<a class="actor-link" href="{{ mv_fiche.url }}">{% include artist-name.html a=mv_fiche %}</a>
                 {%- else -%}{{ mv_key }}{%- endif -%}
               {%- endif -%}
@@ -217,7 +218,7 @@
             {%- endfor -%}
             {%- if c3 != "" %} {{ c3 }}{% endif -%}
           {%- elsif real -%}
-            {%- assign fiche = site.data.artist_index[c2] -%}
+            {%- assign fiche = artist_pages | where: "artist", c2 | first -%}
             {%- if fiche -%}<a class="actor-link" href="{{ fiche.url }}">{% if c2_custom != "" %}{{ c2_custom }}{% else %}{% include artist-name.html a=fiche %}{% endif %}</a>
             {%- else -%}{{ c2 }}{%- endif -%}
             {%- if c3 != "" %} {{ c3 }}{% endif -%}
