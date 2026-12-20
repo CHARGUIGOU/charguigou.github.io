@@ -44,7 +44,7 @@
       {%- if h4 == "" and h1_at == "@" -%}{%- assign h4 = h1 | remove_first: "@" | split: " " | first | split: "<" | first -%}{%- endif -%}
       {%- assign h_name = "" -%}
       {%- if auto_img -%}{%- assign h_name = h1 -%}{%- endif -%}
-      {%- capture cf_url -%}{% include character-image.html key="silhouette-additional" %}{%- endcapture -%}
+      {%- capture cf_url -%}{% include silhouette-person.html %}{%- endcapture -%}
       {%- capture h_url -%}{% include character-image.html key=h4 name=h_name film=cs_film %}{%- endcapture -%}
       {%- if h_url != "" -%}{%- assign has_img = true -%}{%- endif -%}
     {%- endif -%}
