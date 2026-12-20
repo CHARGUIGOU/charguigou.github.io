@@ -152,7 +152,7 @@
 {%- comment %} Silhouettes des lignes spéciales : dans _data/characters.yml (ids silhouette-singer, silhouette-choir, silhouette-additional) {% endcomment -%}
 {%- capture u_singer -%}{% include character-image.html key="silhouette-singer" %}{%- endcapture -%}
 {%- capture u_choir -%}{% include character-image.html key="silhouette-choir" %}{%- endcapture -%}
-{%- capture u_additional -%}{% include character-image.html key="silhouette-additional" %}{%- endcapture -%}
+{%- capture u_additional -%}{% include silhouette-person.html %}{%- endcapture -%}
 {%- capture img_fb -%} onerror="this.onerror=null;this.src='{{ u_additional }}'"{%- endcapture -%}
 {%- assign img_singer_html = "" -%}{%- assign img_choir_html = "" -%}{%- assign img_additional_html = "" -%}
 {%- if u_singer != "" -%}{%- capture img_singer_html -%}<img src="{{ u_singer }}" alt="">{%- endcapture -%}{%- endif -%}
