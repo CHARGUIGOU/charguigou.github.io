@@ -255,7 +255,7 @@
             {%- assign t_key = pr[0] | split: "=" | first | strip -%}
             {%- assign t_role = pr[1] | default: "" | strip -%}
             {%- if t_key == slug and t_role != "" -%}
-              {%- assign rp_id = t_role | strip -%}{%- assign rp_q = "" -%}{%- if rp_id contains "?" -%}{%- assign rp_id = rp_id | remove: "?" | strip -%}{%- assign rp_q = " ?" -%}{%- endif -%}
+              {%- assign rp_id = t_role | strip -%}{%- assign rp_q = "" -%}{%- if rp_id contains "?" -%}{%- assign rp_id = rp_id | remove: "?" | strip -%}{%- assign rp_q = "?" -%}{%- endif -%}
               {%- assign t_obj = site.data.characters.by_id[rp_id] -%}
               {%- if t_obj and t_obj.parent == img_key -%}
                 {%- assign img_key = rp_id -%}
@@ -286,7 +286,7 @@
       {%- assign t_key = pr[0] | split: "=" | first | strip -%}
       {%- assign t_role = pr[1] | default: "" | strip -%}
       {%- if t_key == slug and t_role != "" -%}
-        {%- assign rp_id = t_role | strip -%}{%- assign rp_q = "" -%}{%- if rp_id contains "?" -%}{%- assign rp_id = rp_id | remove: "?" | strip -%}{%- assign rp_q = " ?" -%}{%- endif -%}
+        {%- assign rp_id = t_role | strip -%}{%- assign rp_q = "" -%}{%- if rp_id contains "?" -%}{%- assign rp_id = rp_id | remove: "?" | strip -%}{%- assign rp_q = "?" -%}{%- endif -%}
         {%- assign t_tok = "§" | append: rp_id | append: "§" -%}
         {%- unless cast_ids contains t_tok or song_cov contains t_tok -%}
           {%- assign t_obj = site.data.characters.by_id[rp_id] -%}
@@ -316,7 +316,7 @@
       {%- assign t_key = pr[0] | split: "=" | first | strip -%}
       {%- assign t_role = pr[1] | default: "" | strip -%}
       {%- if t_key == slug and t_role != "" -%}
-        {%- assign rp_id = t_role | strip -%}{%- assign rp_q = "" -%}{%- if rp_id contains "?" -%}{%- assign rp_id = rp_id | remove: "?" | strip -%}{%- assign rp_q = " ?" -%}{%- endif -%}
+        {%- assign rp_id = t_role | strip -%}{%- assign rp_q = "" -%}{%- if rp_id contains "?" -%}{%- assign rp_id = rp_id | remove: "?" | strip -%}{%- assign rp_q = "?" -%}{%- endif -%}
         {%- assign t_obj = site.data.characters.by_id[rp_id] -%}
         {%- assign t_low = t_role | downcase -%}
         {%- unless t_obj or t_low contains "choir" or t_low contains "chorus" -%}
@@ -459,22 +459,31 @@
     {%- assign sf = song | split: "|" -%}
     {%- assign s_eng = sf[1] | default: "" | strip -%}
     {%- assign s_tokens = sf[2] | default: "" | split: ";" -%}
+    {%- comment %} une seule ligne par chanson : tous les rôles de cet artiste dans cette chanson sont regroupés ("as Sneezy?, Sleepy") {% endcomment -%}
+    {%- assign song_hit = false -%}
+    {%- assign song_roles = "" -%}
     {%- for tok in s_tokens -%}
       {%- assign t = tok | strip | replace_first: "&", "" | strip -%}
       {%- assign pr = t | split: "@" -%}
       {%- assign t_key = pr[0] | split: "=" | first | strip -%}
       {%- if t_key == slug -%}
+        {%- assign song_hit = true -%}
         {%- assign t_role = pr[1] | default: "" | strip -%}
-        {%- comment %} rôle = id d'un personnage du tableau -> son nom (sinon texte libre tel quel) {% endcomment -%}
-        {%- assign rp_id = t_role | strip -%}{%- assign rp_q = "" -%}{%- if rp_id contains "?" -%}{%- assign rp_id = rp_id | remove: "?" | strip -%}{%- assign rp_q = " ?" -%}{%- endif -%}
+        {%- comment %} rôle = id d'un personnage du tableau -> son nom ; "id ?" -> son nom + "?" collé ; sinon texte libre tel quel {% endcomment -%}
+        {%- assign rp_id = t_role | strip -%}{%- assign rp_q = "" -%}{%- if rp_id contains "?" -%}{%- assign rp_id = rp_id | remove: "?" | strip -%}{%- assign rp_q = "?" -%}{%- endif -%}
         {%- assign t_role_obj = site.data.characters.by_id[rp_id] -%}
         {%- if t_role_obj and t_role_obj.name -%}{%- assign t_role = t_role_obj.name | replace: "<br/>", " – " | replace: "<br>", " – " | strip_html | strip | append: rp_q -%}{%- endif -%}
-        {%- assign sfound2 = sfound2 | plus: 1 -%}
-        {%- assign sroles2 = sroles2 | append: '<div class="role-line"><span class="role-text">« ' | append: s_eng | append: " »" -%}
-        {%- if t_role != "" -%}{%- assign sroles2 = sroles2 | append: " <i>as " | append: t_role | append: "</i>" -%}{%- endif -%}
-        {%- assign sroles2 = sroles2 | append: "</span></div>" -%}
+        {%- if t_role != "" -%}
+          {%- if song_roles == "" -%}{%- assign song_roles = t_role -%}{%- else -%}{%- assign song_roles = song_roles | append: ", " | append: t_role -%}{%- endif -%}
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
+    {%- if song_hit -%}
+      {%- assign sfound2 = sfound2 | plus: 1 -%}
+      {%- assign sroles2 = sroles2 | append: '<div class="role-line"><span class="role-text">« ' | append: s_eng | append: " »" -%}
+      {%- if song_roles != "" -%}{%- assign sroles2 = sroles2 | append: " <i>as " | append: song_roles | append: "</i>" -%}{%- endif -%}
+      {%- assign sroles2 = sroles2 | append: "</span></div>" -%}
+    {%- endif -%}
   {%- endfor -%}
   {%- if sfound2 > 0 %}
         <tr>
