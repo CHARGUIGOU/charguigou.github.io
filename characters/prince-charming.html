@@ -1,0 +1,166 @@
+---
+layout: null
+title: "Prince Charming"
+---
+<!-- GOOGLE FONTS -->
+<title>{{ page.title }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Arabic:wght@300..800&family=Noto+Sans+Armenian:wght@300..800&family=Noto+Sans+Bengali:wght@300..800&family=Noto+Sans+Devanagari:wght@300..800&family=Noto+Sans+Georgian:wght@300..800&family=Noto+Sans+Hebrew:wght@300..800&family=Noto+Sans+Kannada:wght@300..800&family=Noto+Sans+Malayalam:wght@300..800&family=Noto+Sans+Tamil:wght@300..800&family=Noto+Sans+Telugu:wght@300..800&family=Noto+Sans+Thai:wght@300..800&display=swap" rel="stylesheet">
+
+{% include character-style.html %}
+
+
+<!-- ============================================================
+     RETOUR
+     ============================================================ -->
+<a class="back-btn" href="/character-voices.html">← All characters</a>
+
+<!-- ============================================================
+     TITRE + RECHERCHE (gauche) / SOMMAIRE (droite)
+     Le sommaire de droite se remplit TOUT SEUL à partir des sections
+     film plus bas (voir le script en bas de page) : tu n'as jamais
+     besoin d'y toucher, même en ajoutant un nouveau film.
+     ============================================================ -->
+<div class="top-section">
+  <div class="top-left">
+    <h1 class="page-title">Prince Charming</h1>
+    <input type="text" id="langSearch" placeholder="Search a language or a voice actor...">
+    <div id="langResultInfo"></div>
+  </div>
+
+  <nav class="toc" id="toc">
+    <div class="toc-title">Appearances</div>
+    <ol id="tocList"></ol>
+  </nav>
+</div>
+
+<!-- ============================================================
+     FILM 1 : Snow White and the Seven Dwarfs (1937)
+     MODIFIE ICI : les données sont dans le tableau JS "voices_1937"
+     tout en bas de la page (section CHARACTER DATA). Chaque ligne
+     = { lang: "...", voice: "..." }. Le champ "voice" accepte du HTML
+     libre (<small>, <b>, <i>, scripts natifs, etc.)
+     ============================================================ -->
+<section class="film-section" id="film-1937">
+  <div class="film-header">
+    {% include character-banner.html file="SnowWhitePrince1937Header.png" alt="Snow White and the Seven Dwarfs" eager=true %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Snow White and the Seven Dwarfs <span class="film-year">(1937)</span></h2>
+    </div>
+  </div>
+
+  <div class="voice-table-mount" id="voices-1937"></div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+      <li>The very few appearances of the Prince is due to the difficulty for the animators to draw and animate a convincing <b>masculine</b> character.<br>
+      Because of this, the prince has only <i>one speaking line</i> throughout the movie, and can mostly be seen during his song and its reprise.</li>
+      <li>The third <b>Dutch</b> dub and second <b>Thai</b> dub are only partial re-dubbing. The Prince was redubbed on this occasion.</li>
+      <li>The Albanian dubs aren't official.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="last-update">Last update - 26-Sept-2026</div>
+
+<!-- ============================================================
+     BOUTON RETOUR EN HAUT
+     MODIFIE ICI : la couleur du contour vient de --accent en haut du fichier
+     ============================================================ -->
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3c-1 0-1.8.8-1.8 1.8v6.4L8.6 9.6a1.6 1.6 0 0 0-2.3 2.2l4.2 4.4c.8.8 2.1.8 2.9 0l4.2-4.4a1.6 1.6 0 0 0-2.3-2.2l-1.6 1.6V4.8C13.8 3.8 13 3 12 3z" fill="#1a4a8a" transform="rotate(180 12 12)"/>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+//  DONNEES DES VOIX PAR FILM
+//  MODIFIE ICI : chaque entrée = { lang: "...", voice: "..." }.
+//  Le champ "voice" accepte du HTML libre (<small>, <b>, <i>, scripts natifs, etc.)
+// ============================================================
+
+const voices_1937 = [
+  { lang: "Albanian (2002)", voice: 'Julka Gramo <small>(speaking) &amp;</small> Adriana Caselotti <small>(singing - original version)</small>' },
+  { lang: "Albanian (2005)", voice: 'Esmeralda Kame <small>(speaking) &amp;</small> Eltina Minarolli <small>(singing)</small>' },
+  { lang: '<small>EGYPTIAN</small> Arabic (1978)', voice: 'Fatma Mazhar / فاطمة مظهر <small>(speaking) &amp;</small> Ratiba Al-Hefny / رتيبة الحفني <small>(singing)</small>' },
+  { lang: "<small>MODERN STANDARD</small> Arabic TV (2015)", voice: 'Noha Qais / نهى قيس <small>(speaking &amp; singing)</small>' },
+  { lang: "<small>MODERN STANDARD</small> Arabic (2023)", voice: 'Shahd Ezz / شهد عز <small>(speaking &amp; singing)</small>' },
+  { lang: "Bulgarian (2001)", voice: 'Ventsislava Stoilova / Венцислава Стоилова <small>(speaking &amp; singing)</small>' },
+  { lang: "Cantonese (1995)", voice: '"Agnes Lam" Lam Si-Cung / 林司聰 <small>(speaking) &amp;</small> Ceoi Wai / 徐慧 <small>(singing)</small>' },
+  { lang: "Croatian (2009)", voice: 'Hana Hegedušić <small>(speaking &amp; singing)</small>' },
+  { lang: "Crimean Tatar TV (20??)", voice: '? <small>(speaking) &amp;</small> Adriana Caselotti <small>(singing - original version)</small>' },
+  { lang: "Czech (1938)", voice: 'Ella Rixová <small>(speaking &amp; singing)</small>' },
+  { lang: "Czech (1970)", voice: 'Klára Jerneková <small>(speaking) &amp;</small> Marie Sikulová <small>(singing)</small>' },
+  { lang: "Danish (1938)", voice: 'Annie Jessen <small>(speaking &amp; singing)</small>' },
+  { lang: "Danish (1982)", voice: 'Tove Hyldgaard <small>(speaking &amp; singing)</small>' },
+  { lang: "Dutch (1938)", voice: 'Cecilia "Cilly" Bach <small>(speaking) &amp;</small> Frieda van Hessen <small>(singing)</small>' },
+  { lang: "Dutch (1984)", voice: 'Bernadette Kraakman <small>(speaking &amp; singing)</small>' },
+  { lang: "English (1937)", voice: 'Adriana Caselotti <small>(speaking &amp; singing)</small>' },
+  { lang: "Finnish (1962)", voice: 'Eeva-Kaarina Volanen <small>(speaking) &amp;</small> Tatiana Angelini <small>(singing - original Swedish version)</small>' },
+  { lang: "Finnish (1982)", voice: 'Jaana Oravisto <small>(speaking) &amp;</small> Johanna Nurmimaa <small>(singing)</small>' },
+  { lang: "Finnish (1994)", voice: 'Riikka Väyrynen <small>(speaking) &amp;</small> Kukka-Maaria Ahonen <small>(singing)</small>' },
+  { lang: "French (1938)", voice: 'Christiane Tourneur <small>(speaking) &amp;</small> Beatrice Hagen <small>(singing)</small>' },
+  { lang: "French (1962)", voice: 'Lucie Dolène <small>(speaking &amp; singing)</small>' },
+  { lang: "French (2001)", voice: 'Valérie Siclay <small>(speaking) &amp;</small> Rachel Pignot <small>(singing)</small>' },
+  { lang: "German (1938)", voice: 'Hortense Raky <small>(speaking) &amp;</small> Claire Eiselmeyer <small>(singing)</small>' },
+  { lang: "German (1966)", voice: 'Uschi Wolff <small>(speaking) &amp;</small> Susanne Tremper <small>(singing)</small>' },
+  { lang: "German (1994)", voice: 'Manja Doering <small>(speaking) &amp;</small> Alexandra Wilcke <small>(singing)</small>' },
+  { lang: "Greek (1974)", voice: 'Matína Karrá / Ματίνα Καρρά <small>(speaking) &amp;</small> Mítsa Roúti / Μήτσα Ρούτη <small>(singing)</small>' },
+  { lang: "Hebrew (1992)", voice: 'Orit Yaron / אורית ירון <small>(speaking) &amp;</small> Limor Shapira / לימור שפירא <small>(singing)</small>' },
+  { lang: "Hindi (2005)", voice: "Marianne D'Cruz Aiman <small>(speaking &amp; singing)</small>" },
+  { lang: "Hungarian (1962)", voice: 'Váradi Hédi <small>(speaking) &amp;</small> Házy Erzsébet <small>(singing)</small>' },
+  { lang: "Hungarian (2001)", voice: 'Oroszlán Szonja <small>(speaking &amp; singing)</small>' },
+  { lang: "Icelandic (2001)", voice: 'Vigdís Hrefna Pálsdóttir <small>(speaking &amp; singing)</small>' },
+  { lang: "Indonesian (2013)", voice: 'Apriliana Suci Ariesta <small>(speaking) &amp;</small> Justina Penina <small>(singing)</small>' },
+  { lang: "Italian (1938)", voice: 'Rosetta Calavetta <small>(speaking) &amp;</small> Lina Pagliughi <small>(singing)</small>' },
+  { lang: "Italian (1972)", voice: 'Melina Martello <small>(speaking) &amp;</small> Gianna Spagnulo <small>(singing)</small>' },
+  { lang: "Japanese (1958)", voice: 'Tomizawa Shima / 富沢志満 <small>(speaking &amp; ?)</small>' },
+  { lang: "Japanese (1980)", voice: 'Kobato Kurumi / 小鳩くるみ <small>(speaking &amp; singing)</small>' },
+  { lang: "Kazakh (2015)", voice: 'Nazerke Serıkbolova / Назерке Серікболова <small>(speaking) &amp;</small> Janargul Janyamanova / Жанаргуль Жаныаманова <small>(singing)</small>' },
+  { lang: "Korean (1994)", voice: 'Kim Su-gyeong / 김수경 <small>(speaking) &amp;</small> Lee Yun-seon / 이윤선 <small>(singing)</small>' },
+  { lang: "Malay (2013?)", voice: 'Yatie Maslini <small>(speaking) &amp;</small> "Suki Low" Low Sook Yee / Liú Shūyú / 劉紓妤 <small>(singing)</small>' },
+  { lang: "<small>TAIWANESE</small> Mandarin (????)", voice: '"Corisa Lee" Lǐ Zhí-Píng / 李直平 <small>(speaking) &amp;</small> "Judy Chen" Chén Xiù-Zhū / 陳秀珠 <small>(singing)</small>' },
+  { lang: "Mandarin <small>CHINESE</small> (2009)", voice: 'Wú Xiǎo-Lěi / 吴晓蕾 <small>(speaking) &amp;</small> "Judy Chen" Chén Xiù-Zhū / 陳秀珠 <small>(singing - Taiwanese Mandarin version)</small>' },
+  { lang: "Norwegian (1983)", voice: 'Unn Vibeke Hol <small>(speaking) &amp;</small> Anne Lise Gjøstøl <small>(singing)</small>' },
+  { lang: "Norwegian (1994)", voice: 'Unn Vibeke Hol <small>(speaking) &amp;</small> Anne Aartun <small>(singing)</small>' },
+  { lang: "Polish (1938)", voice: 'Maria Modzelewska <small>(speaking &amp; singing)</small>' },
+  { lang: "Polish (2009)", voice: 'Edyta Krzemień <small>(speaking &amp; singing)</small>' },
+  { lang: "<small>BRAZILIAN</small> Portuguese (1938)", voice: 'Dalva de Oliveira <small>(speaking) &amp;</small> Maria Clara Tati Jacome <small>(singing)</small>' },
+  { lang: "<small>BRAZILIAN</small> Portuguese (1965)", voice: 'Maria Alice Barreto <small>(speaking) &amp;</small> Cybele Freire <small>(singing)</small>' },
+  { lang: "Portuguese (2001)", voice: 'Sandra de Castro <small>(speaking &amp; singing)</small>' },
+  { lang: "Romanian (2009)", voice: 'Mediana Vlad <small>(speaking &amp; singing)</small>' },
+  { lang: "Russian (2001)", voice: 'Yevgeniya Igumnova / Евгения Игумнова <small>(speaking) &amp;</small> Yelena Ushakova / Елена Ушакова <small>(singing)</small>' },
+  { lang: "Serbian (2019)", voice: 'Irina Arsenijević / Ирина Арсенијевић <small>(speaking &amp; singing)</small>' },
+  { lang: "Slovak (1970)", voice: 'Darina Chmurová <small>(speaking) &amp;</small> Cecília Lévaiová <small>(singing)</small>' },
+  { lang: "<small>LATIN AMERICAN</small> Spanish (1938)", voice: 'Thelma Hubbard <small>(speaking) &amp;</small> Diana Castillo <small>(singing)</small>' },
+  { lang: "<small>LATIN AMERICAN</small> Spanish (1964)", voice: 'Amparo Garrido <small>(speaking) &amp;</small> Lupita Pérez Arias <small>(singing)</small>' },
+  { lang: "<small>LATIN AMERICAN</small> Spanish (2001)", voice: 'Maggie Vera <small>(speaking)</small> + Alicia Diana Santos <small>(one loop speaking) &amp;</small> Vikina Michel <small>(singing)</small>' },
+  { lang: "<small>CASTILIAN</small> Spanish (2001)", voice: 'Mar Bordallo <small>(speaking) &amp;</small> Yolanda de las Heras <small>(singing)</small>' },
+  { lang: "Swedish (1938)", voice: 'Tatiana Angelini <small>(speaking &amp; singing)</small>' },
+  { lang: "Swedish (1982)", voice: 'Anna-Lotta Larsson <small>(speaking &amp; singing)</small>' },
+  { lang: "Tamil (????)", voice: "?" },
+  { lang: "Telugu (????)", voice: "?" },
+  { lang: "Thai (1994)", voice: 'Marisa Sukosol Nunbhakdi / มาริสา สุโกศล หนุนภักดี <small>(speaking &amp; singing)</small>' },
+  { lang: "Thai (2001)", voice: 'Netnapha Hanrotchanawut / เนตรนภา หาญโรจนวุฒิ <small>(speaking) &amp;</small> Chairat Phithakcharoen / ใจรัตน์ พิทักษ์เจริญ <small>(singing)</small>' },
+  { lang: "Turkish (2009)", voice: 'Aliye Mutlu <small>(speaking &amp; singing)</small>' },
+  { lang: "Ukrainian (2010)", voice: 'Anzhelika Savchenko / Анжеліка Савченко <small>(speaking &amp; singing)</small>' }
+];
+
+// ============================================================
+//  MODIFIE ICI : la liste des tableaux de voix existants.
+//  Un objet { "id-du-point-de-montage": tableau_de_données } — la clé
+//  à gauche est EXACTEMENT l'id que tu as mis sur le <div
+//  class="voice-table-mount" id="..."> plus haut dans le fichier (avec
+//  des tirets), la valeur à droite est le nom de la constante "const
+//  voices_xxx = [...]" (avec des underscores, obligatoire en JS).
+//  C'est le SEUL endroit à modifier quand tu ajoutes un film : plus
+//  besoin d'une ligne "renderVoiceTable(...)" séparée pour chacun, le
+//  script commun (character-scripts.html) se charge de tout relier.
+// ============================================================
+const voicesData = {
+  'voices-1937': voices_1937,
+};
+</script>
+
+{% include character-scripts.html %}
