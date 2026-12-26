@@ -30,3 +30,4 @@
 {% endcomment %}
 {%- comment -%} PERFORMANCE : le CSS est dans assets/css/character-style.css (fichier séparé, mis en cache par le navigateur) : c'est CE fichier qu'il faut modifier pour changer le style commun. {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/assets/css/character-style.css' | relative_url }}">
+{% include page-peel.html %}
