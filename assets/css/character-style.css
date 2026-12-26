@@ -40,6 +40,7 @@ body {
    TITRE DE PAGE + RETOUR
    ============================================================ */
 /* Remplace TOUTES les règles .back-btn de character-style.css (y compris .back-btn:hover). Le HTML des pages ne change pas. */
+/* Remplace TOUTES les règles .back-btn de character-style.css (y compris .back-btn:hover). Le HTML des pages ne change pas. */
 .back-btn {
   position: absolute;
   top: 0;
@@ -64,14 +65,14 @@ body {
 .back-btn::after {                 /* texte incliné */
   content: "All\A characters";
   white-space: pre;
-  left: 0px;
-  top: 20px;
+  left: -6px;
+  top: 29px;
   width: 100px;
   text-align: center;
   transform: rotate(-41deg);
-  font-size: 12px;
+  font-size: 10.5px;
   line-height: 1.15;
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
 }
 .back-btn:hover::after {
   color: #7aa9de;
