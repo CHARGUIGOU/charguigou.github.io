@@ -529,46 +529,59 @@ body.searching .continuity {
 
 
 /* ============================================================
-   PAGES SIMILAIRES (bloc "See also" en bas d'une page personnage)
-   Pastilles : vignette ronde + nom. Même survol que les autres liens du site.
+   RELATED CONTENT : bloc de liens vers des pages liées (en bas d'une page personnage ou de cast).
+   Pastilles : vignette ronde (facultative) + texte. Même survol que les autres liens du site.
+   Exemple complet à mettre dans la page (les pastilles : voir _includes/related-item.html) :
+
+   <div class="related-content">
+     <div class="related-content-title">Related content</div>
+     <div class="related-content-list">
+       {% include related-item.html id="snow-white" href="/characters/snowwhite.html" %}
+       {% include related-item.html icon="film" name="Snow White and the Seven Dwarfs" href="/movie_cast_movie.html" %}
+       {% include related-item.html icon="language" name="Polish" href="/movie_cast_language.html" %}
+     </div>
+   </div>
    ============================================================ */
-.related-chars {
-  margin: 30px var(--page-margin) 0;
+.related-content {
+  margin: 30px var(--page-margin, 0) 0;   /* pages personnage : marges de la page ; pages de cast : aucune (déjà dans .cast-wrap) */
 }
-.related-chars-title {
+.related-content-title {
   font-size: 13px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--link-color, var(--accent, #1a4a8a));
   margin: 0 0 12px;
 }
-.related-chars-list {
+.related-content-list {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
-.related-char,
-.related-char:visited {
+.related-item,
+.related-item:visited {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 16px 4px 4px;     /* 4px autour de la vignette, 16px à droite du nom */
+  padding: 4px 16px 4px 4px;     /* 4px autour de la vignette, 16px à droite du texte */
   border: 1px solid #dcdcdc;
   border-radius: 999px;
   background: #f8f9fa;
-  color: var(--accent);
+  color: var(--link-color, var(--accent, #1a4a8a));
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
-.related-char:hover {
-  color: #7aa9de;
-  border-color: #7aa9de;
+.related-item.no-img {
+  padding: 8px 16px;
+}
+.related-item:hover {
+  color: var(--actor-link-hover-color, #7aa9de);
+  border-color: var(--actor-link-hover-color, #7aa9de);
   box-shadow: 0 2px 8px rgba(0,0,0,0.10);
   text-decoration: none;
 }
-.related-char-img {
+.related-item-img {
   flex: 0 0 auto;
   width: 36px;                    /* ← taille de la vignette */
   height: 36px;
@@ -576,14 +589,14 @@ body.searching .continuity {
   overflow: hidden;
   background: #ececec;
 }
-.related-char-img img {
+.related-item-img img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;    /* garde le visage */
 }
-/* Cachées pendant une recherche, comme les trivia */
-body.searching .related-chars {
+/* Cachées pendant une recherche dans la page personnage, comme les trivia */
+body.searching .related-content {
   display: none;
 }
