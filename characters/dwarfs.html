@@ -185,14 +185,16 @@ title: "The Dwarfs"
 //  MODIFIE ICI pour ajouter/retirer un nain.
 // ============================================================
 const dwarfs = [
-  { id: 'doc',     name: 'Doc', banner: '' },
-  { id: 'grumpy',  name: 'Grumpy', banner: '' },
-  { id: 'happy',   name: 'Happy', banner: '' },
-  { id: 'bashful', name: 'Bashful', banner: '' },
-  { id: 'sneezy',  name: 'Sneezy', banner: '' },
-  { id: 'sleepy',  name: 'Sleepy', banner: '' },
-  { id: 'dopey',   name: 'Dopey', banner: '' }
+  { id: 'doc',     name: 'Doc', banner: 'Doc1937.png' },
+  { id: 'grumpy',  name: 'Grumpy', banner: 'Grumpy1937.png' },
+  { id: 'happy',   name: 'Happy', banner: 'Happy1937.png' },
+  { id: 'bashful', name: 'Bashful', banner: 'Bashful1937.png' },
+  { id: 'sneezy',  name: 'Sneezy', banner: 'Sneezy1937.png' },
+  { id: 'sleepy',  name: 'Sleepy', banner: 'Sleepy1937.png' },
+  { id: 'dopey',   name: 'Dopey', banner: 'Dopey1937.png' }
 ];
+
+const choirLabel = "Dwarfs' Choir";
 
 // ============================================================
 //  DONNEES : UNE ligne par doublage, avec les voix de CHAQUE nain.
@@ -202,13 +204,13 @@ const dwarfs = [
 //    Écris-le avec '?' pour qu'il apparaisse avec une voix inconnue.
 // ============================================================
 const voices_1937 = [
-  { lang: "Albanian (2002)",
-    doc:     '{Saimir Kodra|saimir-kodra} (speaking) & {Roy Atwell|roy-atwell} (singing - original version)',
-    grumpy:  '? (speaking) & {Pinto Colvig|pinto-colvig} (singing - original version)',
-    happy:   '{Genti Pjetri|genti-pjetri} (speaking) & {Otis Harlan|otis-harlan} (singing - original version)',
-    bashful: '? (speaking) & {Scotty Mattraw|scotty-mattraw} (singing - original version)',
-    sneezy:  '? (speaking) & {Billy Gilbert|billy-gilbert} (singing - original version)',
-    sleepy:  '? (speaking) & {Pinto Colvig|pinto-colvig} (singing - original version)' },
+  { lang: "Albanian (2002) <small>(SONGS UNDUBBED)</small>",
+    doc:     '{Saimir Kodra|saimir-kodra}',
+    grumpy:  '?',
+    happy:   '{Genti Pjetri|genti-pjetri}',
+    bashful: '? (speaking)',
+    sneezy:  '? (speaking)',
+    sleepy:  '? (speaking)' },
   { lang: "Albanian (2005)",
     doc:     '?',
     grumpy:  '?',
@@ -216,13 +218,93 @@ const voices_1937 = [
     bashful: '?',
     sneezy:  '{Julian Deda|julian-deda} (speaking & ?)',
     sleepy:  '?' },
-  { lang: "EGYPTIAN Arabic (1978)",
+  { lang: "<small>EGYPTIAN</small> Arabic (1978)",
     doc:     '?',
     grumpy:  '{Jamal Ismail / جمال اسماعيل|jamal-ismail} (speaking & ?)',
     happy:   '?',
     bashful: '?',
     sneezy:  '?',
+    sleepy:  '?' },
+  { lang: "<small>MODERN STANDARD</small> Arabic - TV dub (2015)",
+    doc:     '{Tareq Ismail / طارق إسماعيل|tareq-ismail} (speaking & singing)',
+    grumpy:  '{Ramy Al-Tombary / رامي الطمباري|ramy-al-tombary} (speaking & singing)',
+    happy:   '{Wael Shahine / وائل شاهين|wael-shahine} (speaking & singing)',
+    bashful: '{Abdullah Saad / عبد الله سعد|abdullah-saad} (speaking & singing)',
+    sneezy:  '{Sayyed Al-Roumy / سيد الرومي|sayyed-al-roumy} (speaking & singing)',
+    sleepy:  '{Mustafa Al-Baraa / مصطفى البراء|mustafa-al-baraa}',
+    dopey:   '{Mustafa Samir / مصطفى سمير|mustafa-samir}' },
+  { lang: "<small>MODERN STANDARD</small> Arabic (2023)",
+    doc:     '?',
+    grumpy:  '?',
+    happy:   '?',
+    bashful: '?',
+    sneezy:  '?',
+    sleepy:  '?' },
+  { lang: "Bulgarian (2001)",
+    doc:     '{Stanislav Pishtalov / Станислав Пищалов|stanislav-pishtalov} (speaking & singing "<i>The Washing Song</i>" & "<i>The Silly Song</i>") & ? (singing "Heigh-Ho")',
+    grumpy:  '{Veselin Rankov / Веселин Ранков|veselin-rankov} (speaking & singing)',
+    happy:   '{Atanas Ganev / Атанас Ганев|atanas-ganev} (speaking & singing)',
+    bashful: '{Zdravko Dimitrov / Здравко Димитров|zdravko-dimitrov} (speaking & singing)',
+    sneezy:  '{Simeon Viktorov / Симеон Викторов|simeon-viktorov} (speaking & singing)',
+    sleepy:  '{Georgi Spasov / Георги Спасов|georgi-spasov}' },
+  { lang: "Cantonese (1995)",
+    doc:     '{Lou Gwok-hung / 盧國雄|lou-gwok-hung} (speaking) & {"Jentzon Too" Tou Zaan-san / 陶贊新|jentzon-too} (singing)',
+    grumpy:  '{"Elton Loo" Lo Gwan-zo / 羅君左|elton-loo} (speaking) & {"Ben Leung" Loeng Coek-ban / 梁灼彬|ben-leung} (singing)',
+    happy:   '{Ho Man-gong / 何文江|ho-man-gong} (speaking) & {"Donald Cheung" Zoeng Wai-man / 張偉文|donald-cheung} (singing)',
+    bashful: '{Ng Gam-jyun / 吳錦源|ng-gam-jyun} (speaking & singing)',
+    sneezy:  '{Jan Gam-waa / 甄錦華|jan-gam-waa} (speaking) & {"Joseph Hwang" Wong Wai-nin / 黃偉年|joseph-hwang} (singing)',
+    sleepy:  '{"Paul Ip" Jip Zan-bong / 葉振邦|paul-ip} (speaking) & {"Ben Leung" Loeng Coek-ban / 梁灼彬|ben-leung} (singing)' },
+  { lang: "Crimean Tatar (20??)",
+    doc:     '?',
+    grumpy:  '?',
+    happy:   '?',
+    bashful: '?',
+    sneezy:  '?',
+    sleepy:  '?' },
+  { lang: "Croatian (2009)",
+    doc:     '{Pero Kvrgić|pero-kvrgic} (speaking & singing)',
+    grumpy:  '{Vanja Drach|vanja-drach} (speaking & singing)',
+    happy:   '{Franjo Jurčec|franjo-jurcec} (speaking & singing)',
+    bashful: '{Žarko Potočnjak|zarko-potocnjak} (speaking & singing)',
+    sneezy:  '{Željko Mavrović|zeljko-mavrovic} (speaking & singing)',
+    sleepy:  '{Zorko Rajčić|zorko-rajcic} (speaking & singing)' },
+  { lang: "Czech (1938)",
+    doc:     '{Ludvík Řezníček|ludvik-reznicek} (speaking & ?)',
+    grumpy:  '{Antonín Zíb|antonin-zib} (speaking & ?)',
+    happy:   '{Antonín Holzinger|antonin-holzinger} (speaking & ?)',
+    bashful: '{František Nohel|frantisek-nohel} (speaking & ?)',
+    sneezy:  '{Rudolf Hrušínský nejstarší|rudolf-hrusinsky-nejstarsi} (speaking & ?)',
+    sleepy:  '{Eduard Kašpar|eduard-kaspar}' },
+  { lang: "Czech (1970)",
+    doc:     '{Vladimír Jedenáctík|vladimir-jedenactik} (speaking & ?)',
+    grumpy:  '{Jan Sedliský|jan-sedlisky} (speaking & ?)',
+    happy:   '{Ladislav Krečmer|ladislav-krecmer} (speaking & ?)',
+    bashful: '{Jiří Šašek|jiri-sasek} (speaking & ?)',
+    sneezy:  '{Zdeněk Matouš|zdenek-matous} (speaking & ?)',
+    sleepy:  '{Josef Zíma|josef-zima}' },
+  { lang: "Danish (1938)",
+    doc:     '{Victor Montell|victor-montell} (speaking)',
+    grumpy:  '?',
+    happy:   '?',
+    bashful: '?',
+    sneezy:  '?',
+    sleepy:  '?',
+    choir:   'Det Kongelige Kor (<i>The Royal Choir</i>)' },
+  { lang: "Turkish (2009)",
+    doc:     '?',
+    grumpy:  '?',
+    happy:   '?',
+    bashful: '?',
+    sneezy:  '?',
+    sleepy:  '?' },
+  { lang: "Ukrainian (2009)",
+    doc:     '?',
+    grumpy:  '?',
+    happy:   '?',
+    bashful: '?',
+    sneezy:  '?',
     sleepy:  '?' }
+
 ];
 
 // Les tableaux de voix sont fabriqués plus bas par le script de cette page (un par bouton) :
@@ -283,9 +365,10 @@ const voicesData = { 'voices-1937': [] };
     table.className = 'voice-table dwarfs-all';
     const tbody = document.createElement('tbody');
     voices_1937.forEach(e => {
-      const lines = dwarfs.filter(d => e[d.id] !== undefined)
-        .map(d => '<div class="dwarf-line"><i>' + d.name + '</i> : ' + formatVoice(e[d.id]) + '</div>').join('');
-      if (!lines) return;
+     let lines = dwarfs.filter(d => e[d.id] !== undefined)
+      .map(d => '<div class="dwarf-line"><i>' + d.name + '</i> : ' + formatVoice(e[d.id]) + '</div>').join('');
+     if (e.choir !== undefined) lines += '<div class="dwarf-line">– ' + choirLabel + ' : ' + formatVoice(e.choir) + '</div>';
+     if (!lines) return;
       const tr = document.createElement('tr');
       tr.innerHTML = '<td class="dwarf-spacer"></td><td class="voice-cell"><div class="dwarf-group"><div class="dwarf-lang">' + e.lang + '</div>' + lines + '</div></td>';
       tbody.appendChild(tr);
@@ -295,11 +378,14 @@ const voicesData = { 'voices-1937': [] };
     return tbody.children.length > 0;
   }
 
-  // Liste d'un nain : tableau normal « langue / voix »
-  function renderOne(id) {
-    const rows = voices_1937.filter(e => e[id] !== undefined).map(e => ({ lang: e.lang, voice: e[id] }));
-    if (rows.length) renderVoiceTable(MOUNT_ID, rows);
-    return rows.length > 0;
+// Liste d'un nain : tableau normal « langue / voix » (+ le chœur, s'il y en a un pour ce doublage)
+   function renderOne(id) {
+     const rows = voices_1937.filter(e => e[id] !== undefined).map(e => ({
+       lang: e.lang,
+       voice: e[id] + (e.choir !== undefined ? " & " + e.choir + " (Dwarfs' singing)" : '')
+     }));
+     if (rows.length) renderVoiceTable(MOUNT_ID, rows);
+     return rows.length > 0;
   }
 
   function show(id, fromHash) {
