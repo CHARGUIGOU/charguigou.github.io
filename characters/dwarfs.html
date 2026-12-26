@@ -369,7 +369,7 @@ const voicesData = { 'voices-1937': [] };
     voices_1937.forEach(e => {
      let lines = dwarfs.filter(d => e[d.id] !== undefined)
       .map(d => '<div class="dwarf-line"><i>' + d.name + '</i> : ' + formatVoice(e[d.id]) + '</div>').join('');
-     if (e.choir !== undefined) lines += '<div class="dwarf-line">– ' + choirLabel + ' : ' + formatVoice(e.choir) + '</div>';
+     if (e.choir !== undefined) lines += '<div class="dwarf-line dwarf-choir">– ' + choirLabel + ' : ' + formatVoice(e.choir) + '</div>';
      if (!lines) return;
       const tr = document.createElement('tr');
       tr.innerHTML = '<td class="dwarf-spacer"></td><td class="voice-cell"><div class="dwarf-group"><div class="dwarf-lang">' + e.lang + '</div>' + lines + '</div></td>';
