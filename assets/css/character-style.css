@@ -64,19 +64,19 @@ body {
 }
 .back-btn::before {                /* flèche droite */
   content: "\2190";
-  left: 20px;
-  top: 8px;
-  font-size: 20px;
+  left: 16px;
+  top: 2px;
+  font-size: 28px;
   line-height: 1;
 }
 .back-btn::after {                 /* texte incliné */
   content: "All\A characters";
   white-space: pre;
-  left: 0px;
-  top: 28px;
+  left: -5px;
+  top: 21px;
   width: 100px;
   text-align: center;
-  transform: rotate(-45deg);
+  transform: rotate(-41deg);
   font-size: 12px;
   line-height: 1.15;
   letter-spacing: 1px;
