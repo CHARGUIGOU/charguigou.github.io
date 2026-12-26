@@ -86,7 +86,9 @@ title: "The Dwarfs"
   color: #888;
   font-style: italic;
 }
-
+.dwarf-choir {
+  color: #8a8a8a;          /* ← plus clair que les noms de personnes ; plus petit nombre = plus foncé */
+}
 @media (max-width: 1000px) {
   .voice-table .dwarf-spacer { display: none; }
   .voice-table .dwarf-lang { margin-left: 0; }
@@ -382,7 +384,7 @@ const voicesData = { 'voices-1937': [] };
    function renderOne(id) {
      const rows = voices_1937.filter(e => e[id] !== undefined).map(e => ({
        lang: e.lang,
-       voice: e[id] + (e.choir !== undefined ? " & " + e.choir + " (Dwarfs' singing)" : '')
+       voice: e[id] + (e.choir !== undefined ? ' & <span class="dwarf-choir">' + e.choir + " (Dwarfs' singing)</span>" : '')
      }));
      if (rows.length) renderVoiceTable(MOUNT_ID, rows);
      return rows.length > 0;
