@@ -17,7 +17,7 @@ title: "The Dwarfs"
   flex-direction: column;          /* ALL sur la 1re ligne, les 7 nains en dessous */
   align-items: center;             /* boutons centrés au milieu de la page */
   gap: 10px;
-  margin: 28px var(--page-margin) 36px;   /* ← dernier chiffre = espace entre les boutons et le début de la liste */
+  margin: 28px var(--page-margin) 50px;   /* ← dernier chiffre = espace entre les boutons et le début de la liste */
 }
 .dwarf-tab-row {
   display: flex;
@@ -67,8 +67,11 @@ title: "The Dwarfs"
   display: inline-block;           /* le groupe prend la largeur de sa ligne la plus longue */
 }
 .dwarf-lang {
-  text-align: center;
-  font-weight: 700;
+  text-align: left;       /* tous les noms de langue partent du même point */
+  margin-left: -24px;     /* ← décalage vers la gauche par rapport aux voix (plus grand = plus à gauche) */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
   color: #222;
   margin-bottom: 4px;
 }
