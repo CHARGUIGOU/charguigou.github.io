@@ -74,9 +74,11 @@ body.searching .related-content {
 /* ============================================================
    VARIANTE « COIN » : bloc en haut à droite de la page (pages personnage).
    Utilisation : <div class="related-content related-content--corner"> ... </div>, placé JUSTE APRÈS la div .top-section.
-   - Écran assez large (>= 1400px) : colonne à droite, dans la marge, sans jamais toucher la boîte « Appearances »
-     (largeur = la place restante à droite de la zone centrale de 900px).
-   - Écran plus étroit : plus de place à droite, le bloc revient à sa place normale, sous le titre/sommaire.
+   Pastilles compactes (vignette 28px). Selon la largeur de l'écran et le nombre de pastilles :
+   - écran >= 1400px, 1 à 3 pastilles : une colonne à droite, dans la marge ;
+   - écran >= 1700px, 4 à 6 pastilles : deux colonnes ;
+   - tous les autres cas (écran plus étroit, ou trop de pastilles pour la place) : le bloc reste à sa place normale,
+     sous le titre/sommaire, en pastilles côte à côte. Il ne touche jamais la boîte « Appearances ».
    ============================================================ */
 .related-content--corner {
   margin: 0 var(--page-margin, 20px);
@@ -86,14 +88,53 @@ body.searching .related-content {
     position: absolute;
     top: 24px;
     right: 24px;
-    width: min(240px, calc((100vw - 900px) / 2 - 48px));   /* ← largeur de la colonne */
+    width: min(220px, calc((100vw - 900px) / 2 - 48px));   /* ← largeur de la colonne */
     margin: 0;
   }
   .related-content--corner .related-content-list {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
   }
+  /* pastilles compactes */
   .related-content--corner .related-item {
-    border-radius: 22px;
+    gap: 8px;
+    padding: 3px 12px 3px 3px;
+    border-radius: 18px;
+    font-size: 12px;
+  }
+  .related-content--corner .related-item-img {
+    width: 28px;                  /* ← taille de la vignette dans le coin */
+    height: 28px;
+  }
+}
+/* 4 pastilles ou plus : deux colonnes (si la place le permet), sinon retour à la place normale */
+@media (min-width: 1400px) {
+  .related-content--corner:has(.related-item:nth-child(4)) {
+    position: static;
+    width: auto;
+    margin: 0 var(--page-margin, 20px);
+  }
+  .related-content--corner:has(.related-item:nth-child(4)) .related-content-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+}
+@media (min-width: 1700px) {
+  .related-content--corner:has(.related-item:nth-child(4)):not(:has(.related-item:nth-child(7))) {
+    position: absolute;
+    width: min(400px, calc((100vw - 900px) / 2 - 48px));   /* ← largeur du bloc à deux colonnes */
+    margin: 0;
+  }
+  .related-content--corner:has(.related-item:nth-child(4)):not(:has(.related-item:nth-child(7))) .related-content-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .related-content--corner:has(.related-item:nth-child(4)):not(:has(.related-item:nth-child(7))) .related-item-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
