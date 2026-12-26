@@ -526,3 +526,64 @@ body.searching .continuity {
   .lang-cell { width: 150px; white-space: normal; }
   .portrayed-by { width: calc(2 * 150px + 42px); }
 }
+
+
+/* ============================================================
+   PAGES SIMILAIRES (bloc "See also" en bas d'une page personnage)
+   Pastilles : vignette ronde + nom. Même survol que les autres liens du site.
+   ============================================================ */
+.related-chars {
+  margin: 30px var(--page-margin) 0;
+}
+.related-chars-title {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+.related-chars-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.related-char,
+.related-char:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 16px 4px 4px;     /* 4px autour de la vignette, 16px à droite du nom */
+  border: 1px solid #dcdcdc;
+  border-radius: 999px;
+  background: #f8f9fa;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.related-char:hover {
+  color: #7aa9de;
+  border-color: #7aa9de;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  text-decoration: none;
+}
+.related-char-img {
+  flex: 0 0 auto;
+  width: 36px;                    /* ← taille de la vignette */
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ececec;
+}
+.related-char-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;    /* garde le visage */
+}
+/* Cachées pendant une recherche, comme les trivia */
+body.searching .related-chars {
+  display: none;
+}
