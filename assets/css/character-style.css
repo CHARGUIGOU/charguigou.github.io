@@ -333,7 +333,7 @@ body {
    elle hérite du 13.5px ci-dessus. Ajoute "font-size: XXpx;" dans ce bloc
    si tu veux que les langues soient plus grandes/petites que les voix. */
 .lang-cell {
-  font-weight: 700;             /* langue en gras */
+  font-weight: 600;             /* langue en gras */
   color: #222;                  /* couleur du texte de la langue */
   width: var(--lang-col-width); /* largeur de la colonne (= où "commence" la voix) */
   text-align: right;            /* aligne le texte à droite dans sa colonne */
