@@ -86,7 +86,7 @@ body.searching .related-content {
 @media (min-width: 1400px) {
   .related-content--corner {
     position: absolute;
-    top: 24px;
+    top: 16px;
     right: 24px;
     width: min(220px, calc((100vw - 900px) / 2 - 48px));   /* ← largeur de la colonne */
     margin: 0;
@@ -94,11 +94,11 @@ body.searching .related-content {
   .related-content--corner .related-content-list {
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: 6px;
   }
   /* pastilles compactes */
   .related-content--corner .related-item {
-    gap: 8px;
+    gap: 6px;
     padding: 3px 12px 3px 3px;
     border-radius: 18px;
     font-size: 12px;
@@ -110,29 +110,31 @@ body.searching .related-content {
 }
 /* 4 pastilles ou plus : deux colonnes (si la place le permet), sinon retour à la place normale */
 @media (min-width: 1400px) {
-  .related-content--corner:has(.related-item:nth-child(4)) {
+  .related-content--corner:has(.related-item:nth-of-type(4)) {
     position: static;
     width: auto;
     margin: 0 var(--page-margin, 20px);
   }
-  .related-content--corner:has(.related-item:nth-child(4)) .related-content-list {
+  .related-content--corner:has(.related-item:nth-of-type(4)) .related-content-list {
     flex-direction: row;
     align-items: center;
     gap: 10px;
   }
 }
 @media (min-width: 1700px) {
-  .related-content--corner:has(.related-item:nth-child(4)):not(:has(.related-item:nth-child(7))) {
+  .related-content--corner:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) {
     position: absolute;
     width: min(400px, calc((100vw - 900px) / 2 - 48px));   /* ← largeur du bloc à deux colonnes */
     margin: 0;
   }
-  .related-content--corner:has(.related-item:nth-child(4)):not(:has(.related-item:nth-child(7))) .related-content-list {
+  .related-content--corner:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) .related-content-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;       /* remplit la 1re colonne (3 pastilles) puis la 2e */
+    gap: 6px;
   }
-  .related-content--corner:has(.related-item:nth-child(4)):not(:has(.related-item:nth-child(7))) .related-item-name {
+  .related-content--corner:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) .related-item-name {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
