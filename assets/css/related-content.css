@@ -70,3 +70,30 @@
 body.searching .related-content {
   display: none;
 }
+
+/* ============================================================
+   VARIANTE « COIN » : bloc en haut à droite de la page (pages personnage).
+   Utilisation : <div class="related-content related-content--corner"> ... </div>, placé JUSTE APRÈS la div .top-section.
+   - Écran assez large (>= 1400px) : colonne à droite, dans la marge, sans jamais toucher la boîte « Appearances »
+     (largeur = la place restante à droite de la zone centrale de 900px).
+   - Écran plus étroit : plus de place à droite, le bloc revient à sa place normale, sous le titre/sommaire.
+   ============================================================ */
+.related-content--corner {
+  margin: 0 var(--page-margin, 20px);
+}
+@media (min-width: 1400px) {
+  .related-content--corner {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: min(240px, calc((100vw - 900px) / 2 - 48px));   /* ← largeur de la colonne */
+    margin: 0;
+  }
+  .related-content--corner .related-content-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .related-content--corner .related-item {
+    border-radius: 22px;
+  }
+}
