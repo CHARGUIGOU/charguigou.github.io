@@ -1,0 +1,107 @@
+{% comment %}
+  ============================================================
+  page-peel.html — TRANSITION « PAGE QUI SE DÉCOLLE »
+  Quand on clique sur « All characters » depuis une page personnage, la page se décolle
+  en diagonale depuis le coin haut-gauche et révèle la liste des personnages dessous.
+  À inclure dans les pages personnage (via character-style.html) ET dans character-voices.html.
+  Navigateurs qui ne gèrent pas l'animation entre pages : navigation normale, sans animation.
+  ============================================================
+{% endcomment %}
+<style>
+@view-transition { navigation: auto; }
+
+:root {
+  --peel-duration: 0.9s;                              /* ← durée de l'animation */
+  --peel-ease: cubic-bezier(0.55, 0.05, 0.35, 1);     /* ← accélération (douce au début et à la fin) */
+}
+
+/* Bande « bord de feuille » : ombre sur la page révélée + petit bord replié clair sur la page qui part.
+   Invisible en temps normal, affichée seulement au moment de quitter la page personnage (voir le script). */
+body::after {
+  content: "";
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 300vmax;
+  height: 120px;
+  margin: -60px 0 0 -150vmax;
+  transform: rotate(-45deg);
+  pointer-events: none;
+  view-transition-name: peel;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0)    0%,
+    rgba(0,0,0,.10)  28%,
+    rgba(0,0,0,.34)  49.6%,
+    #98a1ad          50%,
+    #d9dde3          55%,
+    #ffffff          60%,
+    rgba(0,0,0,.14)  61%,
+    rgba(0,0,0,0)    74%,
+    rgba(0,0,0,0)    100%);
+}
+html.peel-leaving body::after { display: block; }
+
+/* La page qui part (par-dessus) se décolle ; la nouvelle page est déjà là, dessous. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: var(--peel-duration);
+  animation-timing-function: var(--peel-ease);
+  animation-fill-mode: both;
+}
+::view-transition-old(root) {
+  z-index: 2;
+  animation-name: peel-clip;
+}
+::view-transition-new(root) {
+  z-index: 1;
+  animation: none;
+}
+/* Le bord de feuille suit exactement la diagonale */
+::view-transition-group(peel) {
+  animation-name: peel-move;
+  animation-duration: var(--peel-duration);
+  animation-timing-function: var(--peel-ease);
+  animation-fill-mode: both;
+  z-index: 3;
+}
+::view-transition-old(peel) { animation: none; }
+::view-transition-new(peel) { display: none; }
+
+/* Ligne de décollement : x + y = d. d passe de 0 à (largeur + hauteur) de l'écran. */
+@keyframes peel-clip {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0); }
+  to   { clip-path: polygon(calc(100% + 100vh) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% + 100vw)); }
+}
+@keyframes peel-move {
+  from { translate: 0 0; }
+  to   { translate: calc(50vw + 50vh) calc(50vw + 50vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+</style>
+<script>
+(function () {
+  var LIST = /character-voices(\.html)?\/?$/, CHAR = /\/characters\//;
+  // Page qui part : on n'anime que « page personnage -> liste des personnages »
+  window.addEventListener('pageswap', function (e) {
+    if (!e.viewTransition) return;
+    var to = '';
+    try { to = new URL(e.activation.entry.url).pathname; } catch (_) {}
+    if (CHAR.test(location.pathname) && LIST.test(to)) document.documentElement.classList.add('peel-leaving');
+    else e.viewTransition.skipTransition();
+  });
+  // Page qui arrive : même vérification
+  window.addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition) return;
+    var from = '';
+    try { from = new URL(navigation.activation.from.url).pathname; } catch (_) {}
+    if (!(LIST.test(location.pathname) && CHAR.test(from))) e.viewTransition.skipTransition();
+  });
+  // Retour arrière du navigateur (page restaurée depuis le cache) : on retire l'état « en train de partir »
+  window.addEventListener('pageshow', function () { document.documentElement.classList.remove('peel-leaving'); });
+})();
+</script>
