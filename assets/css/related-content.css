@@ -78,10 +78,10 @@ body.searching .related-content {
    - Pages de cast :    <div class="related-content related-content--left">, comme PREMIER élément dans <div class="cast-wrap">,
                         juste avant le titre. Marge de GAUCHE, à la hauteur du titre.
    Pastilles compactes (vignette 28px). Selon la largeur de l'écran et le nombre de pastilles :
-   - écran >= 1400px, 1 à 3 pastilles : une colonne dans la marge ;
-   - écran >= 1700px, 4 à 6 pastilles : deux colonnes ;
-   - tous les autres cas (écran plus étroit, ou trop de pastilles pour la place) : le bloc reste à sa place normale
-     dans la page (sous le titre/sommaire pour un personnage, AU-DESSUS du titre pour un cast), en pastilles côte à côte.
+   - écran >= 1400px : une colonne dans la marge. Pages de cast (--left) : autant de pastilles que tu veux (la page est longue).
+     Pages personnage (--corner) : 1 à 3 pastilles ; 4 à 6 = deux colonnes (écran >= 1700px) ; 7 ou plus = retour à la place normale ;
+   - écran plus étroit : le bloc reste à sa place normale dans la page (sous le titre/sommaire pour un personnage,
+     AU-DESSUS du titre pour un cast), en pastilles côte à côte.
    Il ne touche jamais le contenu central.
    ============================================================ */
 .related-content--corner { --rc-center: 900px; }   /* largeur de la zone centrale de la page personnage */
@@ -124,37 +124,31 @@ body.searching .related-content {
 }
 /* 4 pastilles ou plus : deux colonnes (si la place le permet), sinon retour à la place normale */
 @media (min-width: 1400px) {
-  .related-content--corner:has(.related-item:nth-of-type(4)),
-  .related-content--left:has(.related-item:nth-of-type(4)) {
+  .related-content--corner:has(.related-item:nth-of-type(4)) {
     position: static;
     width: auto;
+    margin: 0 var(--page-margin, 20px);
   }
-  .related-content--corner:has(.related-item:nth-of-type(4)) { margin: 0 var(--page-margin, 20px); }
-  .related-content--left:has(.related-item:nth-of-type(4))   { margin: 0 0 28px; }
-  .related-content--corner:has(.related-item:nth-of-type(4)) .related-content-list,
-  .related-content--left:has(.related-item:nth-of-type(4)) .related-content-list {
+  .related-content--corner:has(.related-item:nth-of-type(4)) .related-content-list {
     flex-direction: row;
     align-items: center;
     gap: 10px;
   }
 }
 @media (min-width: 1700px) {
-  .related-content--corner:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))),
-  .related-content--left:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) {
+  .related-content--corner:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) {
     position: absolute;
     width: min(400px, calc((100vw - var(--rc-center)) / 2 - 48px));   /* ← largeur du bloc à deux colonnes */
     margin: 0;
   }
-  .related-content--corner:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) .related-content-list,
-  .related-content--left:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) .related-content-list {
+  .related-content--corner:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) .related-content-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, auto);
     grid-auto-flow: column;       /* remplit la 1re colonne (3 pastilles) puis la 2e */
     gap: 6px;
   }
-  .related-content--corner:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) .related-item-name,
-  .related-content--left:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) .related-item-name {
+  .related-content--corner:has(.related-item:nth-of-type(4)):not(:has(.related-item:nth-of-type(7))) .related-item-name {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
