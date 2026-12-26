@@ -339,6 +339,7 @@ body {
   text-align: right;            /* aligne le texte à droite dans sa colonne */
   padding-right: 14px !important;
   white-space: nowrap;          /* remets "normal" si jamais un texte dépasse encore malgré la largeur augmentée */
+  letter-spacing: 1px;          /* ← espacement des lettres des noms de langue */
 }
 
 /* Le " :" ajouté automatiquement après chaque langue (tu n'as pas à le taper) */
@@ -544,7 +545,40 @@ body.searching .continuity {
   height: 30px;
 }
 
-@media (max-width: 700px) {
-  .lang-cell { width: 150px; white-space: normal; }
-  .portrayed-by { width: calc(2 * 150px + 42px); }
+/* FENÊTRE ÉTROITE (téléphone, ou fenêtre réduite de moitié d'écran) :
+   plus de colonne « langue » à gauche. La langue passe AU-DESSUS de ses voix, et les listes
+   partent de la gauche en prenant toute la largeur de la page (marges réduites).
+   MODIFIE ICI la largeur à partir de laquelle ça se met en place (1000px) : plus grand = ça s'active plus tôt. */
+@media (max-width: 1000px) {
+  :root { --page-margin: 20px; }                 /* marges gauche/droite de la page, au lieu de 10% */
+
+  .voice-table,
+  .voice-table tbody,
+  .voice-table tr,
+  .voice-table td {
+    display: block;                              /* chaque ligne devient un bloc : la langue, puis la voix dessous */
+  }
+  .voice-table {
+    width: auto;
+    margin: 16px var(--page-margin) 0;
+  }
+  .voice-table tr {
+    padding: 0 0 12px;                           /* ← espace entre deux lignes */
+  }
+  .voice-table td {
+    padding: 0;
+  }
+  .lang-cell {
+    width: auto;
+    text-align: left;
+    white-space: normal;
+    padding: 0 0 2px !important;
+  }
+  .lang-cell::after {
+    content: "";                                 /* plus de " :" : la voix est juste en dessous */
+  }
+  .portrayed-by {
+    width: auto;
+    margin: 22px var(--page-margin) 8px;
+  }
 }
