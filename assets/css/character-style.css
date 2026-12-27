@@ -285,13 +285,13 @@ body {
 }
 
 .film-character {
-  font-size: 13px;
+  font-size: 25px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
   color: #fff;
   opacity: 0.85;
-  margin-bottom: 4px;
+  margin-bottom: 10px;
 }
 
 /* Version "de secours" de l'année (idem, pas utilisée actuellement) */
