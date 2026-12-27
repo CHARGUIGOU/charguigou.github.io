@@ -562,33 +562,38 @@ body.searching .continuity {
 @media (max-width: 1200px) {
   :root { --page-margin: 20px; }                 /* marges gauche/droite de la page, au lieu de 10% */
 
-  .voice-table,
-  .voice-table tbody,
-  .voice-table tr,
-  .voice-table td {
-    display: block;                              /* chaque ligne devient un bloc : la langue, puis la voix dessous */
-  }
-  .voice-table {
-    width: auto;
-    margin: 16px var(--page-margin) 0;
-  }
-  .voice-table tr {
-    padding: 0 0 12px;                           /* ← espace entre deux lignes */
-  }
-  .voice-table td {
-    padding: 0;
-  }
-  .lang-cell {
-    width: auto;
-    text-align: left;
-    white-space: normal;
-    padding: 0 0 2px !important;
-  }
-  .lang-cell::after {
-    content: "";                                 /* plus de " :" : la voix est juste en dessous */
-  }
   .portrayed-by {
     width: auto;
     margin: 22px var(--page-margin) 8px;
   }
+
+  /* Tableau « ALL » des nains uniquement : chaque ligne devient un bloc */
+  .voice-table.dwarfs-all,
+  .voice-table.dwarfs-all tbody,
+  .voice-table.dwarfs-all tr,
+  .voice-table.dwarfs-all td {
+    display: block;
+  }
+  .voice-table.dwarfs-all {
+    width: auto;
+    margin: 16px var(--page-margin) 0;
+  }
+  .voice-table.dwarfs-all tr {
+    padding: 0 0 12px;                           /* ← espace entre deux langues */
+  }
+  .voice-table.dwarfs-all td {
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .voice-table:not(.dwarfs-all),
+  .voice-table:not(.dwarfs-all) tbody,
+  .voice-table:not(.dwarfs-all) tr,
+  .voice-table:not(.dwarfs-all) td { display: block; }
+  .voice-table:not(.dwarfs-all) { width: auto; margin: 16px var(--page-margin) 0; }
+  .voice-table:not(.dwarfs-all) tr { padding: 0 0 12px; }
+  .voice-table:not(.dwarfs-all) td { padding: 0; }
+  .lang-cell { width: auto; text-align: left; white-space: normal; padding: 0 0 2px !important; }
+  .lang-cell::after { content: ""; }
 }
