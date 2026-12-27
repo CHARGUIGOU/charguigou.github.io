@@ -284,6 +284,16 @@ body {
   margin: 0 0 4px;
 }
 
+.film-character {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fff;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
 /* Version "de secours" de l'année (idem, pas utilisée actuellement) */
 .film-year {
   color: var(--year-color);
