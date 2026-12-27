@@ -89,7 +89,7 @@ title: "The Dwarfs"
 .dwarf-choir {
   color: #8a8a8a;          /* ← plus clair que les noms de personnes ; plus petit nombre = plus foncé */
 }
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   .voice-table .dwarf-spacer { display: none; }
   .voice-table .dwarf-lang { margin-left: 0; }
 }
@@ -167,24 +167,44 @@ title: "The Dwarfs"
   </div>
 </section>
 
-{% comment %}
-============================================================
+
+<!-- ============================================================
  MODÈLE : AUTRE FILM (liste de voix classique, sans boutons) — copie-colle ce bloc à l'extérieur du commentaire, pour chaque film.
  1) Adapte l'id, l'image et le titre ci-dessous. 2) Ajoute le tableau "voices_xxx" dans le 1er <script> (même format que
  sur les autres pages : { lang: "...", voice: '...' }). 3) Ajoute-le dans "voicesData" : 'voices-xxxx': voices_xxxx
- ============================================================
-<section class="film-section" id="film-xxxx">
+ ============================================================ -->
+<section class="film-section" id="film-2023">
   <div class="film-header">
-    {% include character-banner.html file="NomDeLimage.png" alt="Titre du film" %}
+    {% include character-banner.html file="Grumpy2023.png" alt="Once Upon a Studio" %}
     <div class="film-header-overlay">
-      <h2 class="film-title">Titre du film <span class="film-year">(année)</span></h2>
+      <div class="film-character">Grumpy</div>
+      <h2 class="film-title">Once Upon a Studio <span class="film-year">(2023)</span></h2>
     </div>
   </div>
-  <div class="voice-table-mount" id="voices-xxxx"></div>
-</section>
-{% endcomment %}
+  <div class="voice-table-mount" id="voices-2023"></div>
 
-<div class="last-update">Last update - 26-Dec-2026</div>
+  <div class="continuity">
+    <button class="continuity-toggle" type="button">
+      Continuity <span class="continuity-icon">▼</span>
+    </button>
+    <div class="continuity-content">
+      <div class="continuity-content-inner">
+        <p>From <i>Snow White and the Seven Dwarfs</i> (1937) :<br>Polish <small>(2009 redub)</small>, Serbian <small>(2019 dub)</small></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+     <li></li>
+    </ul>
+  </div>
+
+</section>
+
+
+<div class="last-update">Last update - 27-Dec-2026</div>
 
 <button id="backToTop" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -691,9 +711,46 @@ const voices_1937 = [
 
 ];
 
+const voices_2023 = [
+  { lang: "<small>Egyptian</small> Arabic", voice: '?' },
+  { lang: "<small>Modern Standard</small> Arabic", voice: '?' },
+  { lang: "Bulgarian", voice: '?' },
+  { lang: "Czech", voice: '?' },
+  { lang: "Danish", voice: '?' },
+  { lang: "Dutch", voice: '?' },
+  { lang: "English", voice: '{Josh Robert Thompson|josh-robert-thompson}' },
+  { lang: "Finnish", voice: '?' },
+  { lang: "French", voice: '?' },
+  { lang: "German", voice: '?' },
+  { lang: "Greek", voice: '?' },
+  { lang: "Hebrew", voice: '?' },
+  { lang: "Hindi", voice: '?' },
+  { lang: "Hungarian", voice: '?' },
+  { lang: "Italian", voice: '?' },
+  { lang: "Japanese", voice: '?' },
+  { lang: "Mandarin Chinese", voice: '?' },
+  { lang: "Norwegian", voice: '?' },
+  { lang: "Polish", voice: '{Marian Opania|marian-opania}' },
+  { lang: "<small>Brazilian</small> Portuguese", voice: '{Zeca Rodrigues|zeca-rodrigues}' },
+  { lang: "Portuguese", voice: '?' },
+  { lang: "Romanian", voice: '?' },
+  { lang: "Serbian", voice: '{Dragan Vujić Vujke / Драган Вујић Вујке|dragan-vujic-vujke}' },
+  { lang: "Slovak", voice: '{Nom|fiche}' },
+  { lang: "<small>Latin American</small> Spanish", voice: '?' },
+  { lang: "<small>Castilian</small> Spanish", voice: '?' },
+  { lang: "Swedish", voice: '?' },
+  { lang: "Tamil", voice: '?' },
+  { lang: "Telugu", voice: '?' },
+  { lang: "Turkish", voice: '?' },
+  { lang: "Ukrainian", voice: '?' }
+];
+
+
 // Les tableaux de voix sont fabriqués plus bas par le script de cette page (un par bouton) :
 // ici la liste reste vide, c'est normal.
-const voicesData = { 'voices-1937': [] };
+const voicesData = { 'voices-1937': [],
+                     'voices-2023': voices_2023
+                   };
 </script>
 
 {% include character-scripts.html %}
