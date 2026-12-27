@@ -549,7 +549,7 @@ body.searching .continuity {
    plus de colonne « langue » à gauche. La langue passe AU-DESSUS de ses voix, et les listes
    partent de la gauche en prenant toute la largeur de la page (marges réduites).
    MODIFIE ICI la largeur à partir de laquelle ça se met en place (1000px) : plus grand = ça s'active plus tôt. */
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   :root { --page-margin: 20px; }                 /* marges gauche/droite de la page, au lieu de 10% */
 
   .voice-table,
