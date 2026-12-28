@@ -1,0 +1,396 @@
+---
+layout: null
+title: "Evil Queen / Hag"
+---
+<!-- GOOGLE FONTS -->
+<title>{{ page.title }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Arabic:wght@300..800&family=Noto+Sans+Armenian:wght@300..800&family=Noto+Sans+Bengali:wght@300..800&family=Noto+Sans+Devanagari:wght@300..800&family=Noto+Sans+Georgian:wght@300..800&family=Noto+Sans+Hebrew:wght@300..800&family=Noto+Sans+Kannada:wght@300..800&family=Noto+Sans+Malayalam:wght@300..800&family=Noto+Sans+Tamil:wght@300..800&family=Noto+Sans+Telugu:wght@300..800&family=Noto+Sans+Thai:wght@300..800&display=swap" rel="stylesheet">
+
+{% include character-style.html %}
+
+<!-- ============================================================
+     STYLE DES BOUTONS « EVIL QUEEN / HAG » ET DE LA LISTE « BOTH » (propre à cette page)
+     ============================================================ -->
+<style>
+:root {
+  --qh-col: 300px;     /* ← largeur de chaque colonne (Reine à gauche, Sorcière à droite) : les boutons sont centrés dessus */
+  --qh-gap: 28px;      /* ← espace vide au milieu, entre les deux colonnes */
+}
+
+/* BOUTONS ----------------------------------------------------------
+   - vue « BOTH » (rien de sélectionné) : un bouton centré au-dessus de chaque colonne
+   - vue « Reine » ou « Sorcière »      : les deux boutons côte à côte, au centre
+   Cliquer sur le bouton déjà actif ramène à la vue « BOTH ». */
+.qh-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px var(--page-margin) 36px;     /* ← dernier chiffre = espace entre les boutons et le début de la liste */
+}
+.qh-tabs.is-both {
+  display: grid;
+  grid-template-columns: minmax(0, var(--qh-col)) minmax(0, var(--qh-col));
+  column-gap: var(--qh-gap);
+  justify-content: center;
+}
+.qh-tabs.is-both .qh-tab { justify-self: center; }
+.qh-tab {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 6px 22px;
+  border: 1px solid #dcdcdc;
+  border-radius: 999px;
+  background: #f8f9fa;
+  color: var(--accent);
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out, background 0.2s ease-in-out;
+}
+.qh-tab:hover { color: #7aa9de; border-color: #7aa9de; }
+.qh-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.qh-tab.active:hover { color: #fff; }
+
+/* LISTE « BOTH » ---------------------------------------------------
+   Une ligne par langue : le nom de la langue est centré au milieu de la page ;
+   dessous, les voix de la Reine (à gauche, collées au milieu) et de la Sorcière (à droite, collées au milieu). */
+.voice-table.qh-both td { padding: 0 0 20px; text-align: center; }   /* ← 20px = espace entre deux langues */
+.qh-lang {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.qh-names {
+  display: grid;
+  grid-template-columns: minmax(0, var(--qh-col)) minmax(0, var(--qh-col));
+  column-gap: var(--qh-gap);
+  justify-content: center;
+  line-height: 1.4;
+}
+.qh-q { text-align: right; }      /* voix de la Reine : alignées contre le milieu, côté gauche */
+.qh-h { text-align: left; }       /* voix de la Sorcière : alignées contre le milieu, côté droit */
+.qh-names.qh-shared { display: block; text-align: center; }   /* même acteur pour les deux (champ "both") : centré sur toute la largeur */
+
+.qh-empty {
+  margin: 20px var(--page-margin) 0;
+  font-size: 13.5px;
+  color: #888;
+  font-style: italic;
+}
+
+.film-banner { transition: opacity 0.2s ease-in-out; }   /* fondu quand la bannière change */
+</style>
+
+<!-- ============================================================
+     RETOUR
+     ============================================================ -->
+<a class="back-btn" href="/character-voices.html">← All characters</a>
+
+<!-- ============================================================
+     TITRE + RECHERCHE (gauche) / SOMMAIRE (droite)
+     ============================================================ -->
+<div class="top-section">
+  <div class="top-left">
+    <h1 class="page-title">Evil Queen / Hag</h1>
+    <input type="text" id="langSearch" placeholder="Search a language or a voice actor...">
+    <div id="langResultInfo"></div>
+  </div>
+
+  <nav class="toc" id="toc">
+    <div class="toc-title">Appearances</div>
+    <ol id="tocList"></ol>
+  </nav>
+</div>
+
+<div class="related-content related-content--corner">
+  <div class="related-content-title">Related content</div>
+  <div class="related-content-list">
+    {% include related-item.html id="snow-white" href="/characters/snowwhite.html" %}
+    {% include related-item.html id="thedwarfs" href="/characters/dwarfs.html" %}
+    {% include related-item.html id="prince-charming" href="/characters/snow-white-prince.html" %}
+  </div>
+</div>
+
+<!-- ============================================================
+     FILMS AVEC LES DEUX VOIX (Reine + Sorcière) : 1937 et live-action 2025.
+     Les boutons (<div class="qh-tabs">) sont fabriqués tout seuls par le script tout en bas.
+     Les voix sont dans "voices_1937" / "voices_2025" (une ligne par doublage : queen + hag).
+     Les films où seule la Reine apparaît (LEGO...) se font comme sur les autres pages personnage : voir plus bas.
+     ============================================================ -->
+<section class="film-section" id="film-1937">
+  <div class="film-header">
+    {% include character-banner.html file="EvilQueenHag1937Header.png" alt="Snow White and the Seven Dwarfs" eager=true %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Snow White and the Seven Dwarfs <span class="film-year">(1937)</span></h2>
+    </div>
+  </div>
+
+  <div class="qh-tabs is-both" data-film="film-1937"></div>
+
+  <div class="voice-table-mount" id="voices-1937"></div>
+</section>
+
+<section class="film-section" id="film-2025">
+  <div class="film-header">
+    {% include character-banner.html file="EvilQueenHag2025Header.png" alt="Snow White (Live-action)" %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Snow White (Live-action) <span class="film-year">(2025)</span></h2>
+    </div>
+  </div>
+
+  <div class="qh-tabs is-both" data-film="film-2025"></div>
+
+  <div class="voice-table-mount" id="voices-2025"></div>
+</section>
+
+<!-- ============================================================
+     FILM OÙ SEULE LA REINE APPARAÎT : liste classique (pas de boutons). Copie ce bloc pour chaque film du même genre.
+     ============================================================ -->
+<section class="film-section" id="lego-2025">
+  <div class="film-header">
+    {% include character-banner.html file="EvilQueen2025LegoHeader.png" alt="LEGO Disney Princess: Villains Unite" %}
+    <div class="film-header-overlay">
+      <div class="film-character">Evil Queen</div>
+      <h2 class="film-title">LEGO Disney Princess: Villains Unite <span class="film-year">(2025)</span></h2>
+    </div>
+  </div>
+  <div class="voice-table-mount" id="voices-lego2025"></div>
+</section>
+
+<div class="last-update">Last update - 28-Dec-2026</div>
+
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3c-1 0-1.8.8-1.8 1.8v6.4L8.6 9.6a1.6 1.6 0 0 0-2.3 2.2l4.2 4.4c.8.8 2.1.8 2.9 0l4.2-4.4a1.6 1.6 0 0 0-2.3-2.2l-1.6 1.6V4.8C13.8 3.8 13 3 12 3z" fill="#1a4a8a" transform="rotate(180 12 12)"/>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+//  LES DEUX BOUTONS : texte affiché + bannière de chaque film quand on clique dessus.
+//  banner = nom du fichier de la bannière (sur ImageKit) ; '' = on garde la bannière de base du film.
+//  Les noms de fichier sont à adapter ; si une image n'existe pas, la bannière de base reste affichée.
+// ============================================================
+const qhViews = [
+  { id: 'queen', label: 'Evil Queen' },
+  { id: 'hag',   label: 'Hag' }
+];
+
+// Les films qui ont les deux boutons : id de la <section>, id du point de montage, tableau de voix, bannières par bouton.
+// Pour en ajouter un : un bloc <section> + <div class="qh-tabs" data-film="..."> dans la page, un tableau de voix, et une ligne ici.
+const qhFilms = [
+  { section: 'film-1937', mount: 'voices-1937', data: () => voices_1937, banners: { queen: 'EvilQueen1937Header.png', hag: 'Hag1937Header.png' } },
+  { section: 'film-2025', mount: 'voices-2025', data: () => voices_2025, banners: { queen: 'EvilQueen2025Header.png', hag: 'Hag2025Header.png' } }
+];
+
+// ============================================================
+//  DONNEES : UNE ligne par doublage.
+//    { lang: "...", queen: '...', hag: '...' }
+//    - Même écriture que sur les autres pages : {Nom affiché|id-de-la-fiche}, (speaking) en petit, "?" si inconnu...
+//    - Même acteur pour la Reine ET la Sorcière : écris un seul champ  both: '...'  à la place de queen + hag
+//      (il sera centré sur les deux colonnes dans « BOTH », et apparaîtra dans les deux listes).
+//    - Un champ absent = rien n'est affiché de ce côté pour ce doublage.
+// ============================================================
+const voices_1937 = [
+  { lang: "Albanian (2002)", queen: '?', hag: '?' },
+  { lang: "Albanian (2005)", queen: '?', hag: '?' },
+  { lang: "<small>Egyptian</small> Arabic (1978)", queen: '?', hag: '?' },
+  { lang: "<small>Modern Standard</small> Arabic - TV dub (2015)", queen: '?', hag: '?' },
+  { lang: "<small>Modern Standard</small> Arabic (2023)", queen: '?', hag: '?' },
+  { lang: "Bulgarian (2001)", queen: '?', hag: '?' },
+  { lang: "Cantonese (1995)", queen: '?', hag: '?' },
+  { lang: "Crimean Tatar (20??)", queen: '?', hag: '?' },
+  { lang: "Croatian (2009)", queen: '?', hag: '?' },
+  { lang: "Czech (1938)", queen: '?', hag: '?' },
+  { lang: "Czech (1970)", queen: '?', hag: '?' },
+  { lang: "Danish (1938)", queen: '?', hag: '?' },
+  { lang: "Danish (1982)", queen: '?', hag: '?' },
+  { lang: "Dutch (1938)", queen: '?', hag: '?' },
+  { lang: "Dutch (1984)", queen: '?', hag: '?' },
+  { lang: "English (1937)", queen: '?', hag: '?' },
+  { lang: "Finnish (1962)", queen: '?', hag: '?' },
+  { lang: "Finnish (1982)", queen: '?', hag: '?' },
+  { lang: "Finnish (1994)", queen: '?', hag: '?' },
+  { lang: "French (1938)", queen: '?', hag: '?' },
+  { lang: "French (1962)", queen: '?', hag: '?' },
+  { lang: "French (2001)", queen: '?', hag: '?' },
+  { lang: "German (1938)", queen: '?', hag: '?' },
+  { lang: "German (1966)", queen: '?', hag: '?' },
+  { lang: "German (1994)", queen: '?', hag: '?' },
+  { lang: "Greek (1974)", queen: '?', hag: '?' },
+  { lang: "Hebrew (1992)", queen: '?', hag: '?' },
+  { lang: "Hindi (2005)", queen: '?', hag: '?' },
+  { lang: "Hungarian (1962)", queen: '?', hag: '?' },
+  { lang: "Hungarian (2001)", queen: '?', hag: '?' },
+  { lang: "Icelandic (2001)", queen: '?', hag: '?' },
+  { lang: "Indonesian (2013)", queen: '?', hag: '?' },
+  { lang: "Italian (1938)", queen: '?', hag: '?' },
+  { lang: "Italian (1972)", queen: '?', hag: '?' },
+  { lang: "Japanese (1958)", queen: '?', hag: '?' },
+  { lang: "Japanese (1980)", queen: '?', hag: '?' },
+  { lang: "Kazakh (2015)", queen: '?', hag: '?' },
+  { lang: "Korean (1994)", queen: '?', hag: '?' },
+  { lang: "Malay (2013?)", queen: '?', hag: '?' },
+  { lang: "<small>Taiwanese</small> Mandarin (1994?)", queen: '?', hag: '?' },
+  { lang: "Mandarin Chinese TV (2009)", queen: '?', hag: '?' },
+  { lang: "Norwegian (1983)", queen: '?', hag: '?' },
+  { lang: "Norwegian (1994)", queen: '?', hag: '?' },
+  { lang: "Polish (1938)", queen: '?', hag: '?' },
+  { lang: "Polish (2009)", queen: '?', hag: '?' },
+  { lang: "<small>Brazilian</small> Portuguese (1938)", queen: '?', hag: '?' },
+  { lang: "<small>Brazilian</small> Portuguese (1965)", queen: '?', hag: '?' },
+  { lang: "Portuguese (2001)", queen: '?', hag: '?' },
+  { lang: "Romanian (2009)", queen: '?', hag: '?' },
+  { lang: "Russian (2001)", queen: '?', hag: '?' },
+  { lang: "Serbian (2019)", queen: '?', hag: '?' },
+  { lang: "Slovak (1970)", queen: '?', hag: '?' },
+  { lang: "<small>Latin American</small> Spanish (1938)", queen: '?', hag: '?' },
+  { lang: "<small>Latin American</small> Spanish (1964)", queen: '?', hag: '?' },
+  { lang: "<small>Latin American</small> Spanish (2001)", queen: '?', hag: '?' },
+  { lang: "<small>Castilian</small> Spanish (2001)", queen: '?', hag: '?' },
+  { lang: "Swedish (1938)", queen: '?', hag: '?' },
+  { lang: "Swedish (1982)", queen: '?', hag: '?' },
+  { lang: "Tamil (????)", queen: '?', hag: '?' },
+  { lang: "Telugu (????)", queen: '?', hag: '?' },
+  { lang: "Thai (1994)", queen: '?', hag: '?' },
+  { lang: "Thai (2001)", queen: '?', hag: '?' },
+  { lang: "Turkish (2009)", queen: '?', hag: '?' },
+  { lang: "Ukrainian (2010)", queen: '?', hag: '?' }
+];
+
+const voices_2025 = [
+  { lang: "English", queen: '?', hag: '?' },
+  { lang: "French", queen: '?', hag: '?' }
+  // ... une ligne par doublage
+];
+
+// Film où seule la Reine apparaît : liste classique { lang, voice }
+const voices_lego2025 = [
+  { lang: "English", voice: '?' },
+  { lang: "French", voice: '?' }
+  // ...
+];
+
+// Les tableaux des films à boutons (1937, 2025) sont fabriqués par le script de cette page : leur liste reste vide ici.
+const voicesData = {
+  'voices-1937': [],
+  'voices-2025': [],
+  'voices-lego2025': voices_lego2025
+};
+</script>
+
+{% include character-scripts.html %}
+
+<script>
+// ============================================================
+//  BOUTONS « EVIL QUEEN / HAG » : fabrique les boutons de chaque film et change la liste affichée.
+//  Rien à modifier ici : tout vient de "qhViews", "qhFilms" et des tableaux de voix ci-dessus.
+//  Le choix est commun à tous les films de la page et mémorisé dans l'adresse
+//  (…/evil-queen.html#queen ou #hag) : on peut donc partager un lien direct.
+//  Cliquer sur le bouton déjà actif revient à la vue « BOTH ».
+// ============================================================
+(function () {
+  const BANNER_BASE = "{{ site.data.images.banner_base | append: site.data.images.presets.banner | append: '/' }}";
+  let current = 'both';
+
+  const films = qhFilms.map(f => {
+    const section = document.getElementById(f.section);
+    const banner = section.querySelector('.film-banner');
+    const tabs = section.querySelector('.qh-tabs');
+    return Object.assign({}, f, { banner, tabs, defaultBanner: banner ? banner.src : '', mountEl: document.getElementById(f.mount) });
+  });
+
+  films.forEach(f => {
+    qhViews.forEach(v => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qh-tab';
+      b.dataset.view = v.id;
+      b.textContent = v.label;
+      b.addEventListener('click', () => show(current === v.id ? 'both' : v.id));
+      f.tabs.appendChild(b);
+    });
+  });
+
+  // Bannière : fondu vers l'image du bouton ; si elle n'existe pas (ou pas renseignée), on garde celle de base
+  function setBanner(f, file) {
+    if (!f.banner) return;
+    const target = !file ? f.defaultBanner : (file.indexOf('://') > -1 ? file : BANNER_BASE + file);
+    if (f.banner.dataset.cur === target || (!f.banner.dataset.cur && f.banner.src === target)) return;
+    const loader = new Image();
+    const apply = src => {
+      f.banner.dataset.cur = src;
+      f.banner.style.opacity = 0;
+      setTimeout(() => { f.banner.src = src; f.banner.style.opacity = 1; }, 200);
+    };
+    loader.onload = () => apply(target);
+    loader.onerror = () => apply(f.defaultBanner);
+    loader.src = target;
+  }
+
+  // Vue « BOTH » : une ligne de tableau par langue ; langue centrée, Reine à gauche, Sorcière à droite
+  function renderBoth(f) {
+    const table = document.createElement('table');
+    table.className = 'voice-table qh-both';
+    const tbody = document.createElement('tbody');
+    f.data().forEach(e => {
+      let names;
+      if (e.both !== undefined) {
+        names = '<div class="qh-names qh-shared"><div>' + formatVoice(e.both) + '</div></div>';
+      } else if (e.queen !== undefined || e.hag !== undefined) {
+        names = '<div class="qh-names"><div class="qh-q">' + (e.queen !== undefined ? formatVoice(e.queen) : '') +
+                '</div><div class="qh-h">' + (e.hag !== undefined ? formatVoice(e.hag) : '') + '</div></div>';
+      } else return;
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td class="voice-cell"><div class="qh-lang">' + e.lang + '</div>' + names + '</td>';
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    f.mountEl.appendChild(table);
+    return tbody.children.length > 0;
+  }
+
+  // Vue « Reine » ou « Sorcière » : tableau normal « langue / voix »
+  function renderOne(f, id) {
+    const rows = f.data()
+      .filter(e => e[id] !== undefined || e.both !== undefined)
+      .map(e => ({ lang: e.lang, voice: e[id] !== undefined ? e[id] : e.both }));
+    if (rows.length) renderVoiceTable(f.mount, rows);
+    return rows.length > 0;
+  }
+
+  function show(id, fromHash) {
+    current = id;
+    films.forEach(f => {
+      f.mountEl.innerHTML = '';
+      const ok = id === 'both' ? renderBoth(f) : renderOne(f, id);
+      if (ok) {
+        f.mountEl.querySelectorAll('.voice-table tr').forEach(r => { r.dataset.lang = r.textContent.toLowerCase(); });   // pour la recherche
+      } else {
+        f.mountEl.innerHTML = '<p class="qh-empty">No voices listed yet.</p>';
+      }
+      f.tabs.classList.toggle('is-both', id === 'both');
+      f.tabs.querySelectorAll('.qh-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === id);
+        b.title = b.dataset.view === id ? 'Click again to show both' : '';
+      });
+      setBanner(f, id === 'both' ? '' : (f.banners[id] || ''));
+    });
+    if (!fromHash) history.replaceState(null, '', id === 'both' ? location.pathname + location.search : '#' + id);
+    applyLangSearch();   // garde la recherche en cours quand on change de bouton
+  }
+
+  // Adresse directe : …/evil-queen.html#queen (et boutons précédent/suivant du navigateur)
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.slice(1);
+    if (h === '') show('both', true);
+    else if (qhViews.some(v => v.id === h)) show(h, true);
+  });
+
+  const start = location.hash.slice(1);
+  show(qhViews.some(v => v.id === start) ? start : 'both', true);
+})();
+</script>
