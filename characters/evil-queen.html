@@ -51,6 +51,13 @@ title: "Evil Queen / Hag"
 .qh-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .qh-tab.active:hover { color: #fff; }
 
+.qh-tab:not([data-view="both"]) {
+  width: 125px;            /* ← même largeur pour « Evil Queen » et « Hag » (assez large pour « Evil Queen » : ne descends pas trop) */
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+}
+
 /* LISTE « BOTH » ---------------------------------------------------
    Une ligne par langue : le nom de la langue est centré au milieu de la page ;
    dessous, les voix de la Reine (à gauche, collées au milieu) et de la Sorcière (à droite, collées au milieu). */
