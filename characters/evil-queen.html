@@ -13,27 +13,20 @@ title: "Evil Queen / Hag"
      ============================================================ -->
 <style>
 :root {
-  --qh-col: 300px;     /* ← largeur de chaque colonne (Reine à gauche, Sorcière à droite) : les boutons sont centrés dessus */
-  --qh-gap: 28px;      /* ← espace vide au milieu, entre les deux colonnes */
+  --qh-gap: 28px;      /* ← espace vide au milieu, entre la colonne de la Reine et celle de la Sorcière */
+  --qh-edge: 50px;     /* ← distance entre les voix et le bord de la fenêtre (les noms peuvent s'étendre jusque-là) */
 }
+@media (max-width: 1200px) { :root { --qh-edge: 20px; } }
 
 /* BOUTONS ----------------------------------------------------------
-   - vue « BOTH » (rien de sélectionné) : un bouton centré au-dessus de chaque colonne
-   - vue « Reine » ou « Sorcière »      : les deux boutons côte à côte, au centre
-   Cliquer sur le bouton déjà actif ramène à la vue « BOTH ». */
+   Trois boutons fixes, centrés : « Evil Queen » | « BOTH » | « Hag ». Seule la couleur du bouton choisi change.
+   Chaque film a ses propres boutons, qui ne concernent que la liste juste en dessous. */
 .qh-tabs {
   display: flex;
   justify-content: center;
   gap: 8px;
   margin: 28px var(--page-margin) 36px;     /* ← dernier chiffre = espace entre les boutons et le début de la liste */
 }
-.qh-tabs.is-both {
-  display: grid;
-  grid-template-columns: minmax(0, var(--qh-col)) minmax(0, var(--qh-col));
-  column-gap: var(--qh-gap);
-  justify-content: center;
-}
-.qh-tabs.is-both .qh-tab { justify-self: center; }
 .qh-tab {
   font: inherit;
   font-size: 13px;
@@ -47,6 +40,11 @@ title: "Evil Queen / Hag"
   cursor: pointer;
   transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out, background 0.2s ease-in-out;
 }
+.qh-tab[data-view="both"] {          /* « BOTH » en majuscules, comme « ALL » sur la page des nains */
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 26px;
+}
 .qh-tab:hover { color: #7aa9de; border-color: #7aa9de; }
 .qh-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .qh-tab.active:hover { color: #fff; }
@@ -54,6 +52,10 @@ title: "Evil Queen / Hag"
 /* LISTE « BOTH » ---------------------------------------------------
    Une ligne par langue : le nom de la langue est centré au milieu de la page ;
    dessous, les voix de la Reine (à gauche, collées au milieu) et de la Sorcière (à droite, collées au milieu). */
+.voice-table.qh-both {
+  width: calc(100% - 2 * var(--qh-edge));      /* la liste prend presque toute la largeur de la fenêtre */
+  margin: 16px var(--qh-edge) 0;
+}
 .voice-table.qh-both td { padding: 0 0 20px; text-align: center; }   /* ← 20px = espace entre deux langues */
 .qh-lang {
   text-transform: uppercase;
@@ -65,9 +67,8 @@ title: "Evil Queen / Hag"
 }
 .qh-names {
   display: grid;
-  grid-template-columns: minmax(0, var(--qh-col)) minmax(0, var(--qh-col));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: var(--qh-gap);
-  justify-content: center;
   line-height: 1.4;
 }
 .qh-q { text-align: right; }      /* voix de la Reine : alignées contre le milieu, côté gauche */
@@ -128,7 +129,7 @@ title: "Evil Queen / Hag"
     </div>
   </div>
 
-  <div class="qh-tabs is-both" data-film="film-1937"></div>
+  <div class="qh-tabs" data-film="film-1937"></div>
 
   <div class="voice-table-mount" id="voices-1937"></div>
 </section>
@@ -141,7 +142,7 @@ title: "Evil Queen / Hag"
     </div>
   </div>
 
-  <div class="qh-tabs is-both" data-film="film-2025"></div>
+  <div class="qh-tabs" data-film="film-2025"></div>
 
   <div class="voice-table-mount" id="voices-2025"></div>
 </section>
@@ -176,14 +177,16 @@ title: "Evil Queen / Hag"
 // ============================================================
 const qhViews = [
   { id: 'queen', label: 'Evil Queen' },
+  { id: 'both',  label: 'Both' },
   { id: 'hag',   label: 'Hag' }
 ];
 
-// Les films qui ont les deux boutons : id de la <section>, id du point de montage, tableau de voix, bannières par bouton.
-// Pour en ajouter un : un bloc <section> + <div class="qh-tabs" data-film="..."> dans la page, un tableau de voix, et une ligne ici.
+// Les films qui ont les trois boutons : key = suffixe des id des boutons (ex. "queen-1937"), id de la <section>,
+// id du point de montage, tableau de voix, bannières par bouton.
+// Pour en ajouter un : un bloc <section> + <div class="qh-tabs" data-film="..."> dans la page, un tableau de voix, et un bloc ici.
 const qhFilms = [
-  { section: 'film-1937', mount: 'voices-1937', data: () => voices_1937, banners: { queen: 'EvilQueen1937Header.png', hag: 'Hag1937Header.png' } },
-  { section: 'film-2025', mount: 'voices-2025', data: () => voices_2025, banners: { queen: 'EvilQueen2025Header.png', hag: 'Hag2025Header.png' } }
+  { key: '1937', section: 'film-1937', mount: 'voices-1937', data: () => voices_1937, banners: { queen: 'EvilQueen1937Header.png', hag: 'Hag1937Header.png' } },
+  { key: '2025', section: 'film-2025', mount: 'voices-2025', data: () => voices_2025, banners: { queen: 'EvilQueen2025Header.png', hag: 'Hag2025Header.png' } }
 ];
 
 // ============================================================
@@ -294,23 +297,28 @@ const voicesData = {
 // ============================================================
 (function () {
   const BANNER_BASE = "{{ site.data.images.banner_base | append: site.data.images.presets.banner | append: '/' }}";
-  let current = 'both';
 
   const films = qhFilms.map(f => {
     const section = document.getElementById(f.section);
     const banner = section.querySelector('.film-banner');
-    const tabs = section.querySelector('.qh-tabs');
-    return Object.assign({}, f, { banner, tabs, defaultBanner: banner ? banner.src : '', mountEl: document.getElementById(f.mount) });
+    return Object.assign({}, f, {
+      banner,
+      tabs: section.querySelector('.qh-tabs'),
+      mountEl: document.getElementById(f.mount),
+      defaultBanner: banner ? banner.src : ''
+    });
   });
 
+  // Boutons de chaque film : id = « queen-1937 », « both-1937 », « hag-1937 »...
   films.forEach(f => {
     qhViews.forEach(v => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'qh-tab';
+      b.id = v.id + '-' + f.key;
       b.dataset.view = v.id;
       b.textContent = v.label;
-      b.addEventListener('click', () => show(current === v.id ? 'both' : v.id));
+      b.addEventListener('click', () => { show(f, v.id); history.replaceState(null, '', '#' + b.id); });
       f.tabs.appendChild(b);
     });
   });
@@ -362,35 +370,32 @@ const voicesData = {
     return rows.length > 0;
   }
 
-  function show(id, fromHash) {
-    current = id;
-    films.forEach(f => {
-      f.mountEl.innerHTML = '';
-      const ok = id === 'both' ? renderBoth(f) : renderOne(f, id);
-      if (ok) {
-        f.mountEl.querySelectorAll('.voice-table tr').forEach(r => { r.dataset.lang = r.textContent.toLowerCase(); });   // pour la recherche
-      } else {
-        f.mountEl.innerHTML = '<p class="qh-empty">No voices listed yet.</p>';
-      }
-      f.tabs.classList.toggle('is-both', id === 'both');
-      f.tabs.querySelectorAll('.qh-tab').forEach(b => {
-        b.classList.toggle('active', b.dataset.view === id);
-        b.title = b.dataset.view === id ? 'Click again to show both' : '';
-      });
-      setBanner(f, id === 'both' ? '' : (f.banners[id] || ''));
-    });
-    if (!fromHash) history.replaceState(null, '', id === 'both' ? location.pathname + location.search : '#' + id);
+  // Affiche la vue « queen », « both » ou « hag » pour UN film (les autres films ne bougent pas)
+  function show(f, id) {
+    f.mountEl.innerHTML = '';
+    const ok = id === 'both' ? renderBoth(f) : renderOne(f, id);
+    if (ok) {
+      f.mountEl.querySelectorAll('.voice-table tr').forEach(r => { r.dataset.lang = r.textContent.toLowerCase(); });   // pour la recherche
+    } else {
+      f.mountEl.innerHTML = '<p class="qh-empty">No voices listed yet.</p>';
+    }
+    f.tabs.querySelectorAll('.qh-tab').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+    setBanner(f, id === 'both' ? '' : (f.banners[id] || ''));
     applyLangSearch();   // garde la recherche en cours quand on change de bouton
   }
 
-  // Adresse directe : …/evil-queen.html#queen (et boutons précédent/suivant du navigateur)
-  window.addEventListener('hashchange', () => {
+  // Adresse directe vers un bouton : …/evil-queen.html#hag-1937 (et boutons précédent/suivant du navigateur).
+  // Au chargement, les films sans adresse correspondante s'ouvrent sur BOTH ; ensuite, une autre adresse
+  // (comme #film-1937, quand on clique dans le sommaire) ne change aucun bouton.
+  function fromHash(initial) {
     const h = location.hash.slice(1);
-    if (h === '') show('both', true);
-    else if (qhViews.some(v => v.id === h)) show(h, true);
-  });
-
-  const start = location.hash.slice(1);
-  show(qhViews.some(v => v.id === start) ? start : 'both', true);
+    films.forEach(f => {
+      const hit = qhViews.find(v => v.id + '-' + f.key === h);
+      if (hit) show(f, hit.id);
+      else if (initial) show(f, 'both');
+    });
+  }
+  window.addEventListener('hashchange', () => fromHash(false));
+  fromHash(true);
 })();
 </script>
