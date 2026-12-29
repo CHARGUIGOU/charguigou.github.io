@@ -1,0 +1,128 @@
+/* ============================================================
+   split-voices.css — STYLE COMMUN DES PAGES « PLUSIEURS PERSONNAGES / VERSIONS » (nains, Reine / Sorcière...)
+   Chargé tout seul par _includes/split-voices.html (rien à ajouter dans les pages).
+
+   Deux affichages, choisis automatiquement selon le nombre de personnages :
+   - 1 ou 2 personnages : « COLONNES » (langue au milieu, un personnage de chaque côté) ; boutons : perso 1 | ALL | perso 2
+   - 3 personnages ou plus : « LISTE » (langue au-dessus de ses lignes « Nom : voix ») ; boutons : ALL au-dessus, les personnages en dessous
+   ============================================================ */
+
+:root {
+  --sv-gap: 28px;      /* COLONNES : espace vide au milieu, entre les deux personnages */
+  --sv-edge: 50px;     /* COLONNES : distance entre les voix et le bord de la fenêtre */
+}
+@media (max-width: 1200px) { :root { --sv-edge: 20px; } }
+
+/* ------------------------------------------------------------
+   BOUTONS
+   ------------------------------------------------------------ */
+.sv-tabs {
+  display: flex;
+  margin: 28px var(--page-margin) 36px;     /* ← dernier chiffre = espace entre les boutons et le début de la liste */
+}
+.sv-tabs--columns { justify-content: center; gap: 8px; }
+.sv-tabs--list    { flex-direction: column; align-items: center; gap: 10px; margin-bottom: 50px; }
+.sv-tabs-row      { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.sv-tab {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 6px 18px;
+  border: 1px solid #dcdcdc;
+  border-radius: 999px;
+  background: #f8f9fa;
+  color: var(--accent);
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out, background 0.2s ease-in-out;
+}
+.sv-tab--all {                       /* bouton général (« ALL », « BOTH »...) : toujours en majuscules */
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 6px 26px;
+}
+.sv-tab:hover { color: #7aa9de; border-color: #7aa9de; }
+.sv-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sv-tab.active:hover { color: #fff; }
+
+/* COLONNES : les deux boutons de personnages ont la même largeur (pour que le bouton du milieu soit pile au centre) ;
+   le bouton du milieu est un peu remonté. */
+.sv-tabs--columns .sv-tab:not(.sv-tab--all) {
+  width: 125px;                      /* ← largeur des deux boutons de personnages (assez large pour le plus long nom) */
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+}
+.sv-tabs--columns .sv-tab--all {
+  position: relative;
+  top: -3px;                         /* ← remonte le bouton du milieu ; plus grand = plus haut */
+}
+
+/* ------------------------------------------------------------
+   NOM DE LANGUE (les deux affichages)
+   ------------------------------------------------------------ */
+.sv-lang {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+/* ------------------------------------------------------------
+   AFFICHAGE « COLONNES » (1 ou 2 personnages)
+   Une ligne par langue : la langue est centrée au milieu de la page ;
+   dessous, le personnage 1 (à gauche, collé au milieu) et le personnage 2 (à droite, collé au milieu).
+   ------------------------------------------------------------ */
+.voice-table.sv-both {
+  width: calc(100% - 2 * var(--sv-edge));      /* la liste prend presque toute la largeur de la fenêtre */
+  margin: 16px var(--sv-edge) 0;
+}
+.voice-table.sv-both td { padding: 0 0 20px; text-align: center; }   /* ← 20px = espace entre deux langues */
+.sv-names {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--sv-gap);
+  line-height: 1.4;
+}
+.sv-l { text-align: right; }      /* personnage 1 : aligné contre le milieu, côté gauche */
+.sv-r { text-align: left; }       /* personnage 2 : aligné contre le milieu, côté droit */
+.sv-names.sv-shared { display: block; text-align: center; }   /* même acteur pour les deux (champ "both") : centré sur toute la largeur */
+
+/* ------------------------------------------------------------
+   AFFICHAGE « LISTE » (3 personnages ou plus)
+   Mêmes colonnes que les autres listes (les voix commencent au même endroit, alignées à gauche) ;
+   le nom de la langue est au-dessus du groupe de voix.
+   ------------------------------------------------------------ */
+.voice-table.sv-all td { padding-bottom: 20px; }   /* ← espace entre deux langues */
+.sv-spacer { width: var(--lang-col-width); }       /* même largeur que la colonne des langues des autres listes */
+.sv-group { display: inline-block; }               /* le groupe prend la largeur de sa ligne la plus longue */
+.sv-all .sv-lang {
+  text-align: left;       /* tous les noms de langue partent du même point */
+  margin-left: -24px;     /* ← décalage vers la gauche par rapport aux voix (plus grand = plus à gauche) */
+}
+.sv-line { margin-top: 2px; line-height: 1.4; text-align: left; }
+.sv-note { color: #8a8a8a; }   /* chœur / liste de voix non attribuées : plus clair que les noms de personnes ; plus petit nombre = plus foncé */
+
+.sv-empty {
+  margin: 20px var(--page-margin) 0;
+  font-size: 13.5px;
+  color: #888;
+  font-style: italic;
+}
+
+.film-banner { transition: opacity 0.2s ease-in-out; }   /* fondu quand la bannière change */
+
+/* FENÊTRE ÉTROITE : la liste « ALL » passe en blocs, sans colonne vide à gauche */
+@media (max-width: 1200px) {
+  .voice-table.sv-all,
+  .voice-table.sv-all tbody,
+  .voice-table.sv-all tr,
+  .voice-table.sv-all td { display: block; }
+  .voice-table.sv-all { width: auto; margin: 16px var(--page-margin) 0; }
+  .voice-table.sv-all tr { padding: 0 0 12px; }
+  .voice-table.sv-all td { padding: 0; }
+  .sv-spacer { display: none; }
+  .sv-all .sv-lang { margin-left: 0; }
+}
