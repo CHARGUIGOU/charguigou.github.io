@@ -128,7 +128,10 @@
 .film-banner--go { opacity: 1; transform: none; }
 .film-banner--exit-left  { transform: translateX(-100%); }
 .film-banner--exit-right { transform: translateX(100%); }
-@media (prefers-reduced-motion: reduce) { .film-banner--animating { transition: none; } }
+/* Le texte (tableaux) change à la même vitesse : la moitié de la durée pour disparaître, l'autre moitié pour réapparaître */
+.voice-table-mount { transition: opacity calc(var(--sv-banner-time) / 2) ease-in-out; }
+.voice-table-mount.sv-out { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .film-banner--animating, .voice-table-mount { transition: none; } }
 
 /* FENÊTRE ÉTROITE : la liste « ALL » passe en blocs, sans colonne vide à gauche */
 @media (max-width: 1200px) {
