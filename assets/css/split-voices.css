@@ -56,7 +56,7 @@
 }
 .sv-tabs--columns .sv-tab--all {
   position: relative;
-  top: -3px;                         /* ← remonte le bouton du milieu ; plus grand = plus haut */
+  top: -5px;                         /* ← remonte le bouton du milieu ; plus grand = plus haut */
 }
 
 /* ------------------------------------------------------------
