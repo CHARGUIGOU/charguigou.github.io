@@ -112,7 +112,23 @@
   font-style: italic;
 }
 
-.film-banner { transition: opacity 0.2s ease-in-out; }   /* fondu quand la bannière change */
+/* ------------------------------------------------------------
+   TRANSITION DES BANNIÈRES (voir setBanner dans _includes/split-voices.html)
+   - affichage COLONNES : la nouvelle bannière glisse depuis la droite ou la gauche (selon la position du bouton)
+   - affichage LISTE : fondu enchaîné
+   ------------------------------------------------------------ */
+:root { --sv-banner-time: 0.5s; }           /* ← durée de la transition de bannière */
+.film-banner--in { position: absolute; top: 0; left: 0; }
+.film-banner--fade { opacity: 0; }
+.film-banner--from-right { transform: translateX(100%); }
+.film-banner--from-left  { transform: translateX(-100%); }
+.film-banner--animating {
+  transition: opacity var(--sv-banner-time) ease-in-out, transform var(--sv-banner-time) ease-in-out;
+}
+.film-banner--go { opacity: 1; transform: none; }
+.film-banner--exit-left  { transform: translateX(-100%); }
+.film-banner--exit-right { transform: translateX(100%); }
+@media (prefers-reduced-motion: reduce) { .film-banner--animating { transition: none; } }
 
 /* FENÊTRE ÉTROITE : la liste « ALL » passe en blocs, sans colonne vide à gauche */
 @media (max-width: 1200px) {
