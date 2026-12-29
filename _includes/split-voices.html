@@ -175,7 +175,7 @@
   function fromHash(initial) {
     const h = location.hash.slice(1);
     films.forEach((f, i) => {
-      const hit = viewIds.find(id => id + '-' + f.key === h) || (i === 0 && viewIds.includes(h) ? h : null);
+      const hit = viewIds.find(id => id + '-' + f.key === h) || (viewIds.includes(h) ? h : null);
       if (hit) show(f, hit);
       else if (initial) show(f, 'all');
     });
