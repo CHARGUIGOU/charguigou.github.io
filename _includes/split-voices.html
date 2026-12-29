@@ -184,13 +184,16 @@
 
   // Affiche une vue (« all » ou l'id d'un personnage) pour UN film : les autres films ne bougent pas
   function show(f, id) {
-    f.mountEl.innerHTML = '';
-    const ok = id === 'all' ? (layout === 'columns' ? renderColumns(f) : renderList(f)) : renderOne(f, id);
-    if (ok) {
-      f.mountEl.querySelectorAll('.voice-table tr').forEach(r => { r.dataset.lang = r.textContent.toLowerCase(); });   // pour la recherche
-    } else {
-      f.mountEl.innerHTML = '<p class="sv-empty">No voices listed yet.</p>';
-    }
+    const render = () => {
+      f.mountEl.innerHTML = '';
+      const ok = id === 'all' ? (layout === 'columns' ? renderColumns(f) : renderList(f)) : renderOne(f, id);
+      if (ok) {
+        f.mountEl.querySelectorAll('.voice-table tr').forEach(r => { r.dataset.lang = r.textContent.toLowerCase(); });   // pour la recherche
+      } else {
+        f.mountEl.innerHTML = '<p class="sv-empty">No voices listed yet.</p>';
+      }
+      applyLangSearch();   // garde la recherche en cours quand on change de bouton
+    };
     f.tabs.querySelectorAll('.sv-tab').forEach(b => b.classList.toggle('active', b.dataset.view === id));
     let mode = null;                          // null = chargement de la page : pas d'animation
     if (f.view !== undefined && f.view !== id) {
@@ -201,7 +204,13 @@
     }
     f.view = id;
     setBanner(f, id === 'all' ? '' : (f.banners[id] || ''), mode);
-    applyLangSearch();   // garde la recherche en cours quand on change de bouton
+
+    // Le texte suit la même durée que la bannière (--sv-banner-time) : fondu sortant sur la 1re moitié, entrant sur la 2e
+    clearTimeout(f.textTimer);
+    if (!mode || REDUCED) { f.mountEl.classList.remove('sv-out'); render(); return; }
+    const half = (parseFloat(getComputedStyle(f.mountEl).transitionDuration) || 0.25) * 1000;
+    f.mountEl.classList.add('sv-out');
+    f.textTimer = setTimeout(() => { render(); f.mountEl.classList.remove('sv-out'); }, half);
   }
 
   // Adresse directe vers un bouton : …/page.html#hag-1937 (et boutons précédent/suivant du navigateur).
