@@ -81,20 +81,48 @@
     }
   });
 
-  // Bannière : fondu vers l'image du bouton ; si elle n'existe pas (ou pas renseignée), on garde celle de base
-  function setBanner(f, file) {
+  // Bannière : transition vers l'image du bouton (la durée est réglée dans split-voices.css : --sv-banner-time).
+  //  - mode « right » / « left » (affichage COLONNES) : la nouvelle bannière GLISSE depuis la droite / la gauche ;
+  //    le sens suit la position du bouton (Evil Queen = gauche, bouton général = milieu, Hag = droite)
+  //  - mode « fade » (affichage LISTE) : fondu enchaîné
+  //  - mode null (chargement de la page) : changement direct, sans animation
+  // Si l'image n'existe pas (ou pas renseignée), on garde / on revient à la bannière de base.
+  const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setBanner(f, file, mode) {
     if (!f.banner) return;
     const target = !file ? f.defaultBanner : (file.indexOf('://') > -1 ? file : BANNER_BASE + file);
-    if (f.banner.dataset.cur === target || (!f.banner.dataset.cur && f.banner.src === target)) return;
+    const cur = f.banner.dataset.cur || f.banner.src;
+    if (cur === target) return;
+    if (f.finish) f.finish();                 // une transition est déjà en cours : on la termine tout de suite
+    const token = f.token = (f.token || 0) + 1;
     const loader = new Image();
-    const apply = src => {
-      f.banner.dataset.cur = src;
-      f.banner.style.opacity = 0;
-      setTimeout(() => { f.banner.src = src; f.banner.style.opacity = 1; }, 200);
-    };
-    loader.onload = () => apply(target);
-    loader.onerror = () => apply(f.defaultBanner);
+    loader.onload = () => { if (token === f.token) swapBanner(f, target, mode); };
+    loader.onerror = () => { if (token === f.token) swapBanner(f, f.defaultBanner, mode); };
     loader.src = target;
+  }
+  function swapBanner(f, src, mode) {
+    const old = f.banner;
+    if ((old.dataset.cur || old.src) === src) return;
+    if (old.style.display === 'none') {       // bannière de base absente (dégradé de secours affiché) : pas d'animation
+      old.style.display = ''; old.closest('.film-header').classList.remove('banner-fallback'); mode = null;
+    }
+    if (!mode || REDUCED) { old.dataset.cur = src; old.src = src; return; }
+    const inc = old.cloneNode(false);         // la nouvelle image se place PAR-DESSUS l'ancienne, sous le titre
+    inc.dataset.cur = src;
+    inc.src = src;
+    inc.classList.add('film-banner--in', mode === 'fade' ? 'film-banner--fade' : 'film-banner--from-' + mode);
+    old.after(inc);
+    void inc.offsetWidth;                     // force le point de départ avant de lancer l'animation
+    inc.classList.add('film-banner--animating', 'film-banner--go');
+    if (mode !== 'fade') old.classList.add('film-banner--animating', 'film-banner--exit-' + (mode === 'right' ? 'left' : 'right'));
+    let done = false;
+    const finish = () => {                    // la nouvelle image prend la place de l'ancienne
+      if (done) return; done = true; clearTimeout(timer);
+      inc.classList.remove('film-banner--in', 'film-banner--fade', 'film-banner--from-left', 'film-banner--from-right', 'film-banner--animating', 'film-banner--go');
+      old.remove(); f.banner = inc; f.finish = null;
+    };
+    f.finish = finish;
+    const timer = setTimeout(finish, (parseFloat(getComputedStyle(inc).transitionDuration) || 0.5) * 1000 + 80);
   }
 
   // Bouton général, affichage COLONNES : langue centrée, personnage 1 à gauche, personnage 2 à droite
@@ -164,17 +192,25 @@
       f.mountEl.innerHTML = '<p class="sv-empty">No voices listed yet.</p>';
     }
     f.tabs.querySelectorAll('.sv-tab').forEach(b => b.classList.toggle('active', b.dataset.view === id));
-    setBanner(f, id === 'all' ? '' : (f.banners[id] || ''));
+    let mode = null;                          // null = chargement de la page : pas d'animation
+    if (f.view !== undefined && f.view !== id) {
+      if (layout === 'columns') {
+        const order = [chars[0].id, 'all'].concat(chars[1] ? [chars[1].id] : []);   // position des boutons, de gauche à droite
+        mode = order.indexOf(id) > order.indexOf(f.view) ? 'right' : 'left';
+      } else mode = 'fade';
+    }
+    f.view = id;
+    setBanner(f, id === 'all' ? '' : (f.banners[id] || ''), mode);
     applyLangSearch();   // garde la recherche en cours quand on change de bouton
   }
 
   // Adresse directe vers un bouton : …/page.html#hag-1937 (et boutons précédent/suivant du navigateur).
-  // Raccourci : …/page.html#hag (sans année) = ce bouton dans le PREMIER film.
+  // Raccourci : …/page.html#hag (sans année) = ce bouton dans TOUS les films qui ont des boutons.
   // Au chargement, les films sans adresse correspondante s'ouvrent sur le bouton général ; ensuite, une autre adresse
   // (comme #film-1937, quand on clique dans le sommaire) ne change aucun bouton.
   function fromHash(initial) {
     const h = location.hash.slice(1);
-    films.forEach((f, i) => {
+    films.forEach(f => {
       const hit = viewIds.find(id => id + '-' + f.key === h) || (viewIds.includes(h) ? h : null);
       if (hit) show(f, hit);
       else if (initial) show(f, 'all');
