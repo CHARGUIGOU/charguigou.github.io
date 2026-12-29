@@ -9,95 +9,6 @@ title: "The Dwarfs"
 {% include character-style.html %}
 
 <!-- ============================================================
-     STYLE DES BOUTONS « ALL / DOC / GRUMPY... » (propre à cette page)
-     ============================================================ -->
-<style>
-.dwarf-tabs {
-  display: flex;
-  flex-direction: column;          /* ALL sur la 1re ligne, les 7 nains en dessous */
-  align-items: center;             /* boutons centrés au milieu de la page */
-  gap: 10px;
-  margin: 28px var(--page-margin) 50px;   /* ← dernier chiffre = espace entre les boutons et le début de la liste */
-}
-.dwarf-tab-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-.dwarf-tab {
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  padding: 6px 18px;
-  border: 1px solid #dcdcdc;
-  border-radius: 999px;
-  background: #f8f9fa;
-  color: var(--accent);
-  cursor: pointer;
-  transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out, background 0.2s ease-in-out;
-}
-.dwarf-tab[data-view="all"] {      /* seul « ALL » est en majuscules ; les noms des nains restent normaux (Doc, Grumpy...) */
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  padding: 6px 26px;
-}
-.dwarf-tab:hover {
-  color: #7aa9de;
-  border-color: #7aa9de;
-}
-.dwarf-tab.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-.dwarf-tab.active:hover {
-  color: #fff;
-}
-/* Liste « ALL » : mêmes colonnes que les autres listes (les voix commencent au même endroit, alignées à gauche) ;
-   le nom de la langue est centré AU-DESSUS du groupe de voix (la largeur du groupe = sa ligne la plus longue). */
-.voice-table.dwarfs-all td {
-  padding-bottom: 20px;            /* ← espace entre deux langues */
-}
-.dwarf-spacer {
-  width: var(--lang-col-width);    /* même largeur que la colonne des langues des autres listes */
-}
-.dwarf-group {
-  display: inline-block;           /* le groupe prend la largeur de sa ligne la plus longue */
-}
-.dwarf-lang {
-  text-align: left;       /* tous les noms de langue partent du même point */
-  margin-left: -24px;     /* ← décalage vers la gauche par rapport aux voix (plus grand = plus à gauche) */
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 600;
-  color: #222;
-  margin-bottom: 4px;
-}
-.dwarf-line {
-  margin-top: 2px;
-  line-height: 1.4;
-  text-align: left;
-}
-.dwarf-empty {
-  margin: 20px var(--page-margin) 0;
-  font-size: 13.5px;
-  color: #888;
-  font-style: italic;
-}
-.dwarf-choir {
-  color: #8a8a8a;          /* ← plus clair que les noms de personnes ; plus petit nombre = plus foncé */
-}
-@media (max-width: 1200px) {
-  .voice-table .dwarf-spacer { display: none; }
-  .voice-table .dwarf-lang { margin-left: 0; }
-}
-
-.film-banner { transition: opacity 0.2s ease-in-out; }   /* fondu quand la bannière change d'un nain à l'autre */
-</style>
-
-<!-- ============================================================
      RETOUR
      ============================================================ -->
 <a class="back-btn" href="/character-voices.html">← All characters</a>
@@ -128,7 +39,7 @@ title: "The Dwarfs"
 
 <!-- ============================================================
      FILM 1 : Snow White and the Seven Dwarfs (1937)  — CAS À PART : c'est le SEUL film avec les boutons (All, Doc, Grumpy...).
-     Les boutons sont fabriqués tout seuls à partir de la liste "dwarfs" dans le <script> tout en bas.
+     Les boutons sont fabriqués tout seuls par le script commun (_includes/split-voices.html), à partir de « splitVoices » dans le 1er <script>.
      Les voix sont dans le tableau "voices_1937" (une ligne par doublage, avec les 7 nains).
      Les AUTRES films (où seul Grumpy, par exemple, apparaît) se font comme sur les autres pages personnage :
      un modèle prêt à décommenter est juste après cette section.
@@ -141,7 +52,7 @@ title: "The Dwarfs"
     </div>
   </div>
 
-  <div class="dwarf-tabs" id="dwarfTabs"></div>
+  <div class="sv-tabs" data-all-label="All"></div>
 
   <div class="voice-table-mount" id="voices-1937"></div>
 
@@ -214,26 +125,38 @@ title: "The Dwarfs"
 
 <script>
 // ============================================================
-//  LES NAINS : liste des boutons, dans l'ordre d'affichage.
-//  id = nom du champ utilisé dans les données plus bas ; name = texte affiché (bouton + lignes de la liste « All »).
-//  banner = nom du fichier de la bannière affichée quand on clique sur ce nain (sur ImageKit, comme les autres bannières).
-//           Laisse '' pour garder la bannière de base (celle de « All »).
-//  MODIFIE ICI pour ajouter/retirer un nain.
+//  BOUTONS ET FILMS (le script commun _includes/split-voices.html fabrique tout à partir de cet objet)
+//  characters : les nains, dans l'ordre d'affichage (id = nom du champ utilisé dans les données plus bas ; name = texte affiché
+//               sur le bouton et dans les lignes de la liste « All »). MODIFIE ICI pour ajouter/retirer un nain.
+//  labels : textes des champs "choir" (chœur) et "pool" (voix connues mais non attribuées).
+//  films : un bloc par film à boutons. key = suffixe des id des boutons (ex. « doc-1937 ») ; section = id de la <section> ;
+//          mount = id du point de montage ; data = tableau de voix ; banners = bannière affichée pour chaque nain
+//          (nom de fichier sur ImageKit ; si l'image n'existe pas, la bannière de base reste affichée).
+//  Pour ajouter un film (ex. le live-action) : un bloc <section> avec <div class="sv-tabs" data-all-label="All"></div> dans la page,
+//  un tableau de voix, une ligne dans « voicesData » ('voices-xxxx': []) et un bloc ici.
 // ============================================================
-const dwarfs = [
-  { id: 'doc',     name: 'Doc', banner: 'Doc1937Header.png' },
-  { id: 'grumpy',  name: 'Grumpy', banner: 'Grumpy1937Header.png' },
-  { id: 'happy',   name: 'Happy', banner: 'Happy1937Header.png' },
-  { id: 'bashful', name: 'Bashful', banner: 'Bashful1937Header.png' },
-  { id: 'sneezy',  name: 'Sneezy', banner: 'Sneezy1937Header.png' },
-  { id: 'sleepy',  name: 'Sleepy', banner: 'Sleepy1937Header.png' },
-  { id: 'dopey',   name: 'Dopey', banner: 'Dopey1937Header.png' }
-];
-
-const choirLabel = "Dwarfs' Choir";
-
-const poolLabelAll = "Dwarfs (not attributed)";   // libellé de la ligne dans « ALL »
-const poolLabelOne = "among";                      // mot devant la liste dans la page d'un nain
+const splitVoices = {
+  characters: [
+    { id: 'doc',     name: 'Doc' },
+    { id: 'grumpy',  name: 'Grumpy' },
+    { id: 'happy',   name: 'Happy' },
+    { id: 'bashful', name: 'Bashful' },
+    { id: 'sneezy',  name: 'Sneezy' },
+    { id: 'sleepy',  name: 'Sleepy' },
+    { id: 'dopey',   name: 'Dopey' }
+  ],
+  labels: {
+    choir:    "Dwarfs' Choir",                 // libellé de la ligne du chœur dans « ALL »
+    choirOne: "Dwarfs' singing",               // texte après le chœur dans la liste d'un nain
+    poolAll:  "Dwarfs (not attributed)",       // libellé de la ligne dans « ALL »
+    poolOne:  "among"                          // mot devant la liste dans la page d'un nain
+  },
+  films: [
+    { key: '1937', section: 'film-1937', mount: 'voices-1937', data: () => voices_1937,
+      banners: { doc: 'Doc1937Header.png', grumpy: 'Grumpy1937Header.png', happy: 'Happy1937Header.png', bashful: 'Bashful1937Header.png',
+                 sneezy: 'Sneezy1937Header.png', sleepy: 'Sleepy1937Header.png', dopey: 'Dopey1937Header.png' } }
+  ]
+};
 
 // ============================================================
 //  DONNEES : UNE ligne par doublage, avec les voix de CHAQUE nain.
@@ -756,105 +679,4 @@ const voicesData = { 'voices-1937': [],
 
 {% include character-scripts.html %}
 
-<script>
-// ============================================================
-//  BOUTONS « ALL / DOC / GRUMPY... » : fabrique les boutons et change la liste affichée.
-//  Rien à modifier ici : tout vient de "dwarfs" et "voices_1937" ci-dessus.
-//  Le choix est mémorisé dans l'adresse (…/dwarfs.html#doc) : on peut donc partager un lien direct vers un nain.
-// ============================================================
-(function () {
-  const MOUNT_ID = 'voices-1937';
-  const mount = document.getElementById(MOUNT_ID);
-  const tabs = document.getElementById('dwarfTabs');
-  const banner = document.querySelector('#film-1937 .film-banner');
-  const BANNER_BASE = "{{ site.data.images.banner_base | append: site.data.images.presets.banner | append: '/' }}";
-  const defaultBanner = banner ? banner.src : '';
-  const views = [{ id: 'all', label: 'All', banner: '' }].concat(dwarfs.map(d => ({ id: d.id, label: d.name, banner: d.banner || '' })));
-
-  // 1re ligne : ALL seul ; 2e ligne : les nains
-  const rowAll = document.createElement('div'); rowAll.className = 'dwarf-tab-row';
-  const rowDwarfs = document.createElement('div'); rowDwarfs.className = 'dwarf-tab-row';
-  tabs.appendChild(rowAll); tabs.appendChild(rowDwarfs);
-  views.forEach(v => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'dwarf-tab';
-    b.dataset.view = v.id;
-    b.textContent = v.label;
-    b.addEventListener('click', () => show(v.id));
-    (v.id === 'all' ? rowAll : rowDwarfs).appendChild(b);
-  });
-
-  // Bannière : fondu vers l'image du nain ; si elle n'existe pas (ou pas renseignée), on garde celle de base
-  function setBanner(file) {
-    if (!banner) return;
-    const target = !file ? defaultBanner : (file.indexOf('://') > -1 ? file : BANNER_BASE + file);
-    if (banner.dataset.cur === target || (!banner.dataset.cur && banner.src === target)) return;
-    const loader = new Image();
-    const apply = src => {
-      banner.dataset.cur = src;
-      banner.style.opacity = 0;
-      setTimeout(() => { banner.src = src; banner.style.opacity = 1; }, 200);
-    };
-    loader.onload = () => apply(target);
-    loader.onerror = () => apply(defaultBanner);
-    loader.src = target;
-  }
-
-  // Liste « All » : une ligne de tableau par langue ; le nom de la langue est centré au-dessus du groupe de lignes « Nain : voix »
-  function renderAll() {
-    const table = document.createElement('table');
-    table.className = 'voice-table dwarfs-all';
-    const tbody = document.createElement('tbody');
-    voices_1937.forEach(e => {
-     let lines = dwarfs.filter(d => e[d.id] !== undefined)
-      .map(d => '<div class="dwarf-line"><i>' + d.name + '</i> : ' + formatVoice(e[d.id]) + '</div>').join('');
-     if (e.pool !== undefined) lines += '<div class="dwarf-line">– ' + poolLabelAll + ' : ' + formatVoice(e.pool) + '</div>';
-     if (e.choir !== undefined) lines += '<div class="dwarf-line dwarf-choir">– ' + choirLabel + ' : ' + formatVoice(e.choir) + '</div>';
-     if (!lines) return;
-      const tr = document.createElement('tr');
-      tr.innerHTML = '<td class="dwarf-spacer"></td><td class="voice-cell"><div class="dwarf-group"><div class="dwarf-lang">' + e.lang + '</div>' + lines + '</div></td>';
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    mount.appendChild(table);
-    return tbody.children.length > 0;
-  }
-
-// Liste d'un nain : tableau normal « langue / voix » (+ le chœur, s'il y en a un pour ce doublage)
-   function renderOne(id) {
-     const rows = voices_1937.filter(e => e[id] !== undefined).map(e => ({
-       lang: e.lang,
-       voice: e[id]
-  + (e.pool !== undefined && e[id].trim() === '?' ? ' <span class="dwarf-choir">(' + poolLabelOne + ': ' + e.pool + ')</span>' : '')
-  + (e.choir !== undefined ? ' & <span class="dwarf-choir">' + e.choir + " (Dwarfs' singing)</span>" : '')
-     }));
-     if (rows.length) renderVoiceTable(MOUNT_ID, rows);
-     return rows.length > 0;
-  }
-
-  function show(id, fromHash) {
-    mount.innerHTML = '';
-    const ok = id === 'all' ? renderAll() : renderOne(id);
-    if (ok) {
-      mount.querySelectorAll('.voice-table tr').forEach(r => { r.dataset.lang = r.textContent.toLowerCase(); });   // pour la recherche
-    } else {
-      mount.innerHTML = '<p class="dwarf-empty">No voices listed yet.</p>';
-    }
-    tabs.querySelectorAll('.dwarf-tab').forEach(b => b.classList.toggle('active', b.dataset.view === id));
-    setBanner(views.find(v => v.id === id).banner);
-    if (!fromHash) history.replaceState(null, '', id === 'all' ? location.pathname + location.search : '#' + id);
-    applyLangSearch();   // garde la recherche en cours quand on change de bouton
-  }
-
-  // Adresse directe vers un nain : …/dwarfs.html#doc (et boutons précédent/suivant du navigateur)
-  window.addEventListener('hashchange', () => {
-    const h = location.hash.slice(1);
-    if (h === '') show('all', true);
-    else if (views.some(v => v.id === h)) show(h, true);
-  });
-
-  const start = location.hash.slice(1);
-  show(views.some(v => v.id === start) ? start : 'all', true);
-})();
-</script>
+{% include split-voices.html %}
