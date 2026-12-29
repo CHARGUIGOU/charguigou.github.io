@@ -1,0 +1,192 @@
+{% comment %}
+  ============================================================
+  split-voices.html — BOUTONS + LISTES « PLUSIEURS PERSONNAGES / VERSIONS » (nains, Reine / Sorcière...)
+  À inclure tout en bas de la page, APRÈS {% include character-scripts.html %} :
+      {% include split-voices.html %}
+
+  La page doit définir, dans son 1er <script> (avant l'include), l'objet « splitVoices » :
+
+    const splitVoices = {
+      characters: [ { id: 'queen', name: 'Evil Queen' }, { id: 'hag', name: 'Hag' } ],
+          // les boutons sont fabriqués tout seuls dans cet ordre ; id = nom du champ dans les données
+          // 1 ou 2 personnages -> affichage COLONNES ; 3 ou plus -> affichage LISTE
+      labels: { choir: "Dwarfs' Choir", choirOne: "Dwarfs' singing", poolAll: "Dwarfs (not attributed)", poolOne: "among" },
+          // (facultatif, affichage LISTE seulement) textes des champs "choir" et "pool"
+      layout: 'columns',      // (facultatif) force l'affichage : 'columns' ou 'list'
+      films: [ { key: '1937', section: 'film-1937', mount: 'voices-1937', data: () => voices_1937,
+                 banners: { queen: 'EvilQueen1937Header.png' } } ]
+          // key = suffixe des id des boutons (ex. « queen-1937 ») ; section = id de la <section> ; mount = id du point de montage ;
+          // banners = bannière affichée par personnage (facultatif ; bannière de base si absente)
+    };
+
+  Dans chaque film à boutons, la page contient :   <div class="sv-tabs" data-all-label="Both"></div>
+  (data-all-label = texte du bouton général : « All », « Both »... ; « All » si absent)
+  ============================================================
+{% endcomment %}
+<link rel="stylesheet" href="/assets/css/split-voices.css">
+<script>
+// ============================================================
+//  Rien à modifier ici : tout vient de l'objet « splitVoices » défini dans la page.
+//  Données : une ligne par doublage { lang: "...", <id du personnage>: '...', ... }
+//   - un personnage absent de la ligne = non affiché pour ce doublage
+//   - both: '...'  (COLONNES seulement) = même acteur pour les deux personnages (centré sur les deux colonnes)
+//   - pool: '...'  (LISTE) = voix connues mais non attribuées ; choir: '...' (LISTE) = chœur
+//  Le choix est mémorisé dans l'adresse (…/page.html#doc-1937) : on peut partager un lien direct vers un bouton.
+// ============================================================
+(function () {
+  const cfg = splitVoices;
+  const chars = cfg.characters;
+  const labels = Object.assign({ choir: 'Choir', choirOne: 'singing', poolAll: 'Not attributed', poolOne: 'among' }, cfg.labels || {});
+  const COLUMNS_MAX = 2;      // jusqu'à ce nombre de personnages : affichage COLONNES ; au-delà : LISTE
+  const layout = cfg.layout || (chars.length <= COLUMNS_MAX ? 'columns' : 'list');
+  const BANNER_BASE = "{{ site.data.images.banner_base | append: site.data.images.presets.banner | append: '/' }}";
+  const viewIds = ['all'].concat(chars.map(c => c.id));
+
+  if (layout === 'columns' && chars.length !== 2) console.warn('split-voices : l\'affichage COLONNES attend exactement 2 personnages (', chars.length, 'trouvés).');
+
+  const films = cfg.films.map(f => {
+    const section = document.getElementById(f.section);
+    const tabs = section && section.querySelector('.sv-tabs');
+    const mountEl = document.getElementById(f.mount);
+    if (!section || !tabs || !mountEl) { console.error('split-voices : film « ' + f.key + ' » incomplet (section, .sv-tabs ou point de montage introuvable).'); return null; }
+    const banner = section.querySelector('.film-banner');
+    return Object.assign({ banners: {} }, f, { tabs, mountEl, banner, defaultBanner: banner ? banner.src : '' });
+  }).filter(Boolean);
+
+  // Boutons de chaque film : id = « all-1937 », « doc-1937 », « hag-1937 »...
+  films.forEach(f => {
+    const mk = (id, label) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sv-tab' + (id === 'all' ? ' sv-tab--all' : '');
+      b.id = id + '-' + f.key;
+      b.dataset.view = id;
+      b.textContent = label;
+      b.addEventListener('click', () => { show(f, id); history.replaceState(null, '', '#' + b.id); });
+      return b;
+    };
+    const allBtn = mk('all', f.tabs.dataset.allLabel || 'All');
+    if (layout === 'columns') {
+      f.tabs.classList.add('sv-tabs--columns');
+      f.tabs.appendChild(mk(chars[0].id, chars[0].name));
+      f.tabs.appendChild(allBtn);
+      if (chars[1]) f.tabs.appendChild(mk(chars[1].id, chars[1].name));
+    } else {
+      f.tabs.classList.add('sv-tabs--list');
+      const rowAll = document.createElement('div'); rowAll.className = 'sv-tabs-row';
+      const rowChars = document.createElement('div'); rowChars.className = 'sv-tabs-row';
+      rowAll.appendChild(allBtn);
+      chars.forEach(c => rowChars.appendChild(mk(c.id, c.name)));
+      f.tabs.appendChild(rowAll); f.tabs.appendChild(rowChars);
+    }
+  });
+
+  // Bannière : fondu vers l'image du bouton ; si elle n'existe pas (ou pas renseignée), on garde celle de base
+  function setBanner(f, file) {
+    if (!f.banner) return;
+    const target = !file ? f.defaultBanner : (file.indexOf('://') > -1 ? file : BANNER_BASE + file);
+    if (f.banner.dataset.cur === target || (!f.banner.dataset.cur && f.banner.src === target)) return;
+    const loader = new Image();
+    const apply = src => {
+      f.banner.dataset.cur = src;
+      f.banner.style.opacity = 0;
+      setTimeout(() => { f.banner.src = src; f.banner.style.opacity = 1; }, 200);
+    };
+    loader.onload = () => apply(target);
+    loader.onerror = () => apply(f.defaultBanner);
+    loader.src = target;
+  }
+
+  // Bouton général, affichage COLONNES : langue centrée, personnage 1 à gauche, personnage 2 à droite
+  function renderColumns(f) {
+    const L = chars[0].id, R = chars[1] ? chars[1].id : null;
+    const table = document.createElement('table');
+    table.className = 'voice-table sv-both';
+    const tbody = document.createElement('tbody');
+    f.data().forEach(e => {
+      let names;
+      if (e.both !== undefined) {
+        names = '<div class="sv-names sv-shared"><div>' + formatVoice(e.both) + '</div></div>';
+      } else if (e[L] !== undefined || (R && e[R] !== undefined)) {
+        names = '<div class="sv-names"><div class="sv-l">' + (e[L] !== undefined ? formatVoice(e[L]) : '') +
+                '</div><div class="sv-r">' + (R && e[R] !== undefined ? formatVoice(e[R]) : '') + '</div></div>';
+      } else return;
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td class="voice-cell"><div class="sv-lang">' + e.lang + '</div>' + names + '</td>';
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    f.mountEl.appendChild(table);
+    return tbody.children.length > 0;
+  }
+
+  // Bouton général, affichage LISTE : une ligne de tableau par langue ; le nom de la langue est au-dessus du groupe « Nom : voix »
+  function renderList(f) {
+    const table = document.createElement('table');
+    table.className = 'voice-table sv-all';
+    const tbody = document.createElement('tbody');
+    f.data().forEach(e => {
+      let lines = chars.filter(c => e[c.id] !== undefined)
+        .map(c => '<div class="sv-line"><i>' + c.name + '</i> : ' + formatVoice(e[c.id]) + '</div>').join('');
+      if (e.pool !== undefined) lines += '<div class="sv-line">– ' + labels.poolAll + ' : ' + formatVoice(e.pool) + '</div>';
+      if (e.choir !== undefined) lines += '<div class="sv-line sv-note">– ' + labels.choir + ' : ' + formatVoice(e.choir) + '</div>';
+      if (!lines) return;
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td class="sv-spacer"></td><td class="voice-cell"><div class="sv-group"><div class="sv-lang">' + e.lang + '</div>' + lines + '</div></td>';
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    f.mountEl.appendChild(table);
+    return tbody.children.length > 0;
+  }
+
+  // Bouton d'un personnage : tableau normal « langue / voix » (affichage LISTE : + liste « among » et chœur s'il y en a)
+  function renderOne(f, id) {
+    const rows = f.data()
+      .filter(e => e[id] !== undefined || e.both !== undefined)
+      .map(e => {
+        const v = e[id] !== undefined ? e[id] : e.both;
+        return { lang: e.lang, voice: v
+          + (layout === 'list' && e.pool !== undefined && v.trim() === '?' ? ' <span class="sv-note">(' + labels.poolOne + ': ' + e.pool + ')</span>' : '')
+          + (layout === 'list' && e.choir !== undefined ? ' & <span class="sv-note">' + e.choir + ' (' + labels.choirOne + ')</span>' : '') };
+      });
+    if (rows.length) renderVoiceTable(f.mount, rows);
+    return rows.length > 0;
+  }
+
+  // Affiche une vue (« all » ou l'id d'un personnage) pour UN film : les autres films ne bougent pas
+  function show(f, id) {
+    f.mountEl.innerHTML = '';
+    const ok = id === 'all' ? (layout === 'columns' ? renderColumns(f) : renderList(f)) : renderOne(f, id);
+    if (ok) {
+      f.mountEl.querySelectorAll('.voice-table tr').forEach(r => { r.dataset.lang = r.textContent.toLowerCase(); });   // pour la recherche
+    } else {
+      f.mountEl.innerHTML = '<p class="sv-empty">No voices listed yet.</p>';
+    }
+    f.tabs.querySelectorAll('.sv-tab').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+    setBanner(f, id === 'all' ? '' : (f.banners[id] || ''));
+    applyLangSearch();   // garde la recherche en cours quand on change de bouton
+  }
+
+  // Adresse directe vers un bouton : …/page.html#hag-1937 (et boutons précédent/suivant du navigateur).
+  // Raccourci : …/page.html#hag (sans année) = ce bouton dans le PREMIER film.
+  // Au chargement, les films sans adresse correspondante s'ouvrent sur le bouton général ; ensuite, une autre adresse
+  // (comme #film-1937, quand on clique dans le sommaire) ne change aucun bouton.
+  function fromHash(initial) {
+    const h = location.hash.slice(1);
+    films.forEach((f, i) => {
+      const hit = viewIds.find(id => id + '-' + f.key === h) || (i === 0 && viewIds.includes(h) ? h : null);
+      if (hit) show(f, hit);
+      else if (initial) show(f, 'all');
+    });
+  }
+  window.addEventListener('hashchange', () => fromHash(false));
+
+  if (layout === 'columns') {   // avertissement discret dans la console : champs de l'affichage LISTE présents sur une page en COLONNES
+    films.forEach(f => { if (f.data().some(e => e.pool !== undefined || e.choir !== undefined)) console.warn('split-voices : « pool » / « choir » ne sont pas affichés en mode COLONNES (film ' + f.key + ').'); });
+  } else {
+    films.forEach(f => { if (f.data().some(e => e.both !== undefined)) console.warn('split-voices : « both » n\'est pas affiché dans la liste générale (mode LISTE), seulement dans le bouton d\'un personnage (film ' + f.key + ').'); });
+  }
+  fromHash(true);
+})();
+</script>
