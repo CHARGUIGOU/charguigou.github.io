@@ -82,9 +82,41 @@ title: "The Dwarfs"
 
 
 <!-- ============================================================
- MODÈLE : AUTRE FILM (liste de voix classique, sans boutons) — copie-colle ce bloc à l'extérieur du commentaire, pour chaque film.
- 1) Adapte l'id, l'image et le titre ci-dessous. 2) Ajoute le tableau "voices_xxx" dans le 1er <script> (même format que
- sur les autres pages : { lang: "...", voice: '...' }). 3) Ajoute-le dans "voicesData" : 'voices-xxxx': voices_xxxx
+ FILM 2
+ ============================================================ -->
+<section class="film-section" id="film-2018">
+  <div class="film-header">
+    {% include character-banner.html file="Grumpy2018Header.png" alt="Ralph Breaks the Internet" %}
+    <div class="film-header-overlay">
+      <div class="film-character">Grumpy</div>
+      <h2 class="film-title">Ralph Breaks the Internet <span class="film-year">(2018)</span></h2>
+    </div>
+  </div>
+  <div class="voice-table-mount" id="voices-2018"></div>
+
+  <div class="continuity">
+    <button class="continuity-toggle" type="button">
+      Continuity <span class="continuity-icon">▼</span>
+    </button>
+    <div class="continuity-content">
+      <div class="continuity-content-inner">
+        <p>From <i>Snow White and the Seven Dwarfs</i> (1937) :<br>LA Spanish <small>(2001 redub)</small>, Thai <small>(2001 dub)</small>, Ukrainian ? <small>(2010 dub)</small></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+     <li><b>Jean-Claude Donda</b>, the <i>French</i> voice of Grumpy here, dubbed <b>Doc</b> in the 2001 dub of the original animated movie.</li>
+    </ul>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+ FILM 3
  ============================================================ -->
 <section class="film-section" id="film-2023">
   <div class="film-header">
@@ -637,6 +669,57 @@ const voices_1937 = [
 
 ];
 
+const voices_2018 = [
+  { lang: "Albanian (2019)", voice: '?' },
+  { lang: "<small>Egyptian</small> Arabic", voice: '?' },
+  { lang: "<small>Modern Standard</small> Arabic", voice: '?' },
+  { lang: "Bulgarian", voice: '?' },
+  { lang: "Cantonese", voice: '?' },
+  { lang: "Catalan", voice: '?' },
+  { lang: "Croatian", voice: '?' },
+  { lang: "Czech", voice: '{Zdeněk Maryška|zdenek-maryska}' },
+  { lang: "Danish", voice: '?' },
+  { lang: "Dutch", voice: '?' },
+  { lang: "English", voice: '{Corey Burton|corey-burton}' },
+  { lang: "Estonian", voice: '?' },
+  { lang: "Finnish", voice: '?' },
+  { lang: "Flemish", voice: '?' },
+  { lang: "French", voice: '{Jean-Claude Donda|jean-claude-donda}' },
+  { lang: "<small>Quebec</small> French", voice: '?' },
+  { lang: "German", voice: '?' },
+  { lang: "Greek", voice: '?' },
+  { lang: "Hebrew", voice: '?' },
+  { lang: "Hindi", voice: '?' },
+  { lang: "Hungarian", voice: '?' },
+  { lang: "Icelandic", voice: '?' },
+  { lang: "Indonesian (2020)", voice: '?' },
+  { lang: "Italian", voice: '?' },
+  { lang: "Japanese", voice: '{Miyazaki Atsuyoshi / 宮崎敦吉|miyazaki-atsuyoshi}' },
+  { lang: "Kazakh", voice: '?' },
+  { lang: "Korean", voice: '?' },
+  { lang: "Latvian", voice: '?' },
+  { lang: "Lithuanian", voice: '?' },
+  { lang: "Malay (2021?)", voice: '?' },
+  { lang: "Mandarin Chinese", voice: '?' },
+  { lang: "Norwegian", voice: '?' },
+  { lang: "Polish", voice: '?' },
+  { lang: "<small>Brazilian</small> Portuguese", voice: '{Saulo Javan|saulo-javan}' },
+  { lang: "Portuguese", voice: '?' },
+  { lang: "Romanian", voice: '?' },
+  { lang: "Russian", voice: '?' },
+  { lang: "Serbian", voice: '{Srđan Čolić / Срђан Чолић|srdan-colic}' },
+  { lang: "Slovak", voice: '?' },
+  { lang: "Slovene", voice: '?' },
+  { lang: "<small>Latin American</small> Spanish", voice: '{Francisco Colmenero|francisco-colmenero} (speaking & singing)' },
+  { lang: "<small>Castilian</small> Spanish", voice: '{Txema Moscoso|txema-moscoso}' },
+  { lang: "Swedish", voice: '?' },
+  { lang: "Thai", voice: '{Suthirat Channukun / สุธีรัชย์ ชาญนุกูล|suthirat-channukun}' },
+  { lang: "Turkish", voice: '?' },
+  { lang: "Ukrainian", voice: '{Volodymyr Zhohlo / Володимир Жоглоv|volodymyr-zhohlo} ?' },
+  { lang: "Vietnamese", voice: '?' }
+];
+
+
 const voices_2023 = [
   { lang: "<small>Egyptian</small> Arabic", voice: '?' },
   { lang: "<small>Modern Standard</small> Arabic", voice: '?' },
@@ -675,6 +758,7 @@ const voices_2023 = [
 // Les tableaux de voix sont fabriqués plus bas par le script de cette page (un par bouton) :
 // ici la liste reste vide, c'est normal.
 const voicesData = { 'voices-1937': [],
+                     'voices-2018': voices_2018,
                      'voices-2023': voices_2023
                    };
 </script>
