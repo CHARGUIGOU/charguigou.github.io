@@ -1,0 +1,249 @@
+---
+layout: null
+title: "Magic Mirror"
+---
+<!-- GOOGLE FONTS -->
+<title>{{ page.title }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Arabic:wght@300..800&family=Noto+Sans+Armenian:wght@300..800&family=Noto+Sans+Bengali:wght@300..800&family=Noto+Sans+Devanagari:wght@300..800&family=Noto+Sans+Georgian:wght@300..800&family=Noto+Sans+Hebrew:wght@300..800&family=Noto+Sans+Kannada:wght@300..800&family=Noto+Sans+Malayalam:wght@300..800&family=Noto+Sans+Tamil:wght@300..800&family=Noto+Sans+Telugu:wght@300..800&family=Noto+Sans+Thai:wght@300..800&display=swap" rel="stylesheet">
+
+{% include character-style.html %}
+
+
+<!-- ============================================================
+     RETOUR
+     ============================================================ -->
+<a class="back-btn" href="/character-voices.html">All characters</a>
+
+<!-- ============================================================
+     TITRE + RECHERCHE (gauche) / SOMMAIRE (droite)
+     Le sommaire de droite se remplit TOUT SEUL à partir des sections
+     film plus bas (voir le script en bas de page) : tu n'as jamais
+     besoin d'y toucher, même en ajoutant un nouveau film.
+     ============================================================ -->
+<div class="top-section">
+  <div class="top-left">
+    <h1 class="page-title">Magic Mirror</h1>
+    <input type="text" id="langSearch" placeholder="Search a language or a voice actor...">
+    <div id="langResultInfo"></div>
+  </div>
+
+  <nav class="toc" id="toc">
+    <div class="toc-title">Appearances</div>
+    <ol id="tocList"></ol>
+  </nav>
+</div>
+
+<div class="related-content related-content--corner">
+  <div class="related-content-title">Related content</div>
+  <div class="related-content-list">
+    {% include related-item.html id="evil-queen" href="/characters/evil-queen.html" %}
+    {% include related-item.html id="snow-white" href="/characters/snowwhite.html" %}
+    {% include related-item.html id="prince-charming" href="/characters/snow-white-prince.html" %}
+    {% include related-item.html id="thedwarfs" href="/characters/dwarfs.html" %}
+    {% include related-item.html id="huntsman-sw" href="/characters/huntsman.html" %}
+  </div>
+</div>
+<!-- ============================================================
+     FILM 1 : Snow White and the Seven Dwarfs (1937)
+     MODIFIE ICI : les données sont dans le tableau JS "voices_1937"
+     tout en bas de la page (section CHARACTER DATA). Chaque ligne
+     = { lang: "...", voice: "..." }. Le champ "voice" accepte du HTML
+     libre (<b>, <i>, scripts natifs, etc.)
+     ============================================================ -->
+<section class="film-section" id="film-1937">
+  <div class="film-header">
+    {% include character-banner.html file="MagicMirror1937Header.png" alt="Snow White and the Seven Dwarfs" eager=true %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Snow White and the Seven Dwarfs <span class="film-year">(1937)</span></h2>
+    </div>
+  </div>
+
+  <div class="voice-table-mount" id="voices-1937"></div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+      <li><b>Aldon Lipe</b>, the Albanian voice, and <b>Pálos György</b>, the Hungarian 1962 voice, also dubbed the <i>Narrator</i> in their dub.</li>
+      <li><b>Lou Gwok-hung</b> (盧國雄), the Cantonese voice, and "<b>Almirante</b>" Henrique Foréis Domingues, the Brazilian Portuguese 1938 voice, were also the voice of <a href="/characters/dwarfs.html#doc" target="_blank" rel="noopener"><i>Doc</i></a>.</li>
+      <li><b>Murakami Fuyuki</b> (村上冬樹), the Japanese 1958 voice, also dubbed the <a href="/characters/huntsman.html" target="_blank" rel="noopener"><i>Huntsman</i></a> and the <i>Narrator</i>.</li>
+      <li>"<b>Frank Robert</b>" Frank-Robert Olstad, the Norwegian 1983 voice, also voiced <a href="/characters/dwarfs.html#dopey" target="_blank" rel="noopener"><i>Dopey</i></a> in this dub.</li>
+      <li><b>Joaquim "<i>Luís</i>" Motta</b>, the Brazilian 1965 voice, was also the voice of <a href="/characters/dwarfs.html#happy" target="_blank" rel="noopener"><i>Happy</i></a>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     FILM 2 : Snow White (Live-action) (2025)
+     ============================================================ -->
+<section class="film-section" id="film-2025">
+  <div class="film-header">
+    {% include character-banner.html file="MagicMirror2025Header.png" alt="Snow White (Live-action)" %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">Snow White (Live-action) <span class="film-year">(2025)</span></h2>
+    </div>
+  </div>
+
+  <div class="voice-table-mount" id="voices-film-2025"></div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+      <li><b>Mohammad Al-Shershaby</b> (محمد الشرشابي) reprised his role as the Magic Mirror whom he dubbed in the <i>2015 MSA TV dub</i> and <i>2023 Disney+ dub</i>.</li>
+    </ul>
+  </div>
+</section>
+
+
+<div class="last-update">Last update - 1-Jan-2027</div>
+
+<!-- ============================================================
+     BOUTON RETOUR EN HAUT
+     MODIFIE ICI : la couleur du contour vient de --accent en haut du fichier
+     ============================================================ -->
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 3c-1 0-1.8.8-1.8 1.8v6.4L8.6 9.6a1.6 1.6 0 0 0-2.3 2.2l4.2 4.4c.8.8 2.1.8 2.9 0l4.2-4.4a1.6 1.6 0 0 0-2.3-2.2l-1.6 1.6V4.8C13.8 3.8 13 3 12 3z" fill="#1a4a8a" transform="rotate(180 12 12)"/>
+  </svg>
+</button>
+
+<script>
+// ============================================================
+//  DONNEES DES VOIX PAR FILM
+//  MODIFIE ICI : chaque entrée = { lang: "...", voice: "..." }.
+//  Écriture des voix, comme sur les autres pages personnage :
+//    - {Nom affiché|id-de-la-fiche} : lien vers la fiche de l'artiste (si la fiche existe ; sinon simple texte)
+//    - (speaking) / (singing) / (speaking & singing) : écrits normalement, le script les met en petit tout seul
+//    - "?" si inconnu ; un "?" après l'accolade fermante si on hésite : {Nom|id} ?
+//    - le champ accepte aussi du HTML libre (<b>, <i>, <br>...)
+// ============================================================
+
+const voices_1937 = [
+  { lang: "Albanian (2002)", voice: '{Aldon Lipe|aldon-lipe}' },
+  { lang: "Albanian (2005)", voice: '?' },
+  { lang: '<small>Egyptian</small> Arabic (1978)', voice: '{Abdel Wareth Asar / عبد الوارث عسر|abdel-wareth-asar}' },
+  { lang: "<small>Modern Standard</small> Arabic TV (2015)", voice: '{Mohammad Al-Sharshaby / محمد الشرشابي|mohammad-al-sharshaby}' },
+  { lang: "<small>Modern Standard</small> Arabic (2023)", voice: '{Mohammad Al-Sharshaby / محمد الشرشابي|mohammad-al-sharshaby}' },
+  { lang: "Bulgarian (2001)", voice: '{Petar Evangelatov / Петър Евангелатов|petar-evangelatov}' },
+  { lang: "Cantonese (1995)", voice: '{Lou Gwok-hung / 盧國雄|lou-gwok-hung}' },
+  { lang: "Croatian (2009)", voice: '{Branko Smiljanić|branko-smiljanic}' },
+  { lang: "Crimean Tatar TV (20??)", voice: '?' },
+  { lang: "Czech (1938)", voice: '{Karel Hradilák|karel-hradilak}' },
+  { lang: "Czech (1970)", voice: '{Jiří Holý|jiri-holy}' },
+  { lang: "Danish (1938)", voice: '?' },
+  { lang: "Danish (1982)", voice: '{Erik Mørk|erik-mork}' },
+  { lang: "Dutch (1938)", voice: '{Paul Huf Sr.|paul-huf-sr}' },
+  { lang: "Dutch (1984)", voice: '{Hero Muller|hero-muller}' },
+  { lang: "Dutch (1994)", voice: '{Lou Landré|lou-landre}' },
+  { lang: "English (1937)", voice: '{Moroni Olsen|moroni-olsen}' },
+  { lang: "Finnish (1962)", voice: '{Mauno Hyvönen|mauno-hyvonen}' },
+  { lang: "Finnish (1982)", voice: '{Esa Saario|esa-saario}' },
+  { lang: "Finnish (1994)", voice: '{Juha Hyppönen|juha-hypponen}' },
+  { lang: "French (1938)", voice: '{Jean de Briac|jean-de-briac} ?' },
+  { lang: "French (1962)", voice: '{Serge Nadaud|serge-nadaud}' },
+  { lang: "French (2001)", voice: '{Jean-Claude Balard|jean-claude-balard}' },
+  { lang: "German (1938)", voice: '?' },
+  { lang: "German (1966)", voice: '{Klaus Miedel|klaus-miedel}' },
+  { lang: "German (1994)", voice: '?' },
+  { lang: "Greek (1974)", voice: '{Vasílis Kanákis / Βασίλης Κανάκης|vasilis-kanakis}' },
+  { lang: "Hebrew (1992)", voice: '?' },
+  { lang: "Hindi (2005)", voice: "?" },
+  { lang: "Hungarian (1962)", voice: '{Pálos György|palos-gyorgy}' },
+  { lang: "Hungarian (2001)", voice: '{Sinkó László|sinko-laszlo}' },
+  { lang: "Icelandic (2001)", voice: '{Valdimar Örn Flygenring|valdimar-orn-flygenring}' },
+  { lang: "Indonesian (2013)", voice: '?' },
+  { lang: "Italian (1938)", voice: '{Aldo Silvani|aldo-silvani}' },
+  { lang: "Italian (1972)", voice: '{Mario Feliciani|mario-feliciani}' },
+  { lang: "Japanese (1958)", voice: '{Murakami Fuyuki / 村上冬樹|murakami-fuyuki}' },
+  { lang: "Japanese (1980)", voice: '{Ōki Tamio / 大木民夫|oki-tamio}' },
+  { lang: "Kazakh (2015)", voice: '{Orynbasar Tazabekov / Орынбасар Тазабеков|orynbasar-tazabekov}' },
+  { lang: "Korean (1994)", voice: '{Seol Yeong-beom / 설영범|seol-yeong-beom}' },
+  { lang: "Malay (2013?)", voice: '{Jamalludin Zakaria|jamalludin-zakaria}' },
+  { lang: "<small>Taiwanese</small> Mandarin (1994?)", voice: '{Shěn Guāng-píng / 沈光平|shen-guang-ping}' },
+  { lang: "Mandarin <small>Chinese</small> (2009)", voice: '?' },
+  { lang: "Norwegian (1983)", voice: '{"Frank Robert" Frank-Robert Olstad|frank-robert}' },
+  { lang: "Norwegian (1994)", voice: '{Nils Vogt|nils-vogt}' },
+  { lang: "Polish (1938)", voice: '{Janusz Strachocki|janusz-strachocki}' },
+  { lang: "Polish (2009)", voice: '{Aleksander Bednarz|aleksander-bednarz}' },
+  { lang: "<small>Brazilian</small> Portuguese (1938)", voice: '{"Almirante" Henrique Foréis Domingues|almirante}' },
+  { lang: "<small>Brazilian</small> Portuguese (1965)", voice: '{Joaquim "Luís" Motta|joaquim-luis-motta}' },
+  { lang: "Portuguese (2001)", voice: '{Luís Lucas|luis-lucas}' },
+  { lang: "Romanian (2009)", voice: '{Damian Victor Oancea|damian-victor-oancea}' },
+  { lang: "Russian (2001)", voice: '{Boris Ulitin / Борис Улитин|boris-ulitin}' },
+  { lang: "Serbian (2019)", voice: '{Milan Živadinović / Милан Живадиновић|milan-zivadinovic}' },
+  { lang: "Slovak (1970)", voice: '{Ľudovít Ozábal|ludovit-ozabal} ?' },
+  { lang: "<small>Latin American</small> Spanish (1938)", voice: '{Rafael Navarro|rafael-navarro}' },
+  { lang: "<small>Latin American</small> Spanish (1964)", voice: '{Alberto Gavira|alberto-gavira} ?' },
+  { lang: "<small>Latin American</small> Spanish (2001)", voice: '{Eduardo Borja|eduardo-borja}' },
+  { lang: "<small>Castilian</small> Spanish (2001)", voice: '{Paco Hernández|paco-hernandez}' },
+  { lang: "Swedish (1938)", voice: '{Tord Stål|tord-stal}' },
+  { lang: "Swedish (1982)", voice: '{Georg Rydeberg|georg-rydeberg}' },
+  { lang: "Tamil (????)", voice: '?' },
+  { lang: "Telugu (????)", voice: '?' },
+  { lang: "Thai (1994)", voice: '?' },
+  { lang: "Thai (2001)", voice: '{Sakon Rattanaphromma / สกล รัตนพรหมมา|sakon-rattanaphromma}' },
+  { lang: "Turkish (2009)", voice: '{Talat Türkeli|talat-turkeli}' },
+  { lang: "Ukrainian (2010)", voice: '{Volodymyr Necheporenko / Володимир Нечепоренко|volodymyr-necheporenko}' }
+];
+
+const voices_2025 = [
+  { lang: "<small>Egyptian</small> Arabic", voice: '{Mohammad Al-Sharshaby / محمد الشرشابي|mohammad-al-sharshaby}' },
+  { lang: "<small>Modern Standard</small> Arabic", voice: '{Mohammad Al-Sharshaby / محمد الشرشابي|mohammad-al-sharshaby}' },
+  { lang: "Bulgarian", voice: '{Marian Marinov / Мариан Маринов|marian-marinov}' },
+  { lang: "Croatian", voice: '{Domagoj Janković|domagoj-jankovic}' },
+  { lang: "Czech", voice: '{Jan Šťastný|jan-stastny}' },
+  { lang: "Danish", voice: '{Mads M. Nielsen|mads-m-nielsen}' },
+  { lang: "Dutch", voice: '{Marcel Jonker|marcel-jonker}' },
+  { lang: "English", voice: '{Patrick Page|patrick-page}' },
+  { lang: "Finnish", voice: '{Jari Salo|jari-salo}' },
+  { lang: "Flemish", voice: '{Philippe Bernaerts|philippe-bernaerts}' },
+  { lang: "French", voice: '{Serge Biavan|serge-biavan}' },
+  { lang: "<small>Quebec</small> French", voice: '{Serge Biavan|serge-biavan} <small>[European French dub]</small>' },
+  { lang: "Georgian", voice: "?" },
+  { lang: "German", voice: '{Achim Buch|achim-buch}' },
+  { lang: "Greek", voice: '{Valántis Gaoútsis / Βαλάντης Γαούτσης|valantis-gaoutsis}' },
+  { lang: "Hebrew", voice: '{Micha Uzin-Salian / מיכה אוזין סליאן|micha-uzin-salian}' },
+  { lang: "Hindi", voice: '{Raja Sevak / राजा सेवक|raja-sevak}' },
+  { lang: "Hungarian", voice: '{Melis Gábor|melis-gabor}' },
+  { lang: "Italian", voice: '{Antonino Saccone|antonino-saccone}' },
+  { lang: "Japanese", voice: "{Suwabe Jun'ichi / 諏訪部順一|suwabe-junichi}" },
+  { lang: "Kazakh", voice: '?' },
+  { lang: "Korean", voice: '{Jeong Yeong-ung / 정영웅|jeong-yeong-ung}' },
+  { lang: "<small>Taiwanese</small> Mandarin", voice: '{Lín Gǔ-Zhēn / 林谷珍|lin-gu-zhen}' },
+  { lang: "Mandarin Chinese", voice: '{Zhāng Yún-míng / 张云明|zhang-yun-ming}' },
+  { lang: "Norwegian", voice: '{Øyvind B. Lyse|oyvind-b-lyse}' },
+  { lang: "Polish", voice: '{Jan Frycz|jan-frycz}' },
+  { lang: "<small>Brazilian</small> Portuguese", voice: '{Vanderlan Mendes|vanderlan-mendes}' },
+  { lang: "Portuguese", voice: '{José Nobre|jose-nobre}' },
+  { lang: "Romanian", voice: '{Tudor Morgovan|tudor-morgovan}' },
+  { lang: "Russian", voice: '?' },
+  { lang: "Serbian", voice: '{Bojan Žirović / Бојан Жировић|bojan-zirovic}' },
+  { lang: "Slovak", voice: '{Miroslav Trnavský|miroslav-trnavsky}' },
+  { lang: "Slovene", voice: '{Uroš Smolej|uros-smolej}' },
+  { lang: "<small>Latin American</small> Spanish", voice: '{Ricardo Tejedo|ricardo-tejedo}' },
+  { lang: "<small>Castilian</small> Spanish", voice: '{Pablo Adán|pablo-adan}' },
+  { lang: "Swedish", voice: '{Johan Schinkler|johan-schinkler}' },
+  { lang: "Thai", voice: '{Chakkrit Bua-iam / จักรกฤช บัวเอี่ยม|chakkrit-bua-iam}' },
+  { lang: "Turkish", voice: '{Tarkan Koç|tarkan-koc}' },
+  { lang: "Ukrainian", voice: "{Oleksandr Ihnatusha / Олександр Ігнатуша|oleksandr-ihnatusha}" },
+  { lang: "Vietnamese", voice: '{Lê Quốc Trung|le-quoc-trung}' }
+];
+
+
+// ============================================================
+//  MODIFIE ICI : la liste des tableaux de voix existants.
+//  Un objet { "id-du-point-de-montage": tableau_de_données } — la clé
+//  à gauche est EXACTEMENT l'id que tu as mis sur le <div
+//  class="voice-table-mount" id="..."> plus haut dans le fichier (avec
+//  des tirets), la valeur à droite est le nom de la constante "const
+//  voices_xxx = [...]" (avec des underscores, obligatoire en JS).
+//  C'est le SEUL endroit à modifier quand tu ajoutes un film : plus
+//  besoin d'une ligne "renderVoiceTable(...)" séparée pour chacun, le
+//  script commun (character-scripts.html) se charge de tout relier.
+// ============================================================
+const voicesData = {
+  'voices-1937': voices_1937,
+  'voices-film-2025': voices_2025,
+};
+</script>
+
+{% include character-scripts.html %}
