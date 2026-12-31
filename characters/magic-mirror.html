@@ -74,7 +74,30 @@ title: "Magic Mirror"
 </section>
 
 <!-- ============================================================
-     FILM 2 : Snow White (Live-action) (2025)
+     FILM 2 : LEGO Disney Princess: The Castle Quest (2023)
+     ============================================================ -->
+<section class="film-section" id="film-2025">
+  <div class="film-header">
+    {% include character-banner.html file="MagicMirror2023LegoHeader.png" alt="LEGO Disney Princess: The Castle Quest" %}
+    <div class="film-header-overlay">
+      <h2 class="film-title">LEGO Disney Princess: The Castle Quest <span class="film-year">(2023)</span></h2>
+    </div>
+  </div>
+
+  <div class="voice-table-mount" id="voices-lego-2023"></div>
+
+  <div class="trivia">
+    <h3>Trivia</h3>
+    <ul>
+     <li><b>Mohammad Al-Shershaby</b> (محمد الشرشابي) reprised his role as the Magic Mirror whom he dubbed in the <i>2015 MSA TV dub</i> and <i>2023 Disney+ dub</i>.</li>
+     <li><b>Marcel Jonker</b>, the Dutch voice; <b>Tudor Morgovan-Cristescu</b>, the Romanian voice; and <b>Miroslav Trnavský</b>, the Slovak voice, also reprised the role they previously dubbed in <i>LEGO Disney Princess: The Castle Quest</i>.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FILM 3 : Snow White (Live-action) (2025)
      ============================================================ -->
 <section class="film-section" id="film-2025">
   <div class="film-header">
@@ -89,7 +112,8 @@ title: "Magic Mirror"
   <div class="trivia">
     <h3>Trivia</h3>
     <ul>
-      <li><b>Mohammad Al-Shershaby</b> (محمد الشرشابي) reprised his role as the Magic Mirror whom he dubbed in the <i>2015 MSA TV dub</i> and <i>2023 Disney+ dub</i>.</li>
+     <li><b>Mohammad Al-Shershaby</b> (محمد الشرشابي) reprised his role as the Magic Mirror whom he dubbed in the <i>2015 MSA TV dub</i> and <i>2023 Disney+ dub</i>.</li>
+     <li><b>Marcel Jonker</b>, the Dutch voice; <b>Tudor Morgovan-Cristescu</b>, the Romanian voice; and <b>Miroslav Trnavský</b>, the Slovak voice, also reprised the role they previously dubbed in <i>LEGO Disney Princess: The Castle Quest</i>.</li>
     </ul>
   </div>
 </section>
@@ -186,6 +210,34 @@ const voices_1937 = [
   { lang: "Ukrainian (2010)", voice: '{Volodymyr Necheporenko / Володимир Нечепоренко|volodymyr-necheporenko}' }
 ];
 
+const voices_2023 = [
+  { lang: "<small>Egyptian</small> Arabic", voice: '{Khaled Al-Shershaby / خالد الشرشابي|khaled-al-shershaby}' },
+  { lang: "<small>Modern Standard</small> Arabic", voice: '{Khaled Al-Shershaby / خالد الشرشابي|khaled-al-shershaby}' },
+  { lang: "English", voice: '{Corey Burton|corey-burton}' },
+  { lang: "Czech", voice: '{Dušan Kollár|dusan-kollar}' },
+  { lang: "Danish", voice: '?' },
+  { lang: "Dutch", voice: '{Marcel Jonker|marcel-jonker}' },
+  { lang: "Finnish", voice: '?' },
+  { lang: "French", voice: '{Jean-Bernard Guillard|jean-bernard-guillard}' },
+  { lang: "German", voice: '{Martin Schülke|martin-schulke}' },
+  { lang: "Greek", voice: '{Andréas Evaggelátos / Ανδρέας Ευαγγελάτος|andreas-evaggelatos}' },
+  { lang: "Hebrew", voice: '?' },
+  { lang: "Hungarian", voice: '?' },
+  { lang: "Italian", voice: '{Alessandro Quarta|alessandro-quarta}' },
+  { lang: "Japanese", voice: "{Mamiya Yasuhiro / 間宮康弘|mamiya-yasuhiro}" },
+  { lang: "Korean", voice: '{Si Yeong-jun / 시영준|si-yeong-jun}' },
+  { lang: "Norwegian", voice: '?' },
+  { lang: "Polish", voice: '{Janusz Zadura|janusz-zadura}' },
+  { lang: "<small>Brazilian</small> Portuguese", voice: '?' },
+  { lang: "Portuguese", voice: '?' },
+  { lang: "Romanian", voice: '{Tudor Morgovan-Cristescu|tudor-morgovan-cristescu}' },
+  { lang: "Slovak", voice: '{Miroslav Trnavský|miroslav-trnavsky}' },
+  { lang: "<small>Latin American</small> Spanish", voice: '{Pisano|pisano}' },
+  { lang: "<small>Castilian</small> Spanish", voice: '?' },
+  { lang: "Swedish", voice: '?' },
+  { lang: "Turkish", voice: '{Bora Sivri|bora-sivri}' }
+];
+
 const voices_2025 = [
   { lang: "<small>Egyptian</small> Arabic", voice: '{Mohammad Al-Sharshaby / محمد الشرشابي|mohammad-al-sharshaby}' },
   { lang: "<small>Modern Standard</small> Arabic", voice: '{Mohammad Al-Sharshaby / محمد الشرشابي|mohammad-al-sharshaby}' },
@@ -209,13 +261,13 @@ const voices_2025 = [
   { lang: "Japanese", voice: "{Suwabe Jun'ichi / 諏訪部順一|suwabe-junichi}" },
   { lang: "Kazakh", voice: '?' },
   { lang: "Korean", voice: '{Jeong Yeong-ung / 정영웅|jeong-yeong-ung}' },
-  { lang: "<small>Taiwanese</small> Mandarin", voice: '{Lín Gǔ-Zhēn / 林谷珍|lin-gu-zhen}' },
+  { lang: "<small>Taiwanese</small> Mandarin", voice: '{Lín Gǔ-zhēn / 林谷珍|lin-gu-zhen}' },
   { lang: "Mandarin Chinese", voice: '{Zhāng Yún-míng / 张云明|zhang-yun-ming}' },
   { lang: "Norwegian", voice: '{Øyvind B. Lyse|oyvind-b-lyse}' },
   { lang: "Polish", voice: '{Jan Frycz|jan-frycz}' },
   { lang: "<small>Brazilian</small> Portuguese", voice: '{Vanderlan Mendes|vanderlan-mendes}' },
   { lang: "Portuguese", voice: '{José Nobre|jose-nobre}' },
-  { lang: "Romanian", voice: '{Tudor Morgovan|tudor-morgovan}' },
+  { lang: "Romanian", voice: '{Tudor Morgovan-Cristescu|tudor-morgovan-cristescu}' },
   { lang: "Russian", voice: '?' },
   { lang: "Serbian", voice: '{Bojan Žirović / Бојан Жировић|bojan-zirovic}' },
   { lang: "Slovak", voice: '{Miroslav Trnavský|miroslav-trnavsky}' },
@@ -243,6 +295,7 @@ const voices_2025 = [
 // ============================================================
 const voicesData = {
   'voices-1937': voices_1937,
+  'voices-lego-2023': voices_2023,
   'voices-film-2025': voices_2025,
 };
 </script>
