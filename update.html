@@ -30,6 +30,11 @@ title: "Updates"
        Adresse directe vers une année : …/update.html#2026
        ============================================================ -->
   {%- assign ups = site.data.updates | sort: "date" | reverse -%}
+  <!-- Lien « Previously... » : affiché seulement en bas de l'onglet de cette année (change l'année ici si besoin). -->
+  {%- assign previous_year = "2026" -%}
+  {%- capture previous_link -%}
+  <p class="updates-previous"><a href="https://disneyinternationaldubbings.weebly.com/2026.html" target="_blank" rel="noopener">Previously...</a></p>
+  {%- endcapture -%}
   {%- assign years = "" -%}
   {%- for u in ups -%}
     {%- assign u_year = u.date | date: "%Y" -%}
@@ -59,6 +64,9 @@ title: "Updates"
       {%- endunless %}
       {%- if u_year != cur_year %}
         {%- unless forloop.first %}
+          {%- if cur_year == previous_year %}
+  {{ previous_link }}
+          {%- endif %}
   </div>
         {%- endunless %}
   <div class="updates-panel{% if forloop.first %} active{% endif %}" id="updates-{{ u_year }}" data-year="{{ u_year }}">
@@ -79,11 +87,11 @@ title: "Updates"
   {%- if ups.size > 0 %}
     </ul>
   </section>
+      {%- if cur_year == previous_year %}
+  {{ previous_link }}
+      {%- endif %}
   </div>
   {%- endif %}
-
-  <p class="updates-previous"><a href="https://disneyinternationaldubbings.weebly.com/2026.html" target="_blank" rel="noopener">Previously...</a></p>
-
 </div>
 
 <script>
