@@ -352,6 +352,11 @@ gallery_host: "imagekit"
   --song-native-size: 1em;   /* taille des titres natifs des chansons (1em = taille normale du texte) */
   --song-native-weight: var(--title-native-weight);   /* graisse des titres natifs des chansons (par défaut : celle du titre du film) */
 }
+
+.cast-table td:first-child:not(:only-child) {
+  padding-top: 9px;
+  padding-bottom: 11px;   /* total inchangé : 20px, comme avant */
+}
 </style>
 
 <div class="cast-wrap">
