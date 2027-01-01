@@ -55,7 +55,7 @@ body {
   --updates-max-width: 640px;        /* largeur de tout ce qui garde la marge : annonce, titres de mois (centrés) */
   --update-date-indent: 8px;         /* retrait des dates par rapport au texte en dessous (0px = alignées) */
   --updates-list-max-width: 860px;   /* largeur MAXIMALE des blocs de texte des mises à jour (.update-list) : plus grand = texte moins "bloc" */
-  --updates-accent: #d9534f;   /* couleur de l'année en haut de page uniquement */
+  --updates-accent: #d9534f;   /* couleur de l'année sélectionnée dans les onglets */
 }
 
 .updates-wrap {
@@ -65,18 +65,41 @@ body {
   box-sizing: border-box;
 }
 
-/* Année affichée juste sous le titre, en rouge, façon "sous-titre" */
-.updates-year {
-  text-align: center;
+/* ============================================================
+   ONGLETS DES ANNÉES (un par année, créés tout seuls depuis _data/updates.yml)
+   L'année la plus récente est ouverte par défaut. Sans JavaScript, toutes les années restent visibles.
+   ============================================================ */
+.updates-tabs {
+  display: none;   /* sans JavaScript les onglets ne serviraient à rien */
+}
+.js .updates-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 26px;
+  margin: 0 0 40px;
+}
+.updates-tab {
+  font: inherit;
   font-size: 20px;
   font-weight: 700;
+  color: #b5b5b5;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 2px 2px 4px;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+.updates-tab:hover { color: var(--updates-accent); }
+.updates-tab.active {
   color: var(--updates-accent);
-  margin: 6px 0 40px;
+  border-bottom-color: var(--updates-accent);
+  cursor: default;
 }
-/* Une année qui en suit une autre : plus d'air au-dessus */
-.update-month + .updates-year {
-  margin-top: 70px;
-}
+.js .updates-panel:not(.active) { display: none; }
+/* Sans JavaScript : pas d'onglets, toutes les années l'une sous l'autre */
+.updates-panel + .updates-panel { margin-top: 50px; }
 
 /* ============================================================
    ANNONCE (optionnelle) — reste toujours en haut de page, avant
