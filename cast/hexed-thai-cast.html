@@ -178,7 +178,7 @@ additional:
   - "athittaya-bunsisawat"
 
 # Voix additionnelles internationales : une fiche si le texte est l'identifiant d'une fiche, sinon texte simple.
-#additional_intl:
+additional_intl:
   - "Farrah Grabi"
   - "Elsa Davoine"
   - "Alexia Papineschi"
@@ -238,21 +238,6 @@ staff:
 # ============================================================
 gallery_host: "imagekit"
 gallery:
-  - "Hexed_Thai_1.jpg"
-  - "Hexed_Thai_2.jpg"
-  - "Hexed_Thai_11.jpg"
-  - "Hexed_Thai_10.jpg"
-  - "Hexed_Thai_12.jpg"
-  - "Hexed_Thai_8.jpg"
-  - "Hexed_Thai_9.jpg"
-  - "Hexed_Thai_13.jpg"
-  - "Hexed_Thai_14.jpg"
-  - "Hexed_Thai_15.jpg"
-  - "Hexed_Thai_3.jpg"
-  - "Hexed_Thai_4.jpg"
-  - "Hexed_Thai_5.jpg"
-  - "Hexed_Thai_6.jpg"
-  - "Hexed_Thai_7.jpg"
   
 ---
 {% include header.html %}
@@ -498,14 +483,54 @@ gallery:
        ============================================================ -->
 
 
-  <div class="gallery-title">Gallery</div>
-  <div class="gallery-carousel" id="galleryCarousel">
-    <button class="gallery-arrow prev" type="button" aria-label="Previous images">&#8249;</button>
-    <div class="gallery-track" id="galleryTrack">
-      {% include cast-gallery.html %}
-    </div>
-    <button class="gallery-arrow next" type="button" aria-label="Next images">&#8250;</button>
-  </div>
+{% capture g_reveal %}
+thai/Hexed_Thai_Voice_Reveal_Nene_Royal_1.jpg
+thai/Hexed_Thai_Voice_Reveal_Nene_Royal_2.jpg
+thai/Hexed_Thai_Voice_Reveal_Nene_Royal_3.jpg
+thai/Hexed_Thai_Voice_Reveal_Nene_Royal_4.jpg
+{% endcapture %}
+{% include cast-gallery.html title="Voice Reveal" rows=g_reveal %}
+
+{% capture g_gala %}
+thai/Hexed_Thai_Gala_Premiere_1.jpg
+thai/Hexed_Thai_Gala_Premiere_2.jpg
+thai/Hexed_Thai_Gala_Premiere_3.jpg
+thai/Hexed_Thai_Gala_Premiere_4.jpg
+thai/Hexed_Thai_Gala_Premiere_5.jpg
+thai/Hexed_Thai_Gala_Premiere_6.jpg
+{% endcapture %}
+{% include cast-gallery.html title="Gala Premiere" rows=g_gala %}
+
+{% capture g_shoot %}
+thai/Hexed_Thai_Photoshoot_Nene_Royal_1.jpg
+thai/Hexed_Thai_Photoshoot_Nene_Royal_2.jpg
+thai/Hexed_Thai_Photoshoot_Nene_Royal_3.jpg
+thai/Hexed_Thai_Photoshoot_Nene_Royal_4.jpg
+thai/Hexed_Thai_Photoshoot_Nene_Royal_5.jpg
+thai/Hexed_Thai_Photoshoot_Nene_Royal_6.jpg
+thai/Hexed_Thai_Photoshoot_Nene_Royal_7.jpg
+thai/Hexed_Thai_Photoshoot_Nene_Royal_8.jpg
+{% endcapture %}
+{% include cast-gallery.html title="Photo-shoot" rows=g_shoot %}
+
+{% capture g_poster %}
+Hexed_Thai_1.jpg"
+Hexed_Thai_2.jpg"
+Hexed_Thai_11.jpg"
+Hexed_Thai_10.jpg"
+Hexed_Thai_12.jpg"
+Hexed_Thai_8.jpg"
+Hexed_Thai_9.jpg"
+Hexed_Thai_13.jpg"
+Hexed_Thai_14.jpg"
+Hexed_Thai_15.jpg"
+Hexed_Thai_3.jpg"
+Hexed_Thai_4.jpg"
+Hexed_Thai_5.jpg"
+Hexed_Thai_6.jpg"
+Hexed_Thai_7.jpg"
+{% endcapture %}
+{% include cast-gallery.html title="Photo-shoot" rows=g_poster %}
 
 
   <!-- ============================================================
