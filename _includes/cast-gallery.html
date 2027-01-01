@@ -1,33 +1,65 @@
 {%- comment -%}
-  IMAGES DE LA GALERIE construites depuis le front matter (page.gallery). Une ligne = une chaîne :
-      fichier | légende | recadrage
+  GALERIES D'IMAGES. Deux façons de s'en servir :
+
+  1) PLUSIEURS GALERIES (recommandé) : une par bloc, écrites directement dans la page, à l'endroit où elles s'affichent
+     (exemple complet dans les modèles de pages de cast ; ici les accolades sont écrites avec un espace pour ne pas être exécutées,
+     écris-les SANS espace dans la page) :
+       { % capture g_reveal % }
+       Hexed_Thai_1.jpg | Voice Reveal<br>12-Mar-2025 | north
+       Hexed_Thai_2.jpg
+       { % endcapture % }
+       { % include cast-gallery.html title="Voice Reveal" rows=g_reveal % }
+     - une ligne par image : fichier | légende | recadrage (légende et recadrage facultatifs)
+     - title (facultatif) : titre au-dessus de la galerie (« Gallery » par défaut)
+     - host="imagekit" (facultatif) : images sur ImageKit (dossier posters) ; sans cette option : Cloudinary
+     - full="..." (facultatif) : réglage plein écran de l'hébergeur choisi, dans sa syntaxe
+     - base="https://.../upload/" (facultatif) : autre base de type Cloudinary (rare)
+     Si tu ne mets pas host / full / base, ce sont ceux du front matter de la page (gallery_host...) qui servent, sinon les réglages habituels.
+     Le titre, les flèches et le carrousel sont fabriqués tout seuls : il n'y a rien d'autre à écrire.
+
+  2) ANCIENNE FAÇON (pages existantes) : liste « gallery: » dans le front matter + <div class="gallery-carousel"> écrit dans la page,
+     avec l'include cast-gallery.html (sans rows) au milieu : l'include ne produit alors que les <img>.
+
+  Détails communs :
   - fichier : nom du fichier (ex : Ralph_Breaks_the_Internet_Dutch_1.jpg). L'adresse complète est construite à partir de _data/images.yml.
     Une URL complète (http...) est aussi acceptée telle quelle.
   - légende (facultatif) : texte affiché au survol de la miniature et sous l'image ouverte (aussi utilisé comme alt).
   - un « <br> » dans la légende = retour à la ligne (survol de la miniature et plein écran) : "Titre<br>29-Dec-1963"
   - recadrage (facultatif) : partie de l'image gardée dans la miniature carrée : north (haut, par défaut), center, south.
-  HÉBERGEUR (front matter de la page) :
-  - rien                     → Cloudinary (base + presets.gallery_thumb ; plein écran : gallery_full s'il est écrit, sinon l'image d'origine)
-  - gallery_host: "imagekit" → ImageKit (dossier posters ; réglages "gallery_imagekit" de images.yml)
-  - gallery_base: "https://.../upload/" → autre base de type Cloudinary (rare)
-  - gallery_full (facultatif) : remplace le réglage plein écran de l'hébergeur choisi, dans la syntaxe de cet hébergeur.
+  - Évite les espaces et les parenthèses dans les noms de fichiers (utilise des « _ »).
+  HÉBERGEUR :
+  - rien                     → Cloudinary (base + presets.gallery_thumb ; plein écran : full s'il est écrit, sinon l'image d'origine)
+  - host="imagekit"          → ImageKit (dossier posters ; réglages "gallery_imagekit" de images.yml)
 {%- endcomment -%}
-{%- assign g_full = page.gallery_full | default: "" -%}
-{%- if page.gallery_host == "imagekit" -%}
+{%- assign g_host = include.host | default: page.gallery_host -%}
+{%- assign g_full = include.full | default: page.gallery_full | default: "" -%}
+{%- if g_host == "imagekit" -%}
   {%- assign g_base = site.data.images.gallery_imagekit.base -%}
   {%- assign g_thumb_tpl = site.data.images.gallery_imagekit.thumb -%}
   {%- if g_full == "" -%}{%- assign g_full = site.data.images.gallery_imagekit.full -%}{%- endif -%}
 {%- else -%}
-  {%- assign g_base = page.gallery_base | default: site.data.images.base -%}
+  {%- assign g_base = include.base | default: page.gallery_base | default: site.data.images.base -%}
   {%- assign g_thumb_tpl = site.data.images.presets.gallery_thumb -%}
 {%- endif -%}
-{%- for g_row in page.gallery %}
+{%- if include.rows -%}
+  {%- assign g_list = include.rows | newline_to_br | split: "<br />" -%}
+{%- else -%}
+  {%- assign g_list = page.gallery -%}
+{%- endif -%}
+{%- if include.rows %}
+  <div class="gallery-title">{{ include.title | default: "Gallery" }}</div>
+  <div class="gallery-carousel">
+    <button class="gallery-arrow prev" type="button" aria-label="Previous images">&#8249;</button>
+    <div class="gallery-track">
+{%- endif -%}
+{%- for g_row in g_list %}
   {%- assign g_f = g_row | split: "|" -%}
   {%- assign g_file = g_f[0] | strip -%}
+  {%- if g_file == "" -%}{%- continue -%}{%- endif -%}
   {%- assign g_cap = g_f[1] | default: "" | strip -%}
   {%- assign g_pos = g_f[2] | default: "" | strip -%}
   {%- if g_pos == "" -%}{%- assign g_pos = "north" -%}{%- endif -%}
-  {%- if page.gallery_host == "imagekit" -%}
+  {%- if g_host == "imagekit" -%}
     {%- if g_pos == "north" -%}{%- assign g_pos_h = "top" -%}{%- elsif g_pos == "south" -%}{%- assign g_pos_h = "bottom" -%}{%- else -%}{%- assign g_pos_h = g_pos -%}{%- endif -%}
   {%- else -%}
     {%- assign g_pos_h = g_pos -%}
@@ -45,3 +77,8 @@
   {%- assign g_alt = g_cap | replace: "<br>", " " | replace: "<br/>", " " | default: page.film | default: page.title %}
       <img src="{{ g_thumb }}" data-full="{{ g_big }}" alt="{{ g_alt | escape }}" loading="lazy" decoding="async"{% if g_cap != "" %} data-caption="{{ g_cap | escape }}"{% endif %}>
 {%- endfor %}
+{%- if include.rows %}
+    </div>
+    <button class="gallery-arrow next" type="button" aria-label="Next images">&#8250;</button>
+  </div>
+{%- endif %}
