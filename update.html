@@ -9,6 +9,7 @@ title: "Updates"
 <!-- Tout le style (titre, couleurs, largeurs) est dans assets/css/updates.css : c'est CE fichier qu'il faut modifier pour changer l'apparence. -->
 <link rel="stylesheet" href="{{ '/assets/css/updates.css' | relative_url }}">
 
+<script>document.documentElement.classList.add('js');</script>
 <div class="page-title"><span class="title-accent">U</span><span class="title-rest">PDATES</span></div>
 
 <div class="updates-wrap">
@@ -24,10 +25,28 @@ title: "Updates"
 
   <!-- ============================================================
        LES MISES À JOUR viennent de _data/updates.yml : c'est LÀ qu'on ajoute une entrée (une par jour).
-       Cette boucle trie du plus récent au plus ancien et crée toute seule le titre de chaque année
-       (en rouge) et de chaque mois, il n'y a rien à modifier ici.
+       Cette boucle trie du plus récent au plus ancien, crée toute seule un ONGLET par année (l'année la plus récente est
+       ouverte par défaut) et le titre de chaque mois : il n'y a rien à modifier ici.
+       Adresse directe vers une année : …/update.html#2026
        ============================================================ -->
   {%- assign ups = site.data.updates | sort: "date" | reverse -%}
+  {%- assign years = "" -%}
+  {%- for u in ups -%}
+    {%- assign u_year = u.date | date: "%Y" -%}
+    {%- unless years contains u_year -%}
+      {%- assign years = years | append: u_year | append: "," -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- assign year_list = years | split: "," -%}
+
+  {%- if year_list.size > 1 %}
+  <nav class="updates-tabs" aria-label="Years">
+    {%- for y in year_list %}
+    <button type="button" class="updates-tab{% if forloop.first %} active{% endif %}" data-year="{{ y }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ y }}</button>
+    {%- endfor %}
+  </nav>
+  {%- endif %}
+
   {%- assign cur_year = "" -%}
   {%- assign cur_month = "" -%}
   {%- for u in ups -%}
@@ -39,7 +58,10 @@ title: "Updates"
   </section>
       {%- endunless %}
       {%- if u_year != cur_year %}
-  <h2 class="updates-year">{{ u_year }}</h2>
+        {%- unless forloop.first %}
+  </div>
+        {%- endunless %}
+  <div class="updates-panel{% if forloop.first %} active{% endif %}" id="updates-{{ u_year }}" data-year="{{ u_year }}">
         {%- assign cur_year = u_year -%}
       {%- endif %}
   <section class="update-month">
@@ -57,8 +79,33 @@ title: "Updates"
   {%- if ups.size > 0 %}
     </ul>
   </section>
+  </div>
   {%- endif %}
 
   <p class="updates-previous"><a href="https://disneyinternationaldubbings.weebly.com/2026.html" target="_blank" rel="noopener">Previously...</a></p>
 
 </div>
+
+<script>
+// Onglets des années : l'année la plus récente est ouverte par défaut (déjà réglé dans le HTML).
+// Sans JavaScript, toutes les années restent affichées l'une sous l'autre.
+(function () {
+  var tabs = document.querySelectorAll('.updates-tab');
+  if (!tabs.length) return;
+  function show(year, push) {
+    if (!document.getElementById('updates-' + year)) return;   // année inconnue (ex. #1999) : on ne touche à rien
+    document.querySelectorAll('.updates-panel').forEach(function (p) {
+      p.classList.toggle('active', p.dataset.year === year);
+    });
+    tabs.forEach(function (t) {
+      var on = t.dataset.year === year;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-pressed', on);
+    });
+    if (push) history.replaceState(null, '', '#' + year);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.year, true); }); });
+  var h = location.hash.slice(1);
+  if (h) show(h, false);
+})();
+</script>
